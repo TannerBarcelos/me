@@ -5,9 +5,10 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://example.com',
+    site: 'https://tannerbarcelos.com',
+    trailingSlash: 'always',
     redirects: {
-        '/projects/control-plane': '/projects/aios-console'
+        '/projects/control-plane': '/projects/aios-console/'
     },
     integrations: [
         mdx(),
