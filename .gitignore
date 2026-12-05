@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# images and files downloaded from Notion at build time
+public/cms/
+
 # dependencies
 node_modules/
 

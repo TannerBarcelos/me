@@ -1,7 +1,8 @@
 import { type CollectionEntry } from 'astro:content';
 
+/** Newest first; same-day projects fall back to id, so the order never depends on load order. */
 export function sortItemsByDateDesc(itemA: CollectionEntry<'projects'>, itemB: CollectionEntry<'projects'>) {
-    return new Date(itemB.data.publishDate).getTime() - new Date(itemA.data.publishDate).getTime();
+    return new Date(itemB.data.publishDate).getTime() - new Date(itemA.data.publishDate).getTime() || itemA.id.localeCompare(itemB.id);
 }
 
 /** Curated order first; unranked projects and ties fall back to publication date. */
@@ -12,7 +13,7 @@ export function sortFeaturedProjects(itemA: CollectionEntry<'projects'>, itemB: 
 }
 
 export function sortReadsByAddedDesc(itemA: CollectionEntry<'reads'>, itemB: CollectionEntry<'reads'>) {
-    return new Date(itemB.data.addedDate).getTime() - new Date(itemA.data.addedDate).getTime();
+    return new Date(itemB.data.addedDate).getTime() - new Date(itemA.data.addedDate).getTime() || itemA.id.localeCompare(itemB.id);
 }
 
 /** Homepage “reading now” strip: explicit order, then newer addedDate first. */
@@ -42,4 +43,3 @@ export function sortLeisureReads(itemA: CollectionEntry<'reads'>, itemB: Collect
     }
     return sortReadsByAddedDesc(itemA, itemB);
 }
-

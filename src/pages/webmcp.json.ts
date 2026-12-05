@@ -59,10 +59,10 @@ export const GET: APIRoute = async () => {
     ];
 
     const projects: ProjectRecord[] = (await getCollection('projects')).sort(sortFeaturedProjects).map((p) => ({
-        slug: p.slug,
+        slug: p.id,
         title: p.data.title,
         description: p.data.description ?? '',
-        url: `/projects/${p.slug}/`,
+        url: `/projects/${p.id}/`,
         lane: p.data.lane,
         statuses: p.data.tags,
         technologies: p.data.technologies,
@@ -71,7 +71,7 @@ export const GET: APIRoute = async () => {
         featuredOrder: p.data.featuredOrder ?? null,
         github: p.data.isWorkProject ? null : (p.data.github ?? null),
         published: isoDate(p.data.publishDate),
-        sections: toSections(p.body)
+        sections: toSections(p.body ?? '')
     }));
 
     const reads: ReadRecord[] = (await getCollection('reads')).sort(sortReadsByAddedDesc).map((r) => ({

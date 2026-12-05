@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { projectsLoader } from '../loaders/projects';
 import { READ_KINDS, type ReadKind } from '../data/read-kinds';
 import { READ_SHELVES, type ReadShelf } from '../data/read-shelves';
 import { PROJECT_LANES, type ProjectLane } from '../data/project-lanes';
@@ -75,6 +76,7 @@ const pages = defineCollection({
 });
 
 const projects = defineCollection({
+    loader: projectsLoader(),
     schema: z.object({
         title: z.string(),
         description: z.string().optional(),
