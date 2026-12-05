@@ -1,0 +1,26 @@
+# Cloudflare Pages redirects (Netlify-compatible syntax): source  destination  status
+# Sources are listed with and without the trailing slash so each one redirects in a single hop.
+
+# Renamed project
+/projects/control-plane     /projects/aios-console/ 301
+/projects/control-plane/    /projects/aios-console/ 301
+
+# Legacy format pages -> format filter on the default shelf (mirrors src/pages/reads/kind/[kind].astro)
+/reads/kind/book            /reads/shelf/technical/?kind=book 301
+/reads/kind/book/           /reads/shelf/technical/?kind=book 301
+/reads/kind/article         /reads/shelf/technical/?kind=article 301
+/reads/kind/article/        /reads/shelf/technical/?kind=article 301
+/reads/kind/essay           /reads/shelf/technical/?kind=essay 301
+/reads/kind/essay/          /reads/shelf/technical/?kind=essay 301
+/reads/kind/newsletter      /reads/shelf/technical/?kind=newsletter 301
+/reads/kind/newsletter/     /reads/shelf/technical/?kind=newsletter 301
+/reads/kind/paper           /reads/shelf/technical/?kind=paper 301
+/reads/kind/paper/          /reads/shelf/technical/?kind=paper 301
+/reads/kind/other           /reads/shelf/technical/?kind=other 301
+/reads/kind/other/          /reads/shelf/technical/?kind=other 301
+
+# Images renamed to match their real format
+/bi_secretary.jpeg          /bi_secretary.webp 301
+/coffee_connection.jpeg     /coffee_connection.webp 301
+/coin.jpeg                  /coin.webp 301
+/spendaro.jpeg              /spendaro.png 301
