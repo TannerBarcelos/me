@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration. See "Cloudflare Pages" in README.md.
+# `name` must match the Pages project name.
+name = "tannerbarcelos"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-05"
