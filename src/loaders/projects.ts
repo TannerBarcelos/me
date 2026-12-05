@@ -3,6 +3,7 @@
  *
  * With `NOTION_TOKEN` and `NOTION_PROJECTS_DB_ID` set, published rows come from Notion. Without them
  * (CI, forks, local work) the markdown files in `src/content/projects/` are loaded instead.
+ * Setting only one of the two is a configuration mistake and fails the build.
  * A Notion failure with credentials present fails the build: shipping stale markdown would be worse.
  */
 import { rm } from 'node:fs/promises';
@@ -20,6 +21,9 @@ export function projectsLoader(): Loader {
         async load(context) {
             const token = process.env.NOTION_TOKEN?.trim();
             const databaseId = process.env.NOTION_PROJECTS_DB_ID?.trim();
+            if (Boolean(token) !== Boolean(databaseId)) {
+                throw new Error('NOTION_TOKEN and NOTION_PROJECTS_DB_ID must both be set (or both unset)');
+            }
             const publicDir = fileURLToPath(context.config.publicDir);
 
             // Generated downloads only; never let a previous run's files ship.

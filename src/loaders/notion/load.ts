@@ -7,8 +7,9 @@ import { toProject, type NotionProject } from './properties';
 
 type Options = { token: string; databaseId: string; publicDir: string };
 
-/** A signed Notion/S3 URL expires within the hour, so one surviving into the HTML is a broken page. */
-const SIGNED_URL = /X-Amz-Signature=[0-9a-f]{16,}|prod-files-secure\.s3|secure\.notion-static\.com/i;
+/** Notion/S3 file URLs expire, so one surviving into the output is a broken page. */
+export const EXPIRING_URL =
+    /X-Amz-(?:Signature|Credential)=|prod-files-secure|secure\.notion-static\.com|file\.notion\.so\/f\/|notionusercontent\.com|expirationTimestamp=/i;
 
 async function queryPublished(notion: Client, databaseId: string): Promise<PageObjectResponse[]> {
     const database = await notion.databases.retrieve({ database_id: databaseId });
@@ -65,7 +66,7 @@ export async function loadNotionProjects(context: LoaderContext, { token, databa
             warn: (message) => logger.warn(`${slug}: ${message}`)
         });
         const rendered = await renderMarkdown(body);
-        if (SIGNED_URL.test(rendered.html)) {
+        if (EXPIRING_URL.test(body) || EXPIRING_URL.test(rendered.html)) {
             throw new Error(`${slug}: the page still links to an expiring Notion file URL; embed the file as a block instead`);
         }
 

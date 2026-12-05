@@ -68,6 +68,9 @@ function codeSpan(text: string): string {
 
 const linkTarget = (url: string) => url.replaceAll(' ', '%20').replaceAll('(', '%28').replaceAll(')', '%29');
 
+/** http, https, mailto and root-relative only; `//host` and `/\\host` leave the site, so they don't count. */
+const isAllowedHref = (href: string) => /^(?:https?:|mailto:|\/(?![/\\]))/i.test(href);
+
 export function richText(items: RichTextItemResponse[], ctx: Pick<MarkdownContext, 'siteUrl'>): string {
     type Run = { text: string; href: string | null; bold: boolean; italic: boolean; strike: boolean; code: boolean };
     const runs: Run[] = [];
@@ -100,7 +103,7 @@ export function richText(items: RichTextItemResponse[], ctx: Pick<MarkdownContex
             if (run.href) {
                 let href = run.href;
                 if (ctx.siteUrl && href.startsWith(`${ctx.siteUrl.origin}/`)) href = href.slice(ctx.siteUrl.origin.length);
-                out = `[${out}](${linkTarget(href)})`;
+                if (isAllowedHref(href)) out = `[${out}](${linkTarget(href)})`;
             }
             return `${lead}${out}${trail}`;
         })
@@ -141,7 +144,8 @@ function image(source: FileSource, caption: string, ctx: MarkdownContext): strin
 }
 
 function link(url: string, caption: RichTextItemResponse[], ctx: MarkdownContext): string {
-    return `[${escapeText(plainText(caption) || url)}](${linkTarget(url)})`;
+    const label = escapeText(plainText(caption) || url);
+    return isAllowedHref(url) ? `[${label}](${linkTarget(url)})` : escapeLineStarts(label);
 }
 
 function renderBlock(block: NotionBlock, ctx: MarkdownContext, number: number): string {

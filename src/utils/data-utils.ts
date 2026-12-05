@@ -13,7 +13,7 @@ export function sortFeaturedProjects(itemA: CollectionEntry<'projects'>, itemB: 
 }
 
 export function sortReadsByAddedDesc(itemA: CollectionEntry<'reads'>, itemB: CollectionEntry<'reads'>) {
-    return new Date(itemB.data.addedDate).getTime() - new Date(itemA.data.addedDate).getTime();
+    return new Date(itemB.data.addedDate).getTime() - new Date(itemA.data.addedDate).getTime() || itemA.id.localeCompare(itemB.id);
 }
 
 /** Homepage “reading now” strip: explicit order, then newer addedDate first. */

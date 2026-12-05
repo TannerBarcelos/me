@@ -78,6 +78,24 @@ describe('blocksToMarkdown', () => {
         expect(render(552, 1200)).toContain('<img src="/cms/a.png" alt="Home" width="552" height="1200" style="width: 100%; max-width: 300px;');
     });
 
+    it('collects Notion-hosted file, pdf, video and audio blocks, but not external ones', () => {
+        const types = ['file', 'pdf', 'video', 'audio'];
+        const hosted = types.map((type) => block(type, { type: 'file', file: { url: `https://files.example/${type}` } }));
+        const external = types.map((type) => block(type, { type: 'external', external: { url: `https://elsewhere.example/${type}` } }));
+        expect(collectAssets([...hosted, ...external])).toEqual(types.map((type) => ({ url: `https://files.example/${type}`, kind: 'file' })));
+    });
+
+    it('keeps only http, https, mailto and root-relative links', () => {
+        for (const href of ['http://a.example/', 'https://a.example/', 'mailto:a@b.example', '/contact/']) {
+            expect(richText([text('go', {}, href)], ctx()), href).toBe(`[go](${href})`);
+            expect(blocksToMarkdown([block('bookmark', { url: href, caption: [text('go')] })], ctx()), href).toBe(`[go](${href})`);
+        }
+        for (const href of ['javascript:alert(1)', 'data:text/html,x', 'file:///etc/hosts', '//evil.example', '/\\evil.example', 'page', '#top']) {
+            expect(richText([text('go', {}, href)], ctx()), href).toBe('go');
+            expect(blocksToMarkdown([block('embed', { url: href, caption: [text('# go')] })], ctx()), href).toBe('\\# go');
+        }
+    });
+
     it('warns about blocks it cannot render', () => {
         const warn = vi.fn();
         expect(blocksToMarkdown([block('child_page', { title: 'x' })], ctx({ warn }))).toBe('');
@@ -163,6 +181,35 @@ describe('asset localizer', () => {
         expect(first.src).toMatch(/^\/cms\/projects\/relay\/[0-9a-f]{16}\.png$/);
         expect(second.src).toBe(first.src);
         expect(await readFile(path.join(publicDir, first.src))).toEqual(png);
+    });
+
+    it('does not read outside public/ for /../ paths', async () => {
+        // A real image next to public/, so reading it would show up as dimensions.
+        const outside = `${publicDir}-outside.png`;
+        await writeFile(outside, png);
+        try {
+            const warn = vi.fn();
+            const fetch = vi.fn(async () => new Response(null, { status: 404 }));
+            const localize = createAssetLocalizer({ publicDir, siteUrl, warn, fetch, retryDelayMs: 0 });
+            const src = `/../${path.basename(outside)}`;
+            expect(await localize(src, 'relay', 'image')).toEqual({ src });
+            expect(warn).toHaveBeenCalledWith(expect.stringContaining('does not exist in public/'));
+            // Encoded slashes survive URL parsing, so this one reaches the public/ lookup too.
+            await expect(localize(`${siteUrl}..%2F${path.basename(outside)}`, 'relay', 'image')).rejects.toThrow('HTTP 404');
+        } finally {
+            await rm(outside, { force: true });
+        }
+    });
+
+    it('treats a malformed percent-escape as a missing file', async () => {
+        const { localize } = setup(() => new Response(null, { status: 500 }));
+        expect(await localize('/bad%E0.png', 'relay', 'image')).toEqual({ src: '/bad%E0.png' });
+    });
+
+    it('names the project when an asset URL is not absolute, without its query string', async () => {
+        const { localize } = setup(() => new Response(png));
+        const result = localize('images/a.png?token=secret', 'relay', 'image');
+        await expect(result).rejects.toThrow('relay: asset URL must be absolute or start with "/" (got "images/a.png")');
     });
 
     it('fails on a bad response or a non-image, without logging the signature', async () => {

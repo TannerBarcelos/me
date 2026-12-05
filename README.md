@@ -8,7 +8,7 @@ This is my complete online presence. It includes an about me, my portfolio, my b
 
 Project write-ups come from the **Site Projects** Notion database at build time ([`src/loaders/`](src/loaders/)). Only rows with Status `Published` are included.
 
-Without credentials the build loads [`src/content/projects/*.md`](src/content/projects/) instead, so CI, forks and local work need no secrets. With credentials, a Notion error fails the build rather than quietly shipping the old markdown.
+Without credentials the build loads [`src/content/projects/*.md`](src/content/projects/) instead, so CI, forks and local work need no secrets. With credentials, a Notion error fails the build rather than quietly shipping the old markdown. Setting only one of the two variables also fails the build.
 
 ### Environment variables
 

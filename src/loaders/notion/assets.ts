@@ -30,7 +30,14 @@ export function createAssetLocalizer({ publicDir, siteUrl, warn, fetch: fetchImp
     const siteHost = siteUrl?.hostname.replace(/^www\./, '');
 
     async function publicFile(pathname: string): Promise<string | undefined> {
-        const file = path.join(root, decodeURIComponent(pathname));
+        let decoded: string;
+        try {
+            decoded = decodeURIComponent(pathname);
+        } catch (error) {
+            if (error instanceof URIError) return undefined;
+            throw error;
+        }
+        const file = path.join(root, decoded);
         if (!file.startsWith(root + path.sep)) return undefined;
         const info = await stat(file).catch(() => undefined);
         return info?.isFile() ? file : undefined;
@@ -75,7 +82,13 @@ export function createAssetLocalizer({ publicDir, siteUrl, warn, fetch: fetchImp
             return { src: source };
         }
 
-        const url = new URL(source);
+        let url: URL;
+        try {
+            url = new URL(source);
+        } catch {
+            // Same rule as `redact`: the query string stays out of errors.
+            throw new Error(`${slug}: asset URL must be absolute or start with "/" (got "${source.split(/[?#]/)[0]}")`);
+        }
         if (url.protocol !== 'https:' && url.protocol !== 'http:') {
             throw new Error(`${slug}: unsupported asset URL scheme "${url.protocol}"`);
         }
