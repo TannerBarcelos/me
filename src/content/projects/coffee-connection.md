@@ -13,11 +13,11 @@ technologies:
   - MongoDB
 seo:
   image:
-    src: '/coffee_connection.jpeg'
+    src: '/coffee_connection.webp'
     alt: Project preview
 ---
 
-![Project preview](/coffee_connection.jpeg)
+![Project preview](/coffee_connection.webp)
 
 **Note:** This is a project built in a graduate-level web development course during my studies at CSU East Bay, but is intended for real use.
 

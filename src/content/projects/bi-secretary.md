@@ -13,11 +13,11 @@ technologies:
   - Flask
 seo:
   image:
-    src: '/bi_secretary.jpeg'
+    src: '/bi_secretary.webp'
     alt: Project preview
 ---
 
-![Project preview](/bi_secretary.jpeg)
+![Project preview](/bi_secretary.webp)
 
 **Note:** This is a real project that I worked on at Visa, so many details are omitted or generalized to maintain confidentiality.
 

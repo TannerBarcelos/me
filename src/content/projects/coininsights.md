@@ -13,11 +13,11 @@ technologies:
   - Firebase
 seo:
   image:
-    src: '/coin.jpeg'
+    src: '/coin.webp'
     alt: Project preview
 ---
 
-![Project preview](/coin.jpeg)
+![Project preview](/coin.webp)
 
 **Project Overview:**
 CoinInsights is a cryptocurrency portfolio tracker that provides up to date crypto market data as well as latest crypto news aggregated by coin. Users can add coins to a watch list and gain understanding on coin performance over time.

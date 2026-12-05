@@ -54,7 +54,7 @@ about:
     - title: Set standards others can build on
       body: I establish integration standards that monitoring, infrastructure, batch, and ML teams adopt, and I mentor engineers toward owning their own features.
     - title: Build with agents, deliberately
-      body: I introduced structured AI-assisted workflows with Claude Code, Codex, and Cursor across requirements, planning, review, and delivery. My current setup is on the [stack page](/stack).
+      body: I introduced structured AI-assisted workflows with Claude Code, Codex, and Cursor across requirements, planning, review, and delivery. My current setup is on the [stack page](/stack/).
   experience:
     - company: Visa
       role: Senior Full Stack Engineer · AI Studio

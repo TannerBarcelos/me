@@ -51,7 +51,7 @@ const siteConfig: SiteConfig = {
         },
         {
             text: 'Stack',
-            href: '/stack'
+            href: '/stack/'
         },
         {
             text: 'Bookshelf',
@@ -59,7 +59,7 @@ const siteConfig: SiteConfig = {
         },
         {
             text: 'About',
-            href: '/about'
+            href: '/about/'
         },
         {
             text: 'Blog',
@@ -70,15 +70,15 @@ const siteConfig: SiteConfig = {
     footerNavLinks: [
         {
             text: 'About',
-            href: '/about'
+            href: '/about/'
         },
         {
             text: 'Stack',
-            href: '/stack'
+            href: '/stack/'
         },
         {
             text: 'Contact',
-            href: '/contact'
+            href: '/contact/'
         },
         {
             text: 'Resume',
@@ -101,7 +101,7 @@ const siteConfig: SiteConfig = {
         actions: [
             {
                 text: 'Reach Out',
-                href: '/contact'
+                href: '/contact/'
             },
             {
                 text: 'Blog',

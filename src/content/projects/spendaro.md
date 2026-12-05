@@ -17,11 +17,11 @@ technologies:
 seo:
   description: 'Spendaro — personal finance side project (development paused). Expense tracking, budgeting, and AI assistant concept; not shipping.'
   image:
-    src: '/spendaro.jpeg'
+    src: '/spendaro.png'
     alt: Project preview
 ---
 
-![Project preview](/spendaro.jpeg)
+![Project preview](/spendaro.png)
 
 **Note:** This project is **paused**: it is not in progress and is not actively shipping. The write-up below describes the intended product, not a live service.
 

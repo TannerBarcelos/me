@@ -23,7 +23,7 @@ seo:
 
 <img src="/roamready-home.png" alt="RoamReady Home screen showing the next trip, checklist progress, and upcoming trips" width="552" height="1200" style="width: 100%; max-width: 300px; height: auto; margin-inline: auto;" />
 
-**Status:** RoamReady is in **beta on TestFlight**, with testers on it now. The App Store release will be a **$4.99 one-time purchase**: no subscription, no in-app purchases, no ads. Want to try it before launch? [Get in touch](/contact) and I'll send you an invite.
+**Status:** RoamReady is in **beta on TestFlight**, with testers on it now. The App Store release will be a **$4.99 one-time purchase**: no subscription, no in-app purchases, no ads. Want to try it before launch? [Get in touch](/contact/) and I'll send you an invite.
 
 ## The trip that started it
 
