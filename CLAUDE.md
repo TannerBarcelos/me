@@ -18,7 +18,7 @@ When adding a new badge type, **copy the pattern from `projectTagConfig` or `kin
 
 ## Content collections
 
-- Projects: [`src/content/projects/`](src/content/projects/), tags in [`src/data/project-tags.ts`](src/data/project-tags.ts).
+- Projects: loaded by [`src/loaders/projects.ts`](src/loaders/projects.ts) from Notion when `NOTION_TOKEN` and `NOTION_PROJECTS_DB_ID` are set, otherwise from [`src/content/projects/`](src/content/projects/) (see "Notion CMS" in README.md). Tags in [`src/data/project-tags.ts`](src/data/project-tags.ts). Entries use `entry.id` (the slug) and `render(entry)`. A new field goes in the schema, the markdown fallback and [`src/loaders/notion/properties.ts`](src/loaders/notion/properties.ts).
 - Reads: [`src/content/reads/`](src/content/reads/), kinds in [`src/data/read-kinds.ts`](src/data/read-kinds.ts).
 
 ## WebMCP tools (in-browser AI agents)

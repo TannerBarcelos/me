@@ -28,7 +28,7 @@ function mdInline(src: string): string {
 }
 
 const projects = await getCollection('projects');
-const projectsBySlug = new Map(projects.map((p) => [p.slug, p]));
+const projectsBySlug = new Map(projects.map((p) => [p.id, p]));
 
 function resolveProjects(slugs: string[]): CollectionEntry<'projects'>[] {
     return slugs.map((slug) => {
@@ -124,7 +124,7 @@ const inlineLink =
                                         <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                                             {f.linked.map((p) => (
                                                 <li class="flex items-center gap-2">
-                                                    <a href={`/projects/${p.slug}/`} class:list={['font-mono text-xs text-main/80 hover:text-main', inlineLink]}>
+                                                    <a href={`/projects/${p.id}/`} class:list={['font-mono text-xs text-main/80 hover:text-main', inlineLink]}>
                                                         {p.data.title.replace(/\s*\(.*\)$/, '')}
                                                     </a>
                                                     {projectTagsToBadges(p.data.tags)
@@ -240,7 +240,7 @@ const inlineLink =
                                 <ul class="space-y-3">
                                     {building.map((p) => (
                                         <li class="flex items-center justify-between gap-3">
-                                            <a href={`/projects/${p.slug}/`} class:list={['text-[0.95rem] text-main', inlineLink]}>
+                                            <a href={`/projects/${p.id}/`} class:list={['text-[0.95rem] text-main', inlineLink]}>
                                                 {p.data.title}
                                             </a>
                                             {projectTagsToBadges(p.data.tags)

@@ -4,6 +4,37 @@
 
 This is my complete online presence. It includes an about me, my portfolio, my blog and my resume.
 
+## Notion CMS (projects)
+
+Project write-ups come from the **Site Projects** Notion database at build time ([`src/loaders/`](src/loaders/)). Only rows with Status `Published` are included.
+
+Without credentials the build loads [`src/content/projects/*.md`](src/content/projects/) instead, so CI, forks and local work need no secrets. With credentials, a Notion error fails the build rather than quietly shipping the old markdown.
+
+### Environment variables
+
+| Variable                | Value                                                                    |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `NOTION_TOKEN`          | Token of a Notion integration that can read the database (a secret)      |
+| `NOTION_PROJECTS_DB_ID` | `42d3ed5e-ba71-81ed-b658-dc7628fa9de2` (the database, not a data source) |
+
+- **Notion:** the integration only needs to read content. Add it to the Site Projects database under the database's connections.
+- **Cloudflare Pages:** add both under _Settings → Variables and Secrets_, with the token encrypted. Set them for Preview too if preview deploys should read Notion.
+- **Netlify** (while it still serves the live site): set the same two variables there, or it keeps building from markdown.
+- **Local:** export them in your shell. The loader does not read `.env` files.
+
+Editing Notion does not deploy anything by itself. Trigger a new build (for example with a deploy hook) to publish changes.
+
+### Writing in Notion
+
+- `Slug` is the URL (`/projects/<slug>/`). [`about.md`](src/content/pages/about.md) links to projects by slug, and the build fails if one is missing or unpublished.
+- Use Heading 2 and Heading 3 for sections. Heading 1 is treated as Heading 2.
+- An image caption becomes its alt text and is not shown. Tall screenshots are capped at 300px wide.
+- Shift+Enter is a line break, and lists are always compact.
+- Images and uploaded files are downloaded into `public/cms/projects/` (generated, gitignored), because Notion's file URLs expire.
+- Unsupported blocks (sub-pages, inline databases and so on) are skipped with a build warning.
+
+The markdown files are the fallback only. They do not sync from Notion, so they drift as you edit there.
+
 ## Cloudflare Pages
 
 > **The live site is still served by Netlify** and stays there until DNS is cut over. The config in this repo does not create a Cloudflare Pages project or change DNS.

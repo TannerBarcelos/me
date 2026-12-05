@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
         items: projects.map((project) => ({
             title: project.data.title,
             description: project.data.description,
-            link: `/projects/${project.slug}/`,
+            link: `/projects/${project.id}/`,
             pubDate: project.data.publishDate
         })),
         customData: '<language>en-us</language>'

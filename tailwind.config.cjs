@@ -1,7 +1,8 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
 module.exports = {
-    content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
+    // Build-time loader code has no markup; scanning it would emit stray utilities.
+    content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}', '!./src/loaders/**'],
     darkMode: 'class',
     theme: {
         fontFamily: {
