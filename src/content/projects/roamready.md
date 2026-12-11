@@ -1,6 +1,6 @@
 ---
 title: 'RoamReady'
-description: 'A native camping trip planner for iPhone, iPad, and Mac. Rig, checklists, bookings, manuals, and memories in one place, offline and with no account. Now in beta.'
+description: 'A native camping trip planner for iPhone, iPad, and Mac. Rig, checklists, bookings, manuals, and memories in one place, offline and with no account. On the App Store.'
 publishDate: '2026-10-27'
 isFeatured: true
 featuredOrder: 1
@@ -14,7 +14,7 @@ technologies:
   - Foundation Models
   - SQLite
 tags:
-  - beta
+  - live
 seo:
   image:
     src: '/roamready-home.png'
@@ -23,7 +23,7 @@ seo:
 
 <img src="/roamready-home.png" alt="RoamReady Home screen showing the next trip, checklist progress, and upcoming trips" width="552" height="1200" style="width: 100%; max-width: 300px; height: auto; margin-inline: auto;" />
 
-**Status:** RoamReady is in **beta on TestFlight**, with testers on it now. The App Store release will be a **$4.99 one-time purchase**: no subscription, no in-app purchases, no ads. Want to try it before launch? [Get in touch](/contact/) and I'll send you an invite.
+**Status:** RoamReady is **live on the App Store** for iPhone and iPad. [Download RoamReady on the App Store](https://apps.apple.com/app/id6829317929). It's a free download, and **RoamReady Pro** (monthly or yearly with a one-week free trial, or a one-time Lifetime purchase) unlocks adding, editing, and the Assistant. Without Pro, everything you've saved stays readable offline. No ads and no account.
 
 ## The trip that started it
 
