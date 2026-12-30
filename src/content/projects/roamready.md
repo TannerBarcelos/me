@@ -17,11 +17,15 @@ tags:
   - beta
 seo:
   image:
-    src: '/roamready-home.png'
-    alt: RoamReady Home screen showing the next trip, checklist progress, and upcoming trips
+    src: '/roamready-home.webp'
+    alt: Home screen showing a Big Sur camping trip and progress on the setup and teardown checklists
 ---
 
-<img src="/roamready-home.png" alt="RoamReady Home screen showing the next trip, checklist progress, and upcoming trips" width="552" height="1200" style="width: 100%; max-width: 300px; height: auto; margin-inline: auto;" />
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+<img src="/roamready-home.webp" alt="Home screen showing a Big Sur camping trip and progress on the setup and teardown checklists" width="720" height="1565" style="width: 30%; min-width: 140px; height: auto; margin: 0;" />
+<img src="/roamready-checklist.webp" alt="Setup checklist with five steps marked complete and a tab for teardown" width="720" height="1565" style="width: 30%; min-width: 140px; height: auto; margin: 0;" />
+<img src="/roamready-assistant.webp" alt="Assistant answering a question about a water heater and showing the cited passage from page 2 of the manual" width="720" height="1564" style="width: 30%; min-width: 140px; height: auto; margin: 0;" />
+</div>
 
 **Status:** RoamReady is in beta on TestFlight, Apple's app for testing, and testers are using it now. It will be a free download on the App Store, with no ads. RoamReady Pro unlocks adding, editing and the Assistant, as a monthly or yearly subscription with a one-week free trial or a one-time Lifetime purchase. To try it now, [get in touch](/contact/) for an invite.
 
