@@ -2,110 +2,218 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Animatable custom property for the tagline letter-fill sweep */
-@property --tagline-sw {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: -20%;
-}
-
 @layer base {
-    /* ─── Light mode — warm paper ─── */
     :root {
-        --color-text-main: 18 18 16;      /* #121210 */
-        --color-text-muted: 118 116 110;  /* #76746E */
-        --color-bg-main: 246 245 240;     /* #F6F5F0 */
-        --color-bg-muted: 236 235 228;    /* #ECEBE4 */
-        --color-border-main: 214 212 206; /* #D6D4CE */
-        --color-accent: 145 90 48;
-        --color-sweep-highlight: var(--color-accent); /* amber in light mode */
+        --color-text-main: 26 25 21;
+        --color-text-muted: 93 90 82;
+        --color-bg-main: 246 245 240;
+        --color-bg-muted: 236 235 228;
+        --color-border-main: 208 205 194;
+        --color-accent: 142 73 20;
     }
-
-    /* ─── Dark mode — editor dark ─── */
-    /* Body text: ~#C8C5BD — softer than near-white on #0D0D0B; WCAG AAA for normal text. */
-    html.dark {
-        --color-text-main: 200 197 189;   /* #C8C5BD */
-        --color-text-muted: 132 129 121;  /* #848179 — ~4.8:1 on bg for secondary UI copy */
-        --color-bg-main: 13 13 11;        /* #0D0D0B */
-        --color-bg-muted: 22 22 19;       /* #161613 */
-        --color-border-main: 40 39 35;    /* #282723 */
-        --color-accent: 212 168 120;
-        --color-sweep-highlight: 220 218 213; /* near-white warm in dark mode */
-    }
-
-    @keyframes cursor-blink {
-        0%,
-        100% {
-            opacity: 1;
-        }
-        50% {
-            opacity: 0;
-        }
-    }
-
-    @keyframes hero-in {
-        from {
-            opacity: 0;
-            transform: translateY(0.4rem);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    html,
-    body {
-        height: 100%;
-    }
-
-    body {
-        text-rendering: optimizeLegibility;
-        -webkit-font-smoothing: antialiased;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
-        }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        html {
-            scroll-behavior: smooth;
-        }
-    }
-
-    ::selection {
-        background-color: rgb(var(--color-text-main) / 0.12);
-    }
-
-    :where(a, button, summary, input, textarea, select):focus-visible {
-        outline: 2px solid rgb(var(--color-text-main) / 0.35);
-        outline-offset: 3px;
-    }
-
-    html.dark :where(a, button, summary, input, textarea, select):focus-visible {
-        outline-color: rgb(var(--color-text-main) / 0.45);
-    }
-
     html.dark {
         color-scheme: dark;
+        --color-text-main: 230 227 216;
+        --color-text-muted: 174 170 158;
+        --color-bg-main: 13 13 11;
+        --color-bg-muted: 29 29 25;
+        --color-border-main: 61 60 53;
+        --color-accent: 239 179 105;
     }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .hero-headline {
-            animation: hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) {
+            color-scheme: dark;
+            --color-text-main: 230 227 216;
+            --color-text-muted: 174 170 158;
+            --color-bg-main: 13 13 11;
+            --color-bg-muted: 29 29 25;
+            --color-border-main: 61 60 53;
+            --color-accent: 239 179 105;
         }
-        .hero-tagline {
-            animation: hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
-        }
-        .hero-actions {
-            animation: hero-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
-        }
+    }
+    :focus-visible {
+        outline: 2px solid rgb(var(--color-accent));
+        outline-offset: 4px;
+    }
+    ::selection {
+        color: rgb(var(--color-bg-main));
+        background: rgb(var(--color-accent));
+    }
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
     }
 }
 
+@layer components {
+    .skip {
+        @apply fixed z-50 top-3 left-3 bg-main px-4 py-3;
+    }
+    .skip:not(:focus) {
+        @apply sr-only;
+    }
+    .about p a,
+    .page-prose p a {
+        padding-block: 0.2rem;
+    }
+    .page {
+        padding-top: clamp(2rem, 5vw, 4rem);
+    }
+    .eyebrow {
+        @apply font-mono text-sm text-accent mb-3;
+    }
+    .section-title {
+        @apply relative flex items-center justify-between gap-3 min-h-12 pb-3;
+    }
+    .section-title h2,
+    .about h2 {
+        @apply text-xl sm:text-2xl font-medium tracking-tight text-main;
+    }
+    .section-title a {
+        @apply inline-flex min-h-11 items-center font-mono text-xs sm:text-sm text-accent hover:underline underline-offset-4;
+    }
+    .section-title::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 1px;
+        background: rgb(var(--color-text-muted));
+    }
+    .project-row,
+    .reading-row {
+        @apply relative grid py-5 sm:py-6 border-b border-main;
+    }
+    .project-row {
+        @apply items-baseline gap-x-4;
+        grid-template-columns: 1fr auto;
+    }
+    .project-row .thumb {
+        display: none;
+    }
+    .project-row .thumb[style] {
+        display: block;
+        background: center right / contain no-repeat;
+        width: 48px;
+        height: 56px;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+    }
+    .project-row .year {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+    .project-row article {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    @media (min-width: 768px) {
+        .project-row:has(.thumb[style]) .year {
+            grid-column: 3;
+        }
+        .project-row:has(.thumb[style]) {
+            grid-template-columns: 1fr 92px auto;
+            column-gap: 2rem;
+        }
+        .project-row .thumb[style] {
+            background-position: center;
+            width: 92px;
+            height: 86px;
+        }
+    }
+    .project-title {
+        @apply text-xl font-medium tracking-tight;
+    }
+    .featured .project-title {
+        @apply text-[1.375rem] sm:text-[1.625rem];
+    }
+    .project-row:is(:hover, :focus-visible) .project-title,
+    a.read-preview:is(:hover, :focus-visible) :is(h2, h3) {
+        @apply text-accent underline underline-offset-4 decoration-1;
+    }
+    .read-meta,
+    .destination {
+        @apply mt-3;
+    }
+    .reading-row > * {
+        grid-column: 1;
+    }
+    @media (min-width: 768px) {
+        .reading-row {
+            grid-template-columns: minmax(0, 1fr) auto;
+            column-gap: 2rem;
+        }
+        .reading-row .read-meta,
+        .reading-row .destination {
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
+            justify-self: end;
+            align-self: center;
+        }
+        .reading-row .destination {
+            grid-row: 2;
+            padding-top: 6px;
+        }
+    }
+    .filter {
+        @apply inline-flex items-center gap-1.5 font-mono text-xs px-1.5 py-0.5 leading-tight border border-main text-muted bg-muted/40 dark:bg-muted/50 dark:border-main dark:text-muted;
+        min-height: 2rem;
+    }
+    .filter:is(:hover, [aria-current]) {
+        @apply text-accent border-accent bg-muted;
+    }
+    .filter[aria-current] {
+        box-shadow: inset 0 -2px rgb(var(--color-accent));
+    }
+    [data-shelf-tab],
+    .projects-lane-toggle .filter {
+        @apply min-h-11 px-4 text-sm;
+    }
+    [data-bookshelf-root] > nav {
+        @apply mb-2;
+    }
+    .page-prose > :not(img):not(:has(img)) {
+        max-width: 68ch;
+    }
+    .page-prose img {
+        width: 100%;
+        height: auto;
+        margin-inline: auto;
+    }
+    .page-prose img[data-portrait] {
+        max-width: 300px;
+    }
+    .page-prose :is(p, div):has(> img + img) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+    }
+    @media (max-width: 600px) {
+        .page-prose :is(p, div):has(> img + img) img[data-portrait] {
+            width: 100% !important;
+            margin-inline: auto !important;
+        }
+    }
+    .page-prose a.screenshot {
+        display: block;
+        cursor: zoom-in;
+        padding: 0;
+    }
+    .page-prose :is(a, code) {
+        overflow-wrap: anywhere;
+    }
+    .page-prose pre {
+        overflow-x: auto;
+    }
+    .page-prose table {
+        display: block;
+        overflow-x: auto;
+    }
+}
 @font-face {
     font-family: 'IBM Plex Sans Variable';
     font-weight: 100 700;

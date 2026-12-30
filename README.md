@@ -26,7 +26,7 @@ Editing Notion does not deploy anything by itself. Trigger a new build (for exam
 
 ### Writing in Notion
 
-- `Slug` is the URL (`/projects/<slug>/`). [`about.md`](src/content/pages/about.md) links to projects by slug, and the build fails if one is missing or unpublished.
+- `Slug` is the URL (`/projects/<slug>/`). [`about.md`](src/content/pages/about.md) links to projects by slug, and About omits links to missing or unpublished projects.
 - `Archived` is an optional checkbox. An archived project moves to the Archived section of `/projects/` and keeps its URL. In the markdown files it is `archived: true`.
 - Use Heading 2 and Heading 3 for sections. Heading 1 is treated as Heading 2.
 - An image caption becomes its alt text and is not shown. Tall screenshots are capped at 300px wide.

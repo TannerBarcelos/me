@@ -38,10 +38,7 @@ if (isExternal) {
 ---
 
 <a
-    class:list={[
-        className,
-        isActive && 'text-main! bg-muted md:[border-left-color:rgb(var(--color-accent)/0.88)]'
-    ]}
+    class={className}
     href={href}
     aria-current={isActive ? 'page' : undefined}
     {...props}

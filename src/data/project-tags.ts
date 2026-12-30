@@ -6,17 +6,17 @@ export const projectTagConfig: Record<ProjectTagId, { label: string; classes: st
     live: {
         label: 'live',
         classes:
-            'border border-emerald-600/35 bg-emerald-500/[0.06] text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05] dark:text-emerald-400'
+            'border border-emerald-600/35 bg-emerald-500/[0.06] text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05] dark:text-emerald-400'
     },
     beta: {
         label: 'beta',
         classes:
-            'border border-sky-600/35 bg-sky-500/[0.06] text-sky-700 dark:border-sky-400/25 dark:bg-sky-400/[0.05] dark:text-sky-400'
+            'border border-rose-600/35 bg-rose-500/[0.06] text-rose-800 dark:border-rose-400/25 dark:bg-rose-400/[0.05] dark:text-rose-400'
     },
     'in-progress': {
         label: 'in progress',
         classes:
-            'border border-violet-600/35 bg-violet-500/[0.06] text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/[0.05] dark:text-violet-400'
+            'border border-violet-600/35 bg-violet-500/[0.06] text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/[0.05] dark:text-violet-300'
     },
     paused: {
         label: 'paused',
@@ -26,7 +26,7 @@ export const projectTagConfig: Record<ProjectTagId, { label: string; classes: st
     planned: {
         label: 'planned',
         classes:
-            'border border-zinc-500/30 bg-zinc-400/[0.05] text-zinc-500 dark:border-zinc-500/25 dark:bg-zinc-400/[0.04] dark:text-zinc-500'
+            'border border-zinc-500/30 bg-zinc-400/[0.05] text-zinc-700 dark:border-zinc-500/25 dark:bg-zinc-400/[0.04] dark:text-zinc-300'
     }
 };
 

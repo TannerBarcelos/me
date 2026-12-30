@@ -19,19 +19,19 @@ const pageTitle = `Topics · ${shelfLabel}`;
     description={`Topic tags used on your ${shelfLabel.toLowerCase()} shelf.`}
     showHeader={false}
 >
-    <div class="pt-16 sm:pt-24 pb-24 sm:pb-32">
+    <div class="page">
         <a
             href={readsShelfPath(shelf)}
-            class="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-main transition-colors duration-200 mb-8"
+            class="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-main min-h-11 mb-4"
         >
             ← Bookshelf
         </a>
-        <p class="font-mono text-xs text-muted mb-4 select-none">
-            <span class="opacity-50">{'// '}</span>topics / {shelf}
+        <p class="eyebrow">
+            topics / {shelf}
         </p>
-        <h1 class="font-sans text-3xl sm:text-4xl font-medium tracking-tight text-main mb-3">{pageTitle}</h1>
+        <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main mb-3">{pageTitle}</h1>
         <p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl mb-12">
-            Only tags that appear on your <span class="text-main/90">{shelfLabel}</span> shelf — nothing pulled in from the
+            Only tags that appear on your <span class="text-main">{shelfLabel}</span> shelf — nothing pulled in from the
             other tab.
         </p>
 
@@ -43,7 +43,7 @@ const pageTitle = `Topics · ${shelfLabel}`;
                             href={withReadsBrowseQuery(readsShelfPath(shelf), { topic: t.slug })}
                             class="flex items-baseline justify-between gap-4 py-4 group"
                         >
-                            <span class="font-sans text-base text-main group-hover:opacity-75 transition-opacity duration-200">
+                            <span class="font-sans text-base text-main group-hover:text-accent ">
                                 {t.label}
                             </span>
                             <span class="font-mono text-xs text-muted tabular-nums shrink-0">{t.count}</span>
@@ -60,7 +60,7 @@ const pageTitle = `Topics · ${shelfLabel}`;
         }
 
         <p class="mt-10 text-sm text-muted">
-            <a href="/reads/topics/" class="text-main/90 hover:opacity-80 transition-opacity duration-200">
+            <a href="/reads/topics/" class="text-main hover:text-accent inline-flex items-center min-h-6">
                 Show topics across both shelves →
             </a>
         </p>

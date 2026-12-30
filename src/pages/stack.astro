@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SimpleIcon from '../components/SimpleIcon.astro';
-import type { SimpleIcon } from 'simple-icons';
 import {
     software,
     modelRankings,
@@ -18,9 +17,9 @@ const tagBase = 'font-mono text-xs px-1.5 py-0.5 leading-tight border';
 const tagNeutral =
     'border-zinc-500/30 bg-zinc-400/[0.05] text-zinc-600 dark:border-zinc-500/25 dark:bg-zinc-400/[0.04] dark:text-zinc-400';
 const tagViolet =
-    'border-violet-600/35 bg-violet-500/[0.06] text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/[0.05] dark:text-violet-400';
+    'border-violet-600/35 bg-violet-500/[0.06] text-violet-700 dark:border-violet-400/25 dark:bg-violet-400/[0.05] dark:text-violet-300';
 const tagEmerald =
-    'border-emerald-600/35 bg-emerald-500/[0.06] text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05] dark:text-emerald-400';
+    'border-emerald-600/35 bg-emerald-500/[0.06] text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-400/[0.05] dark:text-emerald-400';
 const tagSky =
     'border-sky-600/35 bg-sky-500/[0.06] text-sky-800 dark:border-sky-400/25 dark:bg-sky-400/[0.06] dark:text-sky-300';
 
@@ -39,229 +38,89 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
 ---
 
 <BaseLayout title={title} {description} showHeader={false}>
-    <article class="pt-16 sm:pt-24 pb-16 sm:pb-24">
-        <header class="mb-12 sm:mb-16">
-            <p class="font-mono text-xs text-muted mb-4 select-none">
-                <span class="opacity-50">{'// '}</span>stack / tools / rankings
+    <article class="page">
+        <header class="mb-7 sm:mb-9">
+            <p class="eyebrow">
+                stack / tools / rankings
             </p>
             <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">{title}</h1>
             <p
-                class="mt-6 max-w-2xl border-l border-main/20 dark:border-main/25 pl-3.5 text-[0.7rem] sm:text-xs text-muted/75 dark:text-muted/70 leading-relaxed tracking-wide"
+                class="mt-5 max-w-[72ch] text-sm text-muted leading-relaxed"
             >
-                <span class="font-mono text-muted/90">Disclaimer.</span>{' '}
+                <span class="font-mono text-main">Disclaimer.</span>{' '}
                 Rankings here are my personal opinions — not universal truth or a live snapshot of the current state of the field. I still
                 review anything that touches production; models speed exploration but do not replace ownership.
             </p>
         </header>
 
-        <!-- State of AI -->
-        <section class="mb-20 sm:mb-24" aria-label="State of AI">
-            <div class="space-y-12">
-                <div>
-                    <h2 class="font-sans text-xl font-medium text-main mb-6">Models</h2>
-                    <div class="space-y-5">
-                        {
-                            modelRankings.map((item) => (
-                                <article class="border border-main/20 bg-muted/30 dark:bg-muted/20 overflow-hidden">
-                                    <div class="flex flex-col sm:flex-row sm:items-stretch">
-                                        <div class="font-mono text-xs text-muted tabular-nums px-4 py-3 sm:px-5 sm:py-4 border-b sm:border-b-0 sm:border-r border-main/15 bg-main/[0.03] shrink-0 sm:w-14 flex sm:items-start">
-                                            {item.rank}
-                                        </div>
-                                        <div class="flex-1 px-4 py-4 sm:px-6 sm:py-5 min-w-0">
-                                            <div class="flex flex-wrap items-start gap-4 gap-y-3">
-                                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-main/15 bg-main/5 text-main">
-                                                    <SimpleIcon sprite icon={item.icon} class="h-6 w-6" title={item.name} viewBox={item.viewBox} />
-                                                </span>
-                                                <div class="min-w-0 flex-1">
-                                                    <h3 class="font-sans text-lg font-medium text-main leading-tight">
-                                                        {item.name}
-                                                    </h3>
-                                                    <div class="mt-2 flex flex-wrap gap-1.5">
-                                                        {item.tags.map((t) => (
-                                                            <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>
-                                                        ))}
-                                                    </div>
-                                                    <p class="mt-3 text-sm text-muted leading-relaxed">{item.body}</p>
-                                                    {item.pros && item.pros.length > 0 && (
-                                                        <div class="mt-4 grid sm:grid-cols-2 gap-6 text-sm">
-                                                            <div>
-                                                                <p class="font-mono text-xs mb-1.5 text-main">
-                                                                    <span class="text-emerald-700 dark:text-emerald-400">+</span>
-                                                                    <span class="text-muted ml-1.5">Pros</span>
-                                                                </p>
-                                                                <ul class="space-y-1 text-muted list-disc pl-4 marker:text-main/40">
-                                                                    {item.pros.map((p) => (
-                                                                        <li>{p}</li>
-                                                                    ))}
-                                                                </ul>
-                                                            </div>
-                                                            {item.cons && item.cons.length > 0 && (
-                                                                <div>
-                                                                    <p class="font-mono text-xs mb-1.5 text-main">
-                                                                        <span class="text-amber-800 dark:text-amber-300">−</span>
-                                                                        <span class="text-muted ml-1.5">Cons</span>
-                                                                    </p>
-                                                                    <ul class="space-y-1 text-muted list-disc pl-4 marker:text-main/40">
-                                                                        {item.cons.map((c) => (
-                                                                            <li>{c}</li>
-                                                                        ))}
-                                                                    </ul>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))
-                        }
-                    </div>
-
-                    <div class="mt-8">
-                        <h3 class="font-sans text-base font-medium text-main mb-4">Honorable Mentions</h3>
-                        <ul class="space-y-3">
-                            {
-                                modelHonorableMentions.map((item) => (
-                                    <li class="border border-main/15 bg-muted/20 dark:bg-muted/15 px-4 py-3.5 sm:px-5">
-                                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                                            <p class="font-sans text-sm font-medium text-main">{item.name}</p>
-                                            <div class="flex flex-wrap gap-1.5">
-                                                {item.tags.map((t) => (
-                                                    <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <p class="mt-1.5 text-sm text-muted leading-relaxed">{item.use}</p>
-                                    </li>
-                                ))
-                            }
-                        </ul>
-                    </div>
-                </div>
-
-                <div>
-                    <h2 class="font-sans text-xl font-medium text-main mb-6">Harnesses</h2>
-                    <div class="space-y-5">
-                        {
-                            harnessRankings.map((item) => (
-                                <article class="border border-main/20 bg-muted/30 dark:bg-muted/20 overflow-hidden">
-                                    <div class="flex flex-col sm:flex-row sm:items-stretch">
-                                        <div class="font-mono text-xs text-muted tabular-nums px-4 py-3 sm:px-5 sm:py-4 border-b sm:border-b-0 sm:border-r border-main/15 bg-main/[0.03] shrink-0 sm:w-14 flex sm:items-start">
-                                            {item.rank}
-                                        </div>
-                                        <div class="flex-1 px-4 py-4 sm:px-6 sm:py-5 min-w-0">
-                                            <div class="flex flex-wrap items-start gap-4 gap-y-3">
-                                                <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-main/15 bg-main/5 text-main">
-                                                    <SimpleIcon sprite icon={item.icon} class="h-6 w-6" title={item.name} viewBox={item.viewBox} />
-                                                </span>
-                                                <div class="min-w-0 flex-1">
-                                                    <h3 class="font-sans text-lg font-medium text-main leading-tight">
-                                                        {item.name}
-                                                    </h3>
-                                                    <div class="mt-2 flex flex-wrap gap-1.5">
-                                                        {item.tags.map((t) => (
-                                                            <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>
-                                                        ))}
-                                                    </div>
-                                                    <p class="mt-3 text-sm text-muted leading-relaxed">{item.body}</p>
-                                                    {item.pros && item.pros.length > 0 && (
-                                                        <div class="mt-4 grid sm:grid-cols-2 gap-6 text-sm">
-                                                            <div>
-                                                                <p class="font-mono text-xs mb-1.5 text-main">
-                                                                    <span class="text-emerald-700 dark:text-emerald-400">+</span>
-                                                                    <span class="text-muted ml-1.5">Pros</span>
-                                                                </p>
-                                                                <ul class="space-y-1 text-muted list-disc pl-4 marker:text-main/40">
-                                                                    {item.pros.map((p) => (
-                                                                        <li>{p}</li>
-                                                                    ))}
-                                                                </ul>
-                                                            </div>
-                                                            {item.cons && item.cons.length > 0 && (
-                                                                <div>
-                                                                    <p class="font-mono text-xs mb-1.5 text-main">
-                                                                        <span class="text-amber-800 dark:text-amber-300">−</span>
-                                                                        <span class="text-muted ml-1.5">Cons</span>
-                                                                    </p>
-                                                                    <ul class="space-y-1 text-muted list-disc pl-4 marker:text-main/40">
-                                                                        {item.cons.map((c) => (
-                                                                            <li>{c}</li>
-                                                                        ))}
-                                                                    </ul>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </article>
-                            ))
-                        }
-                    </div>
-
-                    <div class="mt-8">
-                        <h3 class="font-sans text-base font-medium text-main mb-4">Honorable Mentions</h3>
-                        <ul class="space-y-3">
-                            {
-                                harnessHonorableMentions.map((item) => (
-                                    <li class="border border-main/15 bg-muted/20 dark:bg-muted/15 px-4 py-3.5 sm:px-5">
-                                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                                            <p class="font-sans text-sm font-medium text-main">{item.name}</p>
-                                            <div class="flex flex-wrap gap-1.5">
-                                                {item.tags.map((t) => (
-                                                    <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <p class="mt-1.5 text-sm text-muted leading-relaxed">{item.use}</p>
-                                    </li>
-                                ))
-                            }
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tech stack (languages, platforms, tooling) -->
-        <section class="mb-8" aria-labelledby="state-software-heading">
-            <div class="border-b border-main/20 pb-3.5 mb-6">
-                <h2 id="state-software-heading" class="font-sans text-3xl sm:text-4xl font-semibold tracking-tight text-main leading-tight">
-                    Tech stack
-                </h2>
-            </div>
-
-            <div class="space-y-14">
-                {
-                    software.map((block) => (
-                        <div class="space-y-4">
+        {[
+            { heading: 'Models', items: modelRankings, mentions: modelHonorableMentions },
+            { heading: 'Harnesses', items: harnessRankings, mentions: harnessHonorableMentions }
+        ].map(({ heading, items, mentions }) => (
+            <section class="mb-12">
+                <div class="section-title"><h2>{heading}</h2></div>
+                <ol>
+                    {items.map(item => (
+                        <li class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
                             <div>
-                                <h3 class="font-sans text-lg font-medium text-main">{block.title}</h3>
-                                {block.intro && <p class="mt-1 text-sm text-muted leading-relaxed">{block.intro}</p>}
+                                <div class="flex gap-3 items-center">
+                                    <span class="font-mono text-xs text-accent">{item.rank}</span>
+                                    <SimpleIcon sprite icon={item.icon} class="h-6 w-6 shrink-0" title={item.name} viewBox={item.viewBox} />
+                                    <h3 class="text-lg font-medium leading-tight">{item.name}</h3>
+                                </div>
+                                <div class="flex flex-wrap gap-1 mt-3">
+                                    {item.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
+                                </div>
                             </div>
-                            <ul class="space-y-4">
-                                {block.rows.map((row) => (
-                                    <li class="border border-main/20 bg-muted/40 dark:bg-muted/25 px-4 py-4 sm:px-5 sm:py-5">
-                                        <div class="flex flex-wrap items-center gap-2 mb-3">
-                                            {row.icon.map((ico) => (
-                                                <span class="text-main/90 inline-flex h-8 w-8 items-center justify-center border border-main/15 bg-main/5">
-                                                    <SimpleIcon sprite icon={ico} class="h-4 w-4" title={ico.title} />
-                                                </span>
-                                            ))}
+                            <div class="text-[.95rem] leading-relaxed max-w-[72ch]">
+                                <p>{item.body}</p>
+                                <div class="grid gap-3 sm:grid-cols-2 sm:gap-6 mt-3 text-sm text-muted">
+                                    {[{label:'Pros', list:item.pros}, {label:'Cons', list:item.cons}].map(({label,list}) => list?.length && (
+                                        <div>
+                                            <h4 class="font-medium text-main mb-1">{label}</h4>
+                                            <ul class="list-disc pl-4 space-y-1">{list.map(entry => <li>{entry}</li>)}</ul>
                                         </div>
-                                        <p class="font-mono text-sm text-main leading-snug">{row.label}</p>
-                                        {row.detail && <p class="mt-2 text-sm text-muted leading-relaxed">{row.detail}</p>}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))
-                }
-            </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
+                <h3 class="mt-6 mb-3 text-lg font-medium">Honorable Mentions</h3>
+                <ul class="grid gap-4 sm:grid-cols-2">
+                    {mentions.map(item => (
+                        <li>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <strong class="font-medium mr-1">{item.name}</strong>
+                                {item.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
+                            </div>
+                            <p class="mt-1 text-sm leading-relaxed text-muted">{item.use}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+        <section>
+            <div class="section-title"><h2>Tech stack</h2></div>
+            {software.map(block => (
+                <section class="grid md:grid-cols-[30%_1fr] gap-4 md:gap-7 py-6 border-b border-main">
+                    <div>
+                        <h3 class="text-lg font-medium">{block.title}</h3>
+                        <p class="mt-1 text-sm leading-relaxed text-muted">{block.intro}</p>
+                    </div>
+                    <ul class="space-y-5">
+                        {block.rows.map(row => (
+                            <li>
+                                <div class="flex flex-wrap gap-2 items-center">
+                                    {row.icon.map(ico => <SimpleIcon sprite icon={ico} class="h-5 w-5" />)}
+                                    <p class="font-mono text-sm">{row.label}</p>
+                                </div>
+                                {row.detail && <p class="mt-2 text-sm text-muted leading-relaxed max-w-[72ch]">{row.detail}</p>}
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
         </section>
     </article>
 </BaseLayout>

@@ -54,3 +54,20 @@ it('warns and leaves all HTML untouched without Sharp', async () => {
     expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Sharp is unavailable'));
     expect(await readFile(page, 'utf8')).toBe(html);
 });
+
+it('uses a tiny inline project preview and links wide screenshots to the original without nesting links', async () => {
+    const folder = join(dir, 'projects', 'sample');
+    await mkdir(folder, { recursive: true });
+    const project = join(folder, 'index.html');
+    await writeFile(project, '<p><img src="/screen.webp" alt="Overview"></p><a href="/"><img src="/screen.webp"></a>');
+    await writeFile(page, '<span data-project-preview="/projects/sample/"></span>');
+    await sharp({ create: { width: 800, height: 500, channels: 3, background: 'white' } })
+        .webp()
+        .toFile(join(dir, 'screen.webp'));
+    await optimizeImages(pathToFileURL(dir), site, logger);
+    const out = await readFile(project, 'utf8');
+    expect(out).toContain('href="/screen.webp"><img');
+    expect(out).toContain('<a href="/"><img');
+    expect(out.match(/fetchpriority="high"/g)).toHaveLength(1);
+    expect(await readFile(page, 'utf8')).toContain('background-image:url(data:image/webp;base64,');
+});

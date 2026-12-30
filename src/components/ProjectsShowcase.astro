@@ -3,59 +3,37 @@ import type { CollectionEntry } from 'astro:content';
 import ProjectPreview from './ProjectPreview.astro';
 import { activeProjects, archivedProjects, sortFeaturedProjects, sortItemsByDateDesc } from '../utils/data-utils';
 
-type Props = { projects: CollectionEntry<'projects'>[]; showArchived?: boolean };
-
-const { projects, showArchived = false } = Astro.props;
-const active = activeProjects(projects);
-const archived = showArchived ? archivedProjects(projects) : [];
-const featuredProjects = active.filter(({ data }) => data.isFeatured).sort(sortFeaturedProjects).slice(0, 3);
-const allProjects = active.sort(sortItemsByDateDesc);
+type Props = { projects: CollectionEntry<'projects'>[]; home?: boolean };
+const { projects: collection, home } = Astro.props;
+const projects = activeProjects(collection);
+const archived = home ? [] : archivedProjects(collection);
+const featured = projects.filter(p => p.data.isFeatured).sort(sortFeaturedProjects).slice(0, 3);
+const remaining = projects.filter(p => !featured.includes(p)).sort(sortItemsByDateDesc);
 ---
-
-<div class="projects-showcase">
+{featured.length > 0 && (
     <section aria-labelledby="featured-projects-heading">
-        <h2 id="featured-projects-heading" class="font-mono text-xs font-normal text-muted mb-8">
-            <span class="opacity-50 select-none">{'// '}</span>Featured Projects
-        </h2>
-        <div>
-            {featuredProjects.map((project) => <ProjectPreview project={project} headingLevel="h3" />)}
+        <div class="section-title">
+            <h2 id="featured-projects-heading">Featured Projects</h2>
+            {home && <a href="/projects/">All Projects ({projects.length})</a>}
         </div>
+        {featured.map(project => <ProjectPreview project={project} headingLevel="h3" featured />)}
     </section>
-
-    <details class="all-projects mt-10 sm:mt-12 border border-main/15 px-4 sm:px-5 hover:border-main/25 open:border-accent/25 transition-colors duration-200">
-        <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer select-none list-none text-muted hover:text-main transition-colors duration-200 [&::-webkit-details-marker]:hidden">
-            <h2 class="font-mono text-xs font-normal">
-                All Projects <span class="ml-1 text-muted/70 tabular-nums">({allProjects.length})</span>
-            </h2>
-            <span class="disclosure-indicator font-mono text-base leading-none" aria-hidden="true"></span>
-        </summary>
-        <div class="border-t border-main/15 pb-4">
-            {allProjects.map((project) => <ProjectPreview project={project} headingLevel="h3" />)}
-        </div>
-    </details>
-
-    {
-        archived.length > 0 && (
-            <section class="mt-16 sm:mt-20" aria-labelledby="archived-projects-heading">
-                <h2 id="archived-projects-heading" class="font-mono text-xs font-normal text-muted mb-4">
-                    <span class="opacity-50 select-none">{'// '}</span>Archived
-                </h2>
-                <div>
-                    {archived.map((project) => (
-                        <ProjectPreview project={project} headingLevel="h3" />
-                    ))}
-                </div>
-            </section>
-        )
-    }
-</div>
-
+)}
+{!home && remaining.length > 0 && (
+    <section class="mt-10">
+        <div class="section-title"><h2>{featured.length ? 'more projects' : 'All Projects'}</h2></div>
+        {remaining.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
+    </section>
+)}
+{home && !featured.length && <a href="/projects/">All Projects ({projects.length})</a>}
+{archived.length > 0 && (
+    <section class="archive mt-14" aria-labelledby="archived-projects-heading">
+        <h2 id="archived-projects-heading" class="font-mono text-sm text-muted pb-3 border-b border-main">Archived</h2>
+        {archived.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
+    </section>
+)}
 <style>
-    .disclosure-indicator::before {
-        content: '+';
-    }
-
-    details[open] .disclosure-indicator::before {
-        content: '−';
-    }
+    .archive :global(.project-row) { padding-block: 1rem; }
+    .archive :global(.project-title) { font-size: 1.125rem; }
+    .archive :global(p) { font-size: .9375rem; }
 </style>

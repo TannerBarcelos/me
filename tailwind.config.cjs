@@ -3,7 +3,7 @@ const defaultTheme = require('tailwindcss/defaultTheme');
 module.exports = {
     // Build-time loader code has no markup; scanning it would emit stray utilities.
     content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}', '!./src/loaders/**'],
-    darkMode: 'class',
+    darkMode: ['variant', ['&:is(.dark *)', '@media (prefers-color-scheme: dark) { &:is(html:not([data-theme]) *) }']],
     theme: {
         fontFamily: {
             sans: ['IBM Plex Sans Variable', 'Plex Sans Fallback', ...defaultTheme.fontFamily.sans],

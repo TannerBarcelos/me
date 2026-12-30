@@ -19,8 +19,8 @@ const { read, class: className, headingLevel = 'h2', showTopicTags = true, hideM
 const { title, authors, kind, description, topics, publicationYear, addedDate, url, readProgress } = read.data;
 const topicSlugList = topics.map(slugifyTopic).filter(Boolean).join(' ');
 const siteLabel = url ? externalLinkSiteLabel(url) : null;
-const overlayLabel = siteLabel ? `View on ${siteLabel}` : null;
-const ariaLabel = url ? `${title} — ${overlayLabel} (opens in new tab)` : undefined;
+const destinationLabel = siteLabel ? `View on ${siteLabel}` : null;
+const ariaLabel = url ? `${title} — ${destinationLabel} (opens in new tab)` : undefined;
 
 const shellClass =
     'read-preview group relative block focus-visible:outline-offset-4' + (className ? ` ${className}` : '');
@@ -36,7 +36,7 @@ const rowProps = {
     addedYear: addedDate.getFullYear(),
     headingLevel,
     showTopicTags,
-    overlayLabel,
+    destinationLabel,
     hideMetaBadgesOnMobile
 };
 ---
@@ -56,7 +56,7 @@ const rowProps = {
         </a>
     ) : (
         <div class:list={[shellClass]} data-read-kind={kind} data-read-topic-slugs={topicSlugList}>
-            <ReadPreviewRow {...rowProps} overlayLabel={null} />
+            <ReadPreviewRow {...rowProps} destinationLabel={null} />
         </div>
     )
 }

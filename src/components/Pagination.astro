@@ -7,7 +7,7 @@ const { page, class: className } = Astro.props;
         page.url.prev ? (
             <a
                 href={page.url.prev}
-                class="font-mono text-xs text-muted hover:text-main transition-colors duration-200 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
+                class="font-mono text-xs text-muted hover:text-main inline-flex items-center min-h-11 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
                 aria-label={`Go to page ${page.currentPage - 1} of ${page.lastPage}`}
             >
                 ← Prev
@@ -17,7 +17,7 @@ const { page, class: className } = Astro.props;
         )
     }
 
-    <span class="font-mono text-xs text-muted/60" aria-current="page">
+    <span class="font-mono text-xs text-muted" aria-current="page">
         {page.currentPage} / {page.lastPage}
     </span>
 
@@ -25,7 +25,7 @@ const { page, class: className } = Astro.props;
         page.url.next ? (
             <a
                 href={page.url.next}
-                class="font-mono text-xs text-muted hover:text-main transition-colors duration-200 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
+                class="font-mono text-xs text-muted hover:text-main inline-flex items-center min-h-11 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
                 aria-label={`Go to page ${page.currentPage + 1} of ${page.lastPage}`}
             >
                 Next →
