@@ -24,4 +24,4 @@ Some material is worth learning but hard to find time to read, such as a dense p
 ## How I plan to build it
 
 - **Rewriting first:** I will focus on turning text into something made for listening, more than on the voice.
-- **Editing choices:** The main work is deciding what to cut, expand, reorder and repeat.
+- **Editing choices:** The main work will be deciding what to cut, expand, reorder and repeat.

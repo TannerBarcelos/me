@@ -26,7 +26,7 @@ Many podcast apps put every episode in one queue. Playing something new can push
 
 ## How I plan to build it
 
-- **Native app:** I use Swift and SwiftUI, Apple's tools for building iPhone apps.
+- **Native app:** I will use Swift and SwiftUI, Apple's tools for building iPhone apps.
 - **Shared progress:** An episode in two queues will have one resume point, while each queue keeps its own order.
 - **Local storage:** Queues will be stored on the phone, so the first version will need no account.
 - **Embeddings for search:** Episode descriptions will become embeddings, lists of numbers that represent meaning, which can be compared with a request.

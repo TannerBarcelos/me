@@ -11,7 +11,7 @@ technologies:
   - SwiftUI
 ---
 
-**Status:** Relay is planned. The repository holds the product documents I wrote, and no code.
+**Status:** Relay is planned. The repository holds the product documents I wrote. There is no code yet.
 
 ## The problem
 

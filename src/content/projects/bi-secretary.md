@@ -29,7 +29,7 @@ Without this app, getting answers from business data means writing SQL, the lang
 
 - **Questions:** Users type a question in everyday language and get an answer in the chat.
 - **Topics:** Questions can cover business metrics, trends, and performance.
-- **Charts:** The app can turn the results into charts and graphs.
+- **Charts:** The app can turn the results into charts.
 - **Dashboards:** Users can explore the data in interactive dashboards.
 
 ## How it's built

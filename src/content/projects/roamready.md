@@ -27,7 +27,9 @@ seo:
 <img src="/roamready-assistant.webp" alt="Assistant answering a question about a water heater and showing the cited passage from page 2 of the manual" width="720" height="1564" style="width: 30%; min-width: 140px; height: auto; margin: 0;" />
 </div>
 
-**Status:** RoamReady is in beta on TestFlight, Apple's app for testing, and testers are using it now. It will be a free download on the App Store, with no ads. RoamReady Pro unlocks adding, editing and the Assistant, as a monthly or yearly subscription with a one-week free trial or a one-time Lifetime purchase. To try it now, [get in touch](/contact/) for an invite.
+_Shown with sample data._
+
+**Status:** RoamReady is in beta on TestFlight, Apple's app for testing, and testers are using it now. It will be a free download on the App Store, with no ads. RoamReady Pro unlocks the Assistant and lets you add and edit your own trips, as a monthly or yearly subscription with a one-week free trial or a one-time Lifetime purchase. To try it now, [get in touch](/contact/) for an invite.
 
 ## The problem
 
@@ -48,6 +50,6 @@ On my first trip with a new trailer, I arrived at dusk with no signal. My bookin
 
 - **Native Apple app:** I wrote it in Swift and SwiftUI. It has no server and needs no account.
 - **Offline first:** Your data is stored on the device. If iCloud is on, it also syncs to your private iCloud storage.
-- **Private AI:** The Assistant runs on Apple's on-device model, so questions and documents never leave the device.
+- **Private AI:** The Assistant runs on Apple's on-device model. It doesn't send your questions or documents to an outside AI service.
 - **Document search:** The app searches by exact words and by meaning, and checks that a document hasn't changed before citing it.
 - **Tests:** Automated tests cover the main rules and measure how well the Assistant finds answers in documents.

@@ -20,7 +20,7 @@ seo:
 
 ![CoinInsights page for Bitcoin, with the current price, buttons for 7 to 365 days and a 90-day price chart](/coin.webp)
 
-**Status:** A personal project from when I was learning to code, last updated in March 2024. The site is still online, and you need an account to see the coin pages.
+**Status:** A personal project from when I was learning to code, last updated in March 2024. The site is [still online](https://coininsights.vercel.app), and you need an account to see the coin pages.
 
 ## The problem
 

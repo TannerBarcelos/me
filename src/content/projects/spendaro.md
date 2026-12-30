@@ -23,7 +23,7 @@ seo:
 
 _The dashboard, shown with test data._
 
-**Status:** Paused. I built a web app and the API (the server it talks to), and last changed the API in December 2024.
+**Status:** Paused. I built the API (the server behind the app) and part of the web app, and last worked on them in December 2024.
 
 ## The problem
 
@@ -32,8 +32,8 @@ Spendaro is for people who want to plan their money before they spend it. It use
 ## What it does
 
 - **Budgets:** Users create budgets, mark favorites and archive old ones.
-- **Categories and items:** Each budget splits into categories, and money is assigned to items inside them.
-- **Transactions:** Users record each transaction with an amount, a date and a description.
+- **Categories and items:** The API splits a budget into categories and assigns money to items inside them. The web screens for this are unfinished.
+- **Transactions:** The API records each transaction with an amount, a date and a description. The web app can show transactions but not add them.
 - **Dashboard:** One page shows active budgets, recent transactions and how much money still needs a job.
 
 I also planned shared family budgets and an AI assistant, but didn't build them.
@@ -42,5 +42,5 @@ I also planned shared family budgets and an AI assistant, but didn't build them.
 
 - **Web app:** I used React and TypeScript, with TanStack Router and TanStack Query to handle pages and load data.
 - **API:** The server uses Fastify, a Node.js framework, and stores data in PostgreSQL. It generates its documentation from the code.
-- **Rate limits:** Redis, a fast data store, counts requests so that no one can overload the API.
+- **Rate limits:** Redis, a fast data store, counts requests, and the API refuses more from anyone who passes the limit.
 - **Sign-in:** Clerk, an outside service, handles accounts, so my database stores only a user ID.
