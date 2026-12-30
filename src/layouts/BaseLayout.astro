@@ -3,9 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
-import '@fontsource-variable/ibm-plex-sans';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/400-italic.css';
+import sans from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 export type Props = HeadProps & { showHeader?: boolean };
 
@@ -18,11 +17,31 @@ const contentMaxWidthClass = 'max-w-4xl';
 <html lang="en" class="antialiased break-words">
     <head>
         <BaseHead {...head} />
+        <link rel="preload" as="font" href={sans} type="font/woff2" crossorigin />
+        <link rel="preload" as="font" href={mono} type="font/woff2" crossorigin />
+        <meta name="theme-color" content="#f6f5f0" />
         <script is:inline>
-            // Prevent theme flash on load
-            if (localStorage.theme === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
+            (() => {
+                if (document.documentElement.dataset.theme) return;
+                const system = matchMedia('(prefers-color-scheme: dark)');
+                function apply(doc, theme) {
+                    const dark = theme ? theme === 'dark' : system.matches;
+                    doc.documentElement.classList.toggle('dark', dark);
+                    doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+                    doc.querySelector('meta[name="theme-color"]').content = dark ? '#0d0d0b' : '#f6f5f0';
+                }
+                let choice;
+                try { choice = localStorage.theme; } catch {}
+                apply(document, choice);
+                document.addEventListener('astro:before-swap', e => apply(e.newDocument, choice));
+                system.addEventListener('change', () => apply(document, choice));
+                document.addEventListener('click', e => {
+                    if (!e.target.closest('.theme-toggle-trigger')) return;
+                    choice = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+                    apply(document, choice);
+                    try { localStorage.theme = choice; } catch {}
+                });
+            })();
         </script>
         <ClientRouter transition:animate={'fade'} />
     </head>
@@ -35,12 +54,13 @@ const contentMaxWidthClass = 'max-w-4xl';
             <Footer contentMaxWidthClass={contentMaxWidthClass} />
         </div>
         <script>
-            // WebMCP tools for in-browser AI agents. Bundled module scripts run once per full page load,
-            // so the tools stay registered across ClientRouter navigations.
-            import { registerSiteTools } from '../webmcp/register-tools';
-
-            const controller = registerSiteTools();
-            import.meta.hot?.dispose(() => controller?.abort());
+            // The module runs once per document, including across ClientRouter swaps.
+            if (document.modelContext?.registerTool) {
+                import('../webmcp/register-tools').then(({ registerSiteTools }) => {
+                    const controller = registerSiteTools();
+                    import.meta.hot?.dispose(() => controller?.abort());
+                });
+            }
         </script>
     </body>
 </html>

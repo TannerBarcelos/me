@@ -6,8 +6,8 @@ module.exports = {
     darkMode: 'class',
     theme: {
         fontFamily: {
-            sans: ['IBM Plex Sans Variable', 'IBM Plex Sans', ...defaultTheme.fontFamily.sans],
-            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+            sans: ['IBM Plex Sans Variable', 'Plex Sans Fallback', ...defaultTheme.fontFamily.sans],
+            mono: ['IBM Plex Mono', 'Plex Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
         },
         extend: {
             textColor: {

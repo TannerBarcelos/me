@@ -5,8 +5,7 @@ import BookshelfShelfPanel from '../../../components/BookshelfShelfPanel.astro';
 import BookshelfShelfToggle from '../../../components/BookshelfShelfToggle.astro';
 import ReadPreview from '../../../components/ReadPreview.astro';
 import ReadsBrowseStrip from '../../../components/ReadsBrowseStrip.astro';
-import { READ_KINDS, type ReadKind } from '../../../data/read-kinds';
-import { READ_SHELVES } from '../../../data/read-shelves';
+import { READ_SHELVES, type ReadShelf } from '../../../data/read-shelves';
 import { sortLeisureReads, sortReadsByAddedDesc } from '../../../utils/data-utils';
 import { kindsFromReads, topicsFromReads } from '../../../utils/reads-browse';
 
@@ -14,26 +13,10 @@ export function getStaticPaths() {
     return READ_SHELVES.map((shelf) => ({ params: { shelf } }));
 }
 
-const topicQ = Astro.url.searchParams.get('topic')?.trim();
-const topicSlug = topicQ && topicQ.length > 0 ? topicQ : undefined;
-const rawKind = Astro.url.searchParams.get('kind');
-const urlKind =
-    rawKind && (READ_KINDS as readonly string[]).includes(rawKind) ? (rawKind as ReadKind) : undefined;
-
-const allReads = (await getCollection('reads')).sort(sortReadsByAddedDesc);
-const technicalReadsAll = allReads.filter((r) => r.data.shelf === 'technical');
-const leisureReadsAll = allReads.filter((r) => r.data.shelf === 'leisure').sort(sortLeisureReads);
-
-/** Topic filter is applied client-side (static HTML is shared for all `?topic=` values). */
-const technicalReads = technicalReadsAll;
-const leisureReads = leisureReadsAll;
-
-const technicalTopics = topicsFromReads(technicalReadsAll);
-const leisureTopics = topicsFromReads(leisureReadsAll);
-const technicalKinds = kindsFromReads(technicalReadsAll);
-const leisureKinds = kindsFromReads(leisureReadsAll);
-
-const browseActive = topicSlug ? { type: 'topic' as const, slug: topicSlug } : { type: 'all' as const };
+const shelf = Astro.params.shelf as ReadShelf;
+const reads = (await getCollection('reads'))
+    .filter(read => read.data.shelf === shelf)
+    .sort(shelf === 'leisure' ? sortLeisureReads : sortReadsByAddedDesc);
 ---
 
 <BaseLayout
@@ -50,42 +33,13 @@ const browseActive = topicSlug ? { type: 'topic' as const, slug: topicSlug } : {
         </h1>
 
         <BookshelfShelfToggle pathname={Astro.url.pathname}>
-            <BookshelfShelfPanel shelf="technical">
-                <ReadsBrowseStrip
-                    pathname={Astro.url.pathname}
-                    presentKinds={technicalKinds}
-                    topics={technicalTopics}
-                    active={browseActive}
-                    shelf="technical"
-                    urlKind={urlKind}
-                />
+            <BookshelfShelfPanel shelf={shelf}>
+                <ReadsBrowseStrip pathname={Astro.url.pathname} presentKinds={kindsFromReads(reads)} topics={topicsFromReads(reads)}
+                    active={{ type: 'all' }} shelf={shelf} />
                 <div data-bookshelf-read-list>
-                    {
-                        technicalReads.length > 0 ? (
-                            technicalReads.map((read) => <ReadPreview read={read} />)
-                        ) : (
-                            <p class="text-muted text-sm py-8">Nothing on the technical shelf yet.</p>
-                        )
-                    }
-                </div>
-            </BookshelfShelfPanel>
-            <BookshelfShelfPanel shelf="leisure">
-                <ReadsBrowseStrip
-                    pathname={Astro.url.pathname}
-                    presentKinds={leisureKinds}
-                    topics={leisureTopics}
-                    active={browseActive}
-                    shelf="leisure"
-                    urlKind={urlKind}
-                />
-                <div data-bookshelf-read-list>
-                    {
-                        leisureReads.length > 0 ? (
-                            leisureReads.map((read) => <ReadPreview read={read} />)
-                        ) : (
-                            <p class="text-muted text-sm py-8">Nothing on the leisure shelf yet.</p>
-                        )
-                    }
+                    {reads.length ? reads.map(read => <ReadPreview read={read} />) : (
+                        <p class="text-muted text-sm py-8">Nothing on the {shelf} shelf yet.</p>
+                    )}
                 </div>
             </BookshelfShelfPanel>
         </BookshelfShelfToggle>
