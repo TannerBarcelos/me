@@ -1,52 +1,42 @@
 ---
 title: 'CoinInsights'
-description: CoinInsights is a cryptocurrency portfolio tracker that provides real-time market data, portfolio analysis, and personalized insights to help users make informed investment decisions.
+description: 'A web app for people who follow cryptocurrency and want prices, price history and news for each coin in one place.'
 publishDate: 'Oct 04 2022'
 lane: apps
 tags:
   - live
-github: 'https://github.com/tannerbarcelos/coininsights'
+github: 'https://github.com/TannerBarcelos/Coinsights'
 technologies:
   - React
-  - Redux
   - Chart.js
   - Firebase
+  - CoinGecko API
+  - Bootstrap
 seo:
   image:
     src: '/coin.webp'
-    alt: Project preview
+    alt: CoinInsights page for Bitcoin with a line chart of its price over 90 days
 ---
 
-![Project preview](/coin.webp)
+![CoinInsights page for Bitcoin, with the current price, buttons for 7 to 365 days and a 90-day price chart](/coin.webp)
 
-**Project Overview:**
-CoinInsights is a cryptocurrency portfolio tracker that provides up to date crypto market data as well as latest crypto news aggregated by coin. Users can add coins to a watch list and gain understanding on coin performance over time.
+**Status:** A personal project from when I was learning to code, last updated in March 2024. The site is still online, and you need an account to see the coin pages.
 
-## Objectives
+## The problem
 
-1. Provide real-time market data for popular cryptocurrencies.
-2. Allow users to track coin performance over time.
-3. Aggregate latest news for each coin so you can get a better understanding of the coin's performance within context of the application.
+A coin's price, history and news often sit on different sites. CoinInsights puts them together.
 
-## Features
+## What it does
 
-1. **Real-Time Market Data:**
+- **Coin list:** Shows each coin's rank, price in US dollars and market cap (the total value of all its coins).
+- **Price chart:** Shows a coin's price over the last 7, 14, 30, 90 or 365 days.
+- **News:** Lists recent articles about the coin you open.
+- **Watchlist:** Saves the coins you pick, with their price at the time you added them.
+- **Trending coins:** Shows the coins that are trending on CoinGecko, a crypto data site.
 
-   - Display real-time price, market cap, volume, and price change for popular cryptocurrencies.
-   - Support multiple fiat currencies for price conversion and comparison.
+## How it's built
 
-2. **Dynamic Data Visualization:**
-   - Visualize coin performance over time using interactive charts and graphs.
-   - Analyze historical price trends, trading volume, and market capitalization.
-3. **Personalized Watchlist:**
-   - Create a personalized watchlist of favorite coins for easy tracking.
-   - Receive notifications for price changes, market updates, and news alerts.
-
-## Technology Stack
-
-- Frontend: React, Redux, Chart.js, CoinGecko API
-- Backend: Firebase
-
-## Outcome
-
-CoinInsights has been well-received by cryptocurrency enthusiasts and investors who appreciate its user-friendly interface, real-time data updates, and personalized insights. The application has helped users make informed investment decisions, track their portfolio performance, and stay up-to-date with the latest market trends. Future updates will include additional features such as portfolio analysis tools, price alerts, and social sharing capabilities.
+- **No server of my own:** The React app gets its data directly from outside services, so there is no backend to run.
+- **Sign-in:** Firebase, a Google service, handles accounts and passwords, so I didn't have to store them.
+- **Separate requests:** Prices and news load at the same time, and the chart still appears if the news fails.
+- **Local watchlist:** The list is stored in your browser. That avoids a database, but the list doesn't follow you to another device.

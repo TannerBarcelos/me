@@ -1,6 +1,6 @@
 ---
 title: 'BI Secretary'
-description: BI Secretary is an application that enables NLQ (natural language querying) analytics on critical Visa business data and provides insights to business users all through a conversational interface.
+description: An internal chat app that lets business users at Visa ask questions about business data in everyday language.
 publishDate: 'Jan 02 2024'
 lane: apps
 tags:
@@ -14,40 +14,30 @@ technologies:
 seo:
   image:
     src: '/bi_secretary.webp'
-    alt: Project preview
+    alt: A chat where a user asks a question about business data and gets a table back
 ---
 
-![Project preview](/bi_secretary.webp)
+![A chat where a user asks a question about business data and gets a table back](/bi_secretary.webp)
 
-**Note:** This is a real project that I worked on at Visa, so many details are omitted or generalized to maintain confidentiality.
+**Status:** Deployed to business users inside Visa. I worked on it as part of my job there, so some details are left out for confidentiality.
 
-**Project Overview:**
-BI Secretary is an application that enables NLQ (natural language querying) analytics on critical Visa business data and provides insights to business users all through a conversational interface. By leveraging advanced NLP (natural language processing) techniques, BI Secretary allows users to interact with data in a more intuitive and conversational manner, eliminating the need for complex SQL queries or data visualization tools. The application is designed to democratize data access and empower business users to make informed decisions based on real-time data insights.
+## The problem
 
-## Objectives
+Without this app, getting answers from business data means writing SQL, the language used to query databases, or using data visualization tools. Both take time to learn. BI Secretary lets business users ask for the data in a chat instead.
 
-1. Create a conversational interface for querying and analyzing Visa business data.
-2. Store and process large volumes of data securely and efficiently using internal Visa data platforms.
+## What it does
 
-## Features
+- **Questions:** Users type a question in everyday language and get an answer in the chat.
+- **Topics:** Questions can cover business metrics, trends, and performance.
+- **Charts:** The app can turn the results into charts and graphs.
+- **Dashboards:** Users can explore the data in interactive dashboards.
 
-1. **Natural Language Querying:**
+## How it's built
 
-   - Enable users to ask questions and receive answers in natural language.
-   - Support a wide range of queries related to business metrics, trends, and performance.
+- **User interface:** The part people see and use is built with React, TypeScript, and Visa's internal design components.
+- **Server:** The part that runs behind the scenes uses Python, Flask (a Python web framework), and Visa's own data processing tools.
+- **Data:** The data is stored in Apache Hadoop, Hive, and HBase, which are systems for large data sets, on Visa's internal data platform.
 
-2. **Data Visualization:**
-   - Generate visualizations, charts, and graphs based on user queries using internal Visa data visualization tools and React components.
-   - Provide interactive dashboards for exploring data and identifying patterns.
+## My role
 
-## Technology Stack
-
-> I was responsible for building the UI, but the applications full stack is as follows
-
-- **Frontend:** React, TypeScript, Zustand, Internal Visa UI Library
-- **Backend:** Python, Flask, proprietary Visa data processing tools
-- **Database:** Apache Hadoop, Apache Hive, Apache HBase (all managed by Visa's internal data platform)
-
-## Outcome
-
-BI Secretary was successfully deployed to Visa's internal business users, who found the application intuitive and user-friendly. The conversational interface allowed users to interact with data more naturally, reducing the learning curve associated with traditional data querying tools. The application received positive feedback for its ease of use, real-time insights, and ability to democratize data access within the organization.
+I built the user interface. Others built the server and data systems.

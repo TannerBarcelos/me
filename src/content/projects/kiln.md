@@ -1,38 +1,31 @@
 ---
 title: 'Kiln'
-description: 'An open platform for building, evaluating, packaging, deploying, governing, and operating production agents and intelligent applications.'
+description: 'A planned open platform for developers who need to build, test, deploy and run AI agents in production.'
 publishDate: 'Aug 01 2026'
 lane: ai
 tags:
   - planned
 github: 'https://github.com/tannerbarcelos/kiln'
-seo:
-  description: 'Kiln — an open platform covering the full lifecycle of production agents: build, evaluate, package, deploy, govern, operate.'
 ---
 
-**Note:** This project is **planned**: the repository is staked out and the scope is defined, but implementation has not started. The write-up below describes intent, not shipped behavior.
+**Status:** Planned. The repository holds only a README, and I am still working out the design.
 
-**Project Overview:**
-Getting an agent to work in a notebook is not the hard part. The hard part is everything after: proving it works on more than the three cases you tried, packaging it so it runs the same way somewhere else, deploying it without hand-rolling infrastructure, knowing what it did after the fact, and keeping it inside the bounds someone signed off on.
+## The problem
 
-Today those steps live in different tools that don't know about each other—an eval harness here, a container registry there, tracing in a third place, and policy as a document nobody reads. Kiln is an attempt to treat the agent lifecycle as one platform concern rather than six disconnected ones.
+An AI agent is software that uses an AI model to decide what to do and then act. Getting one to work in a demo is the easy part. Testing it, deploying it and controlling what it may do are harder. Those steps often live in separate tools that don't share information.
 
-## The Lifecycle
+## What it will do
 
-1. **Build** — author agents with a consistent structure rather than a bespoke layout per project.
-2. **Evaluate** — measure behavior against defined criteria so changes are regressions or improvements, not vibes.
-3. **Package** — produce a reproducible artifact that runs identically across environments.
-4. **Deploy** — ship packaged agents to a runtime without rebuilding the delivery path each time.
-5. **Govern** — enforce policy, permissions, and approval boundaries as part of the platform rather than as convention.
-6. **Operate** — observe running agents, understand failures, and intervene while they're live.
+Kiln will cover six steps in one platform:
 
-## Objectives
+- **Build:** Agents will share one project structure.
+- **Evaluate:** Tests will score an agent's behavior against set criteria and block changes that make it worse.
+- **Package:** Each agent will be bundled so it runs the same way everywhere.
+- **Deploy:** Packaged agents will ship through one repeatable process.
+- **Govern:** The platform will enforce permissions, policies and approvals.
+- **Operate:** Developers will be able to watch running agents, trace failures and step in.
 
-1. **One path, not six tools** — make the route from prototype to production a single well-worn track instead of an integration project.
-2. **Evaluation as a gate, not a report** — behavior checks that block bad changes rather than describing them afterward.
-3. **Open by default** — no lock-in to a single model provider, orchestration framework, or hosting target.
-4. **Production-shaped from the start** — governance and operability treated as first-class, not retrofitted once something breaks.
+## How I plan to build it
 
-## Status
-
-_Planning. Repository initialized; architecture and platform boundaries are being worked out._
+- **Open choices:** Kiln will not require a particular model provider, agent framework or host.
+- **Controls from the start:** Governance and monitoring will be part of the first design.
