@@ -41,3 +41,14 @@ export function projectTagsToBadges(ids: ProjectTagId[]) {
     }
     return out;
 }
+
+const archivedBadge = {
+    label: 'archived',
+    classes:
+        'border border-stone-500/35 bg-stone-500/[0.06] text-stone-600 dark:border-stone-400/25 dark:bg-stone-400/[0.05] dark:text-stone-400'
+};
+
+/** Badges for one project. "archived" replaces the status, which would otherwise read as current. */
+export function projectBadges({ tags, archived }: { tags: ProjectTagId[]; archived: boolean }) {
+    return archived ? [archivedBadge] : projectTagsToBadges(tags);
+}

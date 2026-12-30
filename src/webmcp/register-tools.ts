@@ -239,6 +239,8 @@ async function getExperience(args: Args, signal: AbortSignal) {
     };
 }
 
+/** An archived project's last status ("in-progress", say) would mislead, so "archived" stands in for it. */
+const projectStatuses = (p: ProjectRecord): string[] => (p.archived ? ['archived'] : p.statuses);
 const projectOwnership = (p: ProjectRecord) => (p.isWorkProject ? 'work' : 'personal');
 /** Technologies are left out on purpose: "go" or "swift" names a language, not a project. */
 const describeProject = (p: ProjectRecord) => p.description;
@@ -263,7 +265,7 @@ async function listProjects(args: Args, signal: AbortSignal) {
 
     const filtered = projects.filter((p) => {
         if (lane && p.lane !== lane) return false;
-        if (status && !p.statuses.includes(status as ProjectRecord['statuses'][number])) return false;
+        if (status && !projectStatuses(p).includes(status)) return false;
         if (ownership && projectOwnership(p) !== ownership) return false;
         if (technology && !usesTechnology(p.technologies, technology)) return false;
         return true;
@@ -287,7 +289,7 @@ async function listProjects(args: Args, signal: AbortSignal) {
         projects: slice.map((p) => ({
             slug: p.slug,
             title: p.title,
-            status: p.statuses.join(', '),
+            status: projectStatuses(p).join(', '),
             lane: p.lane,
             ownership: projectOwnership(p),
             technologies: p.technologies.slice(0, 5),
@@ -333,7 +335,7 @@ async function getProject(args: Args, signal: AbortSignal) {
         title: p.title,
         ...(firstView
             ? {
-                  status: p.statuses.join(', '),
+                  status: projectStatuses(p).join(', '),
                   lane: p.lane,
                   ownership: projectOwnership(p),
                   technologies: p.technologies,

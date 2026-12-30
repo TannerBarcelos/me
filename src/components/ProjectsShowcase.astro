@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectPreview from './ProjectPreview.astro';
-import { sortFeaturedProjects, sortItemsByDateDesc } from '../utils/data-utils';
+import { activeProjects, archivedProjects, sortFeaturedProjects, sortItemsByDateDesc } from '../utils/data-utils';
 
-type Props = { projects: CollectionEntry<'projects'>[] };
+type Props = { projects: CollectionEntry<'projects'>[]; showArchived?: boolean };
 
-const { projects } = Astro.props;
-const featuredProjects = projects.filter(({ data }) => data.isFeatured).sort(sortFeaturedProjects).slice(0, 3);
-const allProjects = [...projects].sort(sortItemsByDateDesc);
+const { projects, showArchived = false } = Astro.props;
+const active = activeProjects(projects);
+const archived = showArchived ? archivedProjects(projects) : [];
+const featuredProjects = active.filter(({ data }) => data.isFeatured).sort(sortFeaturedProjects).slice(0, 3);
+const allProjects = active.sort(sortItemsByDateDesc);
 ---
 
 <div class="projects-showcase">
@@ -31,6 +33,21 @@ const allProjects = [...projects].sort(sortItemsByDateDesc);
             {allProjects.map((project) => <ProjectPreview project={project} headingLevel="h3" />)}
         </div>
     </details>
+
+    {
+        archived.length > 0 && (
+            <section class="mt-16 sm:mt-20" aria-labelledby="archived-projects-heading">
+                <h2 id="archived-projects-heading" class="font-mono text-xs font-normal text-muted mb-4">
+                    <span class="opacity-50 select-none">{'// '}</span>Archived
+                </h2>
+                <div>
+                    {archived.map((project) => (
+                        <ProjectPreview project={project} headingLevel="h3" />
+                    ))}
+                </div>
+            </section>
+        )
+    }
 </div>
 
 <style>

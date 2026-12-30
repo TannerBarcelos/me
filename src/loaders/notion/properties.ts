@@ -54,6 +54,9 @@ export function toProject(page: PageObjectResponse): NotionProject {
     const publishDate = get('Publish Date', 'date').date?.start;
     if (!publishDate) throw new Error(`Published project "${slug}" needs a Publish Date`);
 
+    // Optional, so a database without the column still builds.
+    const archived = page.properties['Archived'] ? get('Archived', 'checkbox').checkbox : undefined;
+
     const tags = names('Tags');
     const data: ProjectData = {
         title,
@@ -66,7 +69,8 @@ export function toProject(page: PageObjectResponse): NotionProject {
         technologies: names('Technologies'),
         lane: get('Lane', 'select').select?.name,
         // Left undefined when empty so the schema default (['planned']) applies.
-        tags: tags.length > 0 ? tags : undefined
+        tags: tags.length > 0 ? tags : undefined,
+        archived
     };
 
     const seo = {

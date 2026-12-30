@@ -5,6 +5,16 @@ export function sortItemsByDateDesc(itemA: CollectionEntry<'projects'>, itemB: C
     return new Date(itemB.data.publishDate).getTime() - new Date(itemA.data.publishDate).getTime() || itemA.id.localeCompare(itemB.id);
 }
 
+/** Everything that is not archived. Lists, lanes, counts and featured slots start from here. */
+export function activeProjects(projects: CollectionEntry<'projects'>[]) {
+    return projects.filter(({ data }) => !data.archived);
+}
+
+/** Paused or back-burner projects, newest first. Empty while nothing is archived. */
+export function archivedProjects(projects: CollectionEntry<'projects'>[]) {
+    return projects.filter(({ data }) => data.archived).sort(sortItemsByDateDesc);
+}
+
 /** Curated order first; unranked projects and ties fall back to publication date. */
 export function sortFeaturedProjects(itemA: CollectionEntry<'projects'>, itemB: CollectionEntry<'projects'>) {
     const orderA = itemA.data.featuredOrder ?? Number.MAX_SAFE_INTEGER;

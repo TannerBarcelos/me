@@ -2,35 +2,36 @@
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
-import { sortItemsByDateDesc } from '../../utils/data-utils';
-import { projectTagsToBadges } from '../../data/project-tags';
+import { activeProjects, sortItemsByDateDesc } from '../../utils/data-utils';
+import { projectBadges } from '../../data/project-tags';
 import ProjectMeta from '../../components/ProjectMeta.astro';
 
 export async function getStaticPaths() {
     const projects = (await getCollection('projects')).sort(sortItemsByDateDesc);
-    const projectCount = projects.length;
-    return projects.map((project, index) => ({
+    const active = activeProjects(projects);
+    // Neighbours are always active projects. An archived page points to the ones on either side of its date.
+    return projects.map((project) => ({
         params: { slug: project.id },
         props: {
             project,
-            prevProject: index + 1 !== projectCount ? projects[index + 1] : null,
-            nextProject: index !== 0 ? projects[index - 1] : null
+            prevProject: active.find((other) => sortItemsByDateDesc(project, other) < 0) ?? null,
+            nextProject: active.findLast((other) => sortItemsByDateDesc(other, project) < 0) ?? null
         }
     }));
 }
 
 type Props = {
     project: CollectionEntry<'projects'>;
-    prevProject: CollectionEntry<'projects'>;
-    nextProject: CollectionEntry<'projects'>;
+    prevProject: CollectionEntry<'projects'> | null;
+    nextProject: CollectionEntry<'projects'> | null;
 };
 
 const { project, prevProject, nextProject } = Astro.props;
-const { title, description, seo, publishDate, tags, github, technologies } = project.data;
+const { title, description, seo, publishDate, github, technologies } = project.data;
 const { Content } = await render(project);
 const year = publishDate.getFullYear();
 
-const tagBadges = projectTagsToBadges(tags);
+const tagBadges = projectBadges(project.data);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article" showHeader={false}>

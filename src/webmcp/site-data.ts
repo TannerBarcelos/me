@@ -21,6 +21,8 @@ export type ProjectRecord = {
     isWorkProject: boolean;
     isFeatured: boolean;
     featuredOrder: number | null;
+    /** Paused or on the back burner. Reported as the status "archived" in place of `statuses`. */
+    archived: boolean;
     github: string | null;
     published: string;
     /** Markdown body split at `##` / `###` headings; the first section's heading is "Overview". */

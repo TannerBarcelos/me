@@ -1,15 +1,15 @@
 ---
 import { type CollectionEntry } from 'astro:content';
-import { projectTagsToBadges } from '../data/project-tags';
+import { projectBadges } from '../data/project-tags';
 import ProjectMeta from './ProjectMeta.astro';
 
 type Props = { project: CollectionEntry<'projects'>; class?: string; headingLevel?: 'h2' | 'h3' };
 
 const { project, class: className, headingLevel = 'h2' } = Astro.props;
-const { title, description, publishDate, tags, technologies } = project.data;
+const { title, description, publishDate, technologies } = project.data;
 const TitleTag = headingLevel;
 const year = publishDate.getFullYear();
-const tagBadges = projectTagsToBadges(tags);
+const tagBadges = projectBadges(project.data);
 ---
 
 <a class:list={['group block focus-visible:outline-offset-4', className]} href={`/projects/${project.id}/`}>

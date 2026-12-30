@@ -93,6 +93,8 @@ const projects = defineCollection({
         /** Apps vs AI & agents — drives the two lane tabs on the projects page. */
         lane: projectLaneSchema.default('apps'),
         tags: z.array(projectTagIdSchema).min(1).default(['planned']),
+        /** Paused or on the back burner: listed only in the Archived section of the projects page, whatever `isFeatured` says. */
+        archived: z.boolean().default(false),
         seo: seoSchema.optional()
     })
 });

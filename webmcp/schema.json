@@ -48,8 +48,8 @@
                     },
                     "status": {
                         "type": "string",
-                        "enum": ["live", "beta", "in-progress", "paused", "planned"],
-                        "description": "Only projects at this stage. 'Shipped' or 'launched' means live."
+                        "enum": ["live", "beta", "in-progress", "paused", "planned", "archived"],
+                        "description": "Only projects at this stage. 'Shipped' or 'launched' means live; archived means on the back burner."
                     },
                     "ownership": {
                         "type": "string",

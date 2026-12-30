@@ -8,10 +8,10 @@ import ProjectsLanePanel from '../../../../components/ProjectsLanePanel.astro';
 import ProjectsLaneToggle from '../../../../components/ProjectsLaneToggle.astro';
 import siteConfig from '../../../../data/site-config';
 import { PROJECT_LANES, parseProjectLaneFromParam, type ProjectLane } from '../../../../data/project-lanes';
-import { sortItemsByDateDesc } from '../../../../utils/data-utils';
+import { activeProjects, sortItemsByDateDesc } from '../../../../utils/data-utils';
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-    const allProjects = (await getCollection('projects')).sort(sortItemsByDateDesc);
+    const allProjects = activeProjects(await getCollection('projects')).sort(sortItemsByDateDesc);
     const pageSize = siteConfig.projectsPerPage || 6;
     return PROJECT_LANES.flatMap((lane: ProjectLane) => {
         const filtered = allProjects.filter((p) => p.data.lane === lane);

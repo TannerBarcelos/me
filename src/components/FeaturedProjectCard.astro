@@ -1,13 +1,13 @@
 ---
 import { type CollectionEntry } from 'astro:content';
-import { projectTagsToBadges } from '../data/project-tags';
+import { projectBadges } from '../data/project-tags';
 import ProjectMeta from './ProjectMeta.astro';
 
 type Props = { project: CollectionEntry<'projects'>; class?: string };
 
 const { project, class: className } = Astro.props;
-const { title, description, tags, technologies } = project.data;
-const tagBadges = projectTagsToBadges(tags);
+const { title, description, technologies } = project.data;
+const tagBadges = projectBadges(project.data);
 ---
 
 <a

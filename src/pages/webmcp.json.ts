@@ -7,7 +7,7 @@ import { getCollection, getEntry } from 'astro:content';
 import siteConfig from '../data/site-config';
 import { software, modelRankings, modelHonorableMentions, harnessRankings, harnessHonorableMentions } from '../data/stack';
 import type { ContentSection, ProjectRecord, ReadRecord, SiteData } from '../webmcp/site-data';
-import { sortFeaturedProjects, sortReadsByAddedDesc } from '../utils/data-utils';
+import { activeProjects, archivedProjects, sortFeaturedProjects, sortReadsByAddedDesc } from '../utils/data-utils';
 import { readsShelfPath } from '../utils/reads-links';
 
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
@@ -58,7 +58,9 @@ export const GET: APIRoute = async () => {
         ...(siteConfig.headerNavLinks ?? []).filter((l) => l.text === 'Blog').map((l) => ({ label: l.text, url: l.href }))
     ];
 
-    const projects: ProjectRecord[] = (await getCollection('projects')).sort(sortFeaturedProjects).map((p) => ({
+    const collection = await getCollection('projects');
+    const allProjects = [...activeProjects(collection).sort(sortFeaturedProjects), ...archivedProjects(collection)];
+    const projects: ProjectRecord[] = allProjects.map((p) => ({
         slug: p.id,
         title: p.data.title,
         description: p.data.description ?? '',
@@ -67,8 +69,9 @@ export const GET: APIRoute = async () => {
         statuses: p.data.tags,
         technologies: p.data.technologies,
         isWorkProject: p.data.isWorkProject,
-        isFeatured: p.data.isFeatured,
+        isFeatured: p.data.isFeatured && !p.data.archived,
         featuredOrder: p.data.featuredOrder ?? null,
+        archived: p.data.archived,
         github: p.data.isWorkProject ? null : (p.data.github ?? null),
         published: isoDate(p.data.publishDate),
         sections: toSections(p.body ?? '')

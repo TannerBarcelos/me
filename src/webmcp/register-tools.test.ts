@@ -26,6 +26,7 @@ const project = (p: Partial<SiteData['projects'][number]> & { slug: string; titl
     isWorkProject: false,
     isFeatured: false,
     featuredOrder: null,
+    archived: false,
     github: null,
     published: '2026-01-01',
     sections: [{ heading: 'Overview', text: `${p.title} overview.` }],
@@ -235,6 +236,21 @@ describe('list_projects', () => {
         const res = await call('list_projects', { status: 'in-progress', technology: 'swift' });
         expect(res.projects.map((p: Result) => p.title)).toEqual(['Relay', 'Seeker']);
         expect(res).toMatchObject({ page: 1, page_size: 5, total_count: 2, total_pages: 1, has_more: false });
+    });
+
+    it('reports an archived project as archived instead of its last status', async () => {
+        const { call } = await setup();
+        const relay = fixture.projects.find((p) => p.slug === 'relay')!;
+        relay.archived = true;
+        try {
+            const archived = await call('list_projects', { status: 'archived' });
+            expect(archived.projects.map((p: Result) => [p.title, p.status])).toEqual([['Relay', 'archived']]);
+            const inProgress = await call('list_projects', { status: 'in-progress' });
+            expect(inProgress.projects.map((p: Result) => p.title)).toEqual(['Seeker']);
+            expect(await call('get_project', { project: 'relay' })).toMatchObject({ title: 'Relay', status: 'archived' });
+        } finally {
+            relay.archived = false;
+        }
     });
 
     it('returns actionable guidance instead of an empty list', async () => {

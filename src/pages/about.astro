@@ -4,9 +4,9 @@ import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import siteConfig from '../data/site-config';
-import { projectTagsToBadges } from '../data/project-tags';
+import { projectBadges } from '../data/project-tags';
 import { readKindToBadge } from '../data/read-kinds';
-import { sortReadsReadingNow } from '../utils/data-utils';
+import { activeProjects, sortReadsReadingNow } from '../utils/data-utils';
 
 const page = await getEntry('pages', 'about');
 if (!page?.data.about) {
@@ -41,7 +41,7 @@ function resolveProjects(slugs: string[]): CollectionEntry<'projects'>[] {
 const focus = about.focus.map((f) => ({ ...f, bodyHtml: mdInline(f.body), linked: resolveProjects(f.projects) }));
 
 /** Personal work that is actively moving: beta or in progress. */
-const building = projects
+const building = activeProjects(projects)
     .filter((p) => !p.data.isWorkProject && p.data.tags.some((t) => t === 'beta' || t === 'in-progress'))
     .sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99) || a.data.title.localeCompare(b.data.title));
 
@@ -127,7 +127,7 @@ const inlineLink =
                                                     <a href={`/projects/${p.id}/`} class:list={['font-mono text-xs text-main/80 hover:text-main', inlineLink]}>
                                                         {p.data.title.replace(/\s*\(.*\)$/, '')}
                                                     </a>
-                                                    {projectTagsToBadges(p.data.tags)
+                                                    {projectBadges(p.data)
                                                         .slice(0, 1)
                                                         .map((b) => (
                                                             <span class:list={[badgeBase, b.classes]}>{b.label}</span>
@@ -243,7 +243,7 @@ const inlineLink =
                                             <a href={`/projects/${p.id}/`} class:list={['text-[0.95rem] text-main', inlineLink]}>
                                                 {p.data.title}
                                             </a>
-                                            {projectTagsToBadges(p.data.tags)
+                                            {projectBadges(p.data)
                                                 .slice(0, 1)
                                                 .map((b) => (
                                                     <span class:list={[badgeBase, 'shrink-0', b.classes]}>{b.label}</span>

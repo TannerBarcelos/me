@@ -145,6 +145,12 @@ describe('toProject', () => {
         }
     });
 
+    it('reads the optional Archived checkbox', () => {
+        expect(toProject(page()).data.archived).toBeUndefined();
+        expect(toProject(page({ Archived: { type: 'checkbox', checkbox: true } })).data.archived).toBe(true);
+        expect(() => toProject(page({ Archived: rich('yes') }))).toThrow(/"Archived"/);
+    });
+
     it('names the property when the database schema has drifted', () => {
         expect(() => toProject(page({ Featured: undefined }))).toThrow(/"Featured"/);
     });
