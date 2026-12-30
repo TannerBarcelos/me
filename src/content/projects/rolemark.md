@@ -1,12 +1,11 @@
 ---
 title: 'RoleMark'
-description: 'A web app that scores a resume against a job description and helps job seekers tailor it. I am rebuilding it from scratch.'
+description: 'A web app that scores a resume against a job description and helps job seekers tailor it.'
 publishDate: 'Mar 29 2025'
 lane: apps
+archived: true
 tags:
-  - in-progress
-isFeatured: true
-featuredOrder: 2
+  - paused
 github: 'https://github.com/tannerbarcelos/rolemark'
 technologies:
   - TanStack Start
@@ -25,7 +24,7 @@ seo:
 
 _The first version's dashboard, shown with sample data._
 
-**Status:** The first version shipped but is no longer running. I am rewriting it from scratch. So far, the new version has only Google sign-in and a basic account page.
+**Status:** On the back burner. The first version shipped but is no longer running. I started to rewrite it from scratch, and the new version has only Google sign-in and a basic account page.
 
 ## The problem
 
@@ -33,7 +32,7 @@ A resume that suits one job may not suit the next. Many employers also use an ap
 
 ## What it does
 
-The first version had these features, and the rewrite will bring back the core ones:
+The first version had these features, and the rewrite is meant to bring back the core ones:
 
 - **Scoring:** It compared a resume with a job description and gave a score with feedback.
 - **Tailoring:** It used AI to write a version of the resume for a specific role.
