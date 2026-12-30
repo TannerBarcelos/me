@@ -5,6 +5,18 @@
 /projects/control-plane     /projects/aios-console/ 301
 /projects/control-plane/    /projects/aios-console/ 301
 
+# Projects taken down because they aren't built yet (temporary, so the addresses can be used again)
+/projects/compressor        /projects/ 302
+/projects/compressor/       /projects/ 302
+/projects/ctx2pod           /projects/ 302
+/projects/ctx2pod/          /projects/ 302
+/projects/kiln              /projects/ 302
+/projects/kiln/             /projects/ 302
+/projects/relay             /projects/ 302
+/projects/relay/            /projects/ 302
+/projects/seeker            /projects/ 302
+/projects/seeker/           /projects/ 302
+
 # Legacy format pages -> format filter on the default shelf (mirrors src/pages/reads/kind/[kind].astro)
 /reads/kind/book            /reads/shelf/technical/?kind=book 301
 /reads/kind/book/           /reads/shelf/technical/?kind=book 301

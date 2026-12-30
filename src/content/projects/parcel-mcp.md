@@ -1,6 +1,6 @@
 ---
 title: 'Parcel MCP'
-description: 'A server that connects Claude to the Parcel package-tracking app, so I can ask what is arriving today.'
+description: 'A server that lets Claude look up and add deliveries in the Parcel package-tracking app.'
 publishDate: 'Dec 13 2026'
 lane: ai
 tags:

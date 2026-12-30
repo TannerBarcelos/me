@@ -35,7 +35,7 @@
                 "properties": {
                     "query": {
                         "type": "string",
-                        "description": "Keywords matched against project titles, summaries, and technologies (e.g. 'podcast', 'agents')."
+                        "description": "Keywords matched against project titles, summaries, and technologies (e.g. 'camping', 'agents')."
                     },
                     "technology": {
                         "type": "string",
@@ -75,7 +75,7 @@
                 "properties": {
                     "project": {
                         "type": "string",
-                        "description": "Project name or slug as the user said it (e.g. 'RoamReady', 'relay')."
+                        "description": "Project name or slug as the user said it (e.g. 'RoamReady', 'spendaro')."
                     },
                     "section": {
                         "type": "string",

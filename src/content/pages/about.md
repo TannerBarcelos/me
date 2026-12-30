@@ -9,7 +9,7 @@ about:
     - |
       I'm Tanner, a **senior full-stack engineer** on the **AI Studio** team at **Visa**, focused on AI products. I lead products from requirements through architecture and into production: React and TypeScript frontends, federated GraphQL backends, Go services, and the multi-agent systems and generative UI that are now part of how people use them.
     - |
-      Outside of Visa I build developer tools for coding agents and native apps for iPhone, iPad, and Mac. I read a lot, both technical books and fiction, and I keep the list on my [bookshelf](/reads/shelf/technical/).
+      Outside of Visa I build tools for AI agents and native apps for iPhone, iPad, and Mac. I read a lot, both technical books and fiction, and I keep the list on my [bookshelf](/reads/shelf/technical/).
   facts:
     - label: Role
       value: Senior Full Stack Engineer
@@ -35,17 +35,14 @@ about:
       body: I built AIOS Console, the React and Go application ML and reliability teams use to deploy models, manage traffic, scale services, plan capacity, and run day-two operations across Kubernetes and Nomad.
       projects:
         - aios-console
-    - title: Tools for coding agents
-      body: I use coding agents every day, and I build tools for the gaps I run into, like keeping track of many agent sessions at once or cutting noisy command output before it fills an agent's context.
+    - title: Tools for AI agents
+      body: I use coding agents every day, and I build tools they can call, like a server that lets Claude look up and add my package deliveries.
       projects:
-        - relay
-        - compressor
-        - kiln
+        - parcel-mcp
     - title: Native Apple apps
-      body: On the side I build Swift and SwiftUI apps that work offline and don't need an account, starting with a camping trip planner and a podcast player.
+      body: On the side I build Swift and SwiftUI apps that work offline and don't need an account, starting with a camping trip planner.
       projects:
         - roamready
-        - seeker
   principles:
     - title: Own the product, not just the ticket
       body: I work with product managers on the roadmap and the UX, then carry the work through architecture, build, and production.
