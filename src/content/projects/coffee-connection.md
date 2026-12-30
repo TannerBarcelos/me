@@ -1,10 +1,11 @@
 ---
 title: 'Coffee Connection'
-description: 'A class project that helps people find coffee shops in any city.'
+description: 'My semester project for a graduate web systems course: a web app that finds coffee shops in any city.'
 publishDate: 'Apr 22 2021'
 lane: apps
+archived: true
 tags:
-  - live
+  - paused
 github: 'https://github.com/TannerBarcelos/coffee-connection-client'
 technologies:
   - React
@@ -20,7 +21,7 @@ seo:
 
 ![Coffee Connection search results with a city search box and three coffee shop cards](/coffee_connection.webp)
 
-**Status:** I built this for a graduate web development course at CSU East Bay in 2021 and reworked it in 2023. It is [still online](https://coffee-connection.vercel.app).
+**Status:** Archived. This was my semester project for a graduate web systems course at CSU East Bay in 2021, and it was [live on the web](https://coffee-connection.vercel.app). I last reworked it in 2023.
 
 ## The problem
 

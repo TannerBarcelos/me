@@ -3,6 +3,7 @@ title: 'Spendaro'
 description: 'A budgeting web app built on the idea of giving every dollar a job. Development is paused.'
 publishDate: 'Jan 05 2024'
 lane: apps
+archived: true
 tags:
   - paused
 github: 'https://github.com/tannerbarcelos/spendaro'
