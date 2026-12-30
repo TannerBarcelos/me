@@ -44,4 +44,5 @@ if (isExternal) {
     {...props}
 >
     <slot />
+    {isActive && <span class="nav-marker" aria-hidden="true"></span>}
 </a>

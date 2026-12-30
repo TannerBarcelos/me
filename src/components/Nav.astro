@@ -40,8 +40,7 @@ type Props = { contentMaxWidthClass: string };
         color: rgb(var(--color-text-muted));
     }
     .nav-link:is(:hover, [aria-current]) { color: rgb(var(--color-text-main)); }
-    .nav-link[aria-current]::after {
-        content: '';
+    .nav-marker {
         position: absolute;
         inset: auto .6rem .375rem;
         height: 2px;
@@ -73,7 +72,7 @@ type Props = { contentMaxWidthClass: string };
         }
         .menu li { flex: 1 0 50%; }
         .nav-link { width: 100%; justify-content: start; }
-        .nav-link[aria-current]::after { inset: .8rem auto .8rem 0; width: 2px; height: auto; }
+        .nav-marker { inset: .8rem auto .8rem 0; width: 2px; height: auto; }
     }
 </style>
 

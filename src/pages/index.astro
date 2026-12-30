@@ -1,16 +1,17 @@
 ---
+import siteConfig from '../data/site-config';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ProjectsShowcase from '../components/ProjectsShowcase.astro';
 import ReadPreview from '../components/ReadPreview.astro';
-import siteConfig from '../data/site-config';
-import { sortReadsReadingNow } from '../utils/data-utils';
+import SystemMap from '../components/SystemMap.astro';
+import { activeProjects, sortReadsReadingNow } from '../utils/data-utils';
 import { DEFAULT_READ_SHELF } from '../data/read-shelves';
 import { readsShelfPath } from '../utils/reads-links';
 
 const about = (await getEntry('pages', 'about'))!.data.about!;
-const projects = await getCollection('projects');
+const projects = activeProjects(await getCollection('projects'));
 
 const reads = await getCollection('reads');
 const readingNow = reads.filter(({ data }) => data.readingNow).sort(sortReadsReadingNow);
@@ -19,8 +20,11 @@ const readingNowShelfOnly = readingNowShelves.length === 1 ? readingNowShelves[0
 ---
 
 <BaseLayout description={siteConfig.description} showHeader={false}>
-    <Hero headline={about.headline} />
-    <ProjectsShowcase projects={projects} home />
+    <div class="home-grid">
+        <Hero headline={about.headline} />
+        <div class="work"><ProjectsShowcase projects={projects} home /></div>
+        <SystemMap projects={projects} />
+    </div>
     {readingNow.length > 0 && (
         <section class="mt-12 sm:mt-16">
             <div class="section-title">
@@ -31,3 +35,10 @@ const readingNowShelfOnly = readingNowShelves.length === 1 ? readingNowShelves[0
         </section>
     )}
 </BaseLayout>
+
+<style>
+    @media(min-width: 768px) {
+        .home-grid { display: grid; grid-template-columns: minmax(0,1.22fr) minmax(19.5rem,1fr); column-gap: 1.25rem; }
+        .work { grid-column: 1 / -1; }
+    }
+</style>

@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { PROJECT_LANES, projectLanePath, projectLaneTabLabel } from '../data/project-lanes';
+import { projectTagConfig } from '../data/project-tags';
+import { sortFeaturedProjects } from '../utils/data-utils';
+
+type Props = { projects: CollectionEntry<'projects'>[] };
+const { projects } = Astro.props;
+const pitch = Math.max(30, Math.min(45, Math.round(234 / projects.length)));
+let top = 0;
+const lanes = PROJECT_LANES.map(lane => {
+    const items = projects.filter(p => p.data.lane === lane).sort(sortFeaturedProjects);
+    const center = top + items.length * pitch / 2;
+    const nodes = items.map(({ data, id }, index) => {
+        const y = top + (index + .5) * pitch;
+        const delta = y - center;
+        const direction = Math.sign(delta);
+        const bend = Math.min(14, Math.abs(delta) / 2);
+        // Fan out like board traces. Outer routes leave the lane first.
+        const x = 132 + Math.round(28 * (1 - Math.abs(delta) / (items.length * pitch / 2)));
+        const tag = data.tags[0];
+        const label = data.title.length > 19 ? data.title.slice(0, 18) + '…' : data.title;
+        return { id, label, title: data.title, y, tag, path: `M119 ${center} H${x}l${bend} ${direction * bend}V${y-direction*bend}l${bend} ${direction*bend}H201` };
+    });
+    if (items.length) top += pitch * items.length + 16;
+    return { lane, center, nodes };
+}).filter(group => group.nodes.length);
+const height = top - 16;
+const root = height / 2;
+---
+{lanes.length > 0 && (
+    <nav class="system-map" aria-label="Project map">
+        <svg viewBox={`0 0 360 ${height}`} class="w-full" role="group" aria-label="Projects by lane">
+            <defs>
+                <pattern id="board" patternUnits="userSpaceOnUse" width="12" height="12">
+                    <circle fill="currentColor" opacity=".16" cx="1" cy="1" r=".7"/>
+                </pattern>
+            </defs>
+            <rect width="200" height={height} fill="url(#board)" />
+            <g transform={`translate(0 ${root})`} aria-hidden="true" class="text-accent">
+                <path d="M1 -16H33V16H1Z" fill="currentColor"/>
+                <text x="17" y="5" text-anchor="middle" fill="rgb(var(--color-bg-main))">~/</text>
+            </g>
+            {lanes.map(({lane, center, nodes}) => (
+                <g>
+                    <path class="trace" d={`M33 ${root}H40L51 ${root + 11 * Math.sign(center-root)}V${center-11*Math.sign(center-root)}L62 ${center}H71`} pathLength="1"/>
+                    <a href={projectLanePath(lane)}>
+                        <rect stroke="rgb(var(--color-border-main))" x="71" y={center-14} width="48" height="28" fill="rgb(var(--color-bg-muted))"/>
+                        <text x="95" y={center+4} text-anchor="middle">{projectLaneTabLabel[lane]}</text>
+                    </a>
+                    {nodes.map(({ id, title, label, y, path, tag }, index) => (
+                        <g>
+                            <path class="trace" d={path} pathLength="1"/>
+                            {(index === 0 || index === nodes.length - 1) && (
+                                <path class="signal" d={path} pathLength="1" style={`animation-delay:${(1.1 + 2 * y / height).toFixed(2)}s`}/>
+                            )}
+                            <a href={`/projects/${id}/`} aria-label={tag ? `${title}, ${projectTagConfig[tag].label}` : title}>
+                                <title>{tag ? `${title}, ${projectTagConfig[tag].label}` : title}</title>
+                                <rect x="188" y={y-14} width="170" height="28" fill="transparent"/>
+                                <circle cx="201" cy={y} r="5" class={tag} />
+                                <circle cx="201" cy={y} r="2" fill="rgb(var(--color-bg-main))" />
+                                <text x="214" y={y+4}>{label}</text>
+                            </a>
+                        </g>
+                    ))}
+                </g>
+            ))}
+        </svg>
+    </nav>
+)}
+<style is:global>
+    .system-map { max-width: 25rem; width: 100%; margin: 2rem auto 0; font: 12px 'IBM Plex Mono', 'Plex Mono Fallback', monospace; }
+    .system-map svg { overflow: visible; }
+    .system-map a { fill: currentColor; }
+    .system-map a:is(:hover,:focus-visible) { color: rgb(var(--color-accent)); text-decoration: underline; }
+    .system-map .trace,.system-map .signal { fill: none; stroke: rgb(var(--color-accent)); }
+    .system-map g:has(> a:is(:focus-visible,:hover)) > .trace { stroke-width: 2; opacity: 1; }
+    .system-map .trace { opacity: .7; stroke-dasharray: 1; }
+    .system-map .signal { stroke-width: 2; stroke-dasharray: .13 1; opacity: 0; }
+    .system-map .live { fill: #21946d; }
+    .system-map .beta { fill: #d0526b; }
+    .system-map .in-progress { fill: #9270db; }
+    .system-map .paused { fill: #bd822b; }
+    .system-map .planned { fill: rgb(var(--color-text-muted)); }
+    @media(min-width: 768px) {
+        .system-map { grid-area: 1 / 2; margin: 0 0 0 auto; align-self: center; }
+    }
+    @media(prefers-reduced-motion: no-preference) {
+        .system-map.running .trace { animation: route-in 1s ease-out; }
+        .system-map.running .signal { animation: request .85s ease-in-out; }
+        .system-map.paused path { animation-play-state: paused; }
+        @keyframes route-in { from { stroke-dashoffset: 1; } }
+        @keyframes request {
+            from { stroke-dashoffset: .14; opacity: 0; }
+            12%, 88% { opacity: 1; }
+            to { stroke-dashoffset: -1; opacity: 0; }
+        }
+    }
+</style>

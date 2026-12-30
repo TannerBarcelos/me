@@ -7,7 +7,7 @@ type Props = { project: CollectionEntry<'projects'>; class?: string; headingLeve
 const { project, class: className, headingLevel: Title = 'h2', featured } = Astro.props;
 const { title, description, publishDate, technologies } = project.data;
 ---
-<a class:list={['project-row group', className, { featured }]} href={`/projects/${project.id}/`}>
+<a style={`--title: project-${project.id}; --photo: image-${project.id}`} class:list={['project-row group', className, { featured }]} href={`/projects/${project.id}/`}>
     <article class="min-w-0">
         <div class="flex items-center flex-wrap gap-2">
             <Title class="project-title">{title}</Title>

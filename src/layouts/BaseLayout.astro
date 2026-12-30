@@ -43,7 +43,7 @@ const contentMaxWidthClass = 'max-w-[62rem]';
                 });
             })();
         </script>
-        <ClientRouter transition:animate={'fade'} />
+        <ClientRouter fallback="swap" />
     </head>
     <body class="bg-main text-main min-h-screen flex flex-col">
         <div class="flex flex-col min-h-screen px-6 md:px-10">
