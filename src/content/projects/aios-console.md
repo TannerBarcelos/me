@@ -1,6 +1,6 @@
 ---
 title: 'AIOS Console'
-description: 'Internal web app for the Visa teams that deploy, monitor and roll back fraud models across multiple data centers.'
+description: 'Internal web app that Visa teams use to deploy and run the platform behind real-time fraud scoring.'
 publishDate: '2026-10-27'
 isFeatured: true
 featuredOrder: 3
@@ -18,14 +18,17 @@ tags:
 
 ## The problem
 
-Fraud models on Visa's AI platform (AIOS) score more than 10 million transactions a day. Putting a new model version into production took about 45 minutes of coordinated work across several teams. Each team had its own tools and its own view of the platform. When a model misbehaves, teams need to roll it back or move traffic away from it quickly.
+Visa's AI platform (AIOS) runs more than 10 million fraud checks a day around the world. Each score has to come back in under 100 milliseconds, and the platform aims to be available 99.9999% of the time. That depends on many components, not only the models, and different teams build them. Releasing a change took about 45 minutes of coordinated work, because each team had its own tools and its own view of the platform.
 
 ## What it does
 
-- **Deploy and roll back:** Teams send a model version to one or more data centers and can undo it in a single step.
-- **Traffic switching:** Teams move traffic between versions and data centers, with canary releases (small share first) and failover (switching to a backup).
+- **Deploy the whole platform:** Teams use it to release the components they build, as well as the models:
+  - Kubernetes deployments for the services that produce the scores
+  - Flink jobs that compute and update the models' input data as events stream in
+  - Nomad jobs for the custom reverse proxy and load balancers that route traffic across data centers
+- **Run it in production:** Reliability engineers scale, roll back and remove components, and switch traffic between versions and data centers.
 - **Monitoring:** Live dashboards show model and service health next to the deployment that caused any change.
-- **Approvals and audit trail:** The audit trail, a history of changes, shows every model version, who changed what and when, and the approvals.
+- **Approvals and audit trail:** The audit trail, a history of changes, shows every version, who changed what and when, and the approvals.
 
 ## How it's built
 

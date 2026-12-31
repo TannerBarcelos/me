@@ -32,7 +32,7 @@ about:
       projects:
         - bi-secretary
     - title: ML platform engineering
-      body: I built AIOS Console, the React and Go application ML and reliability teams use to deploy models, manage traffic, scale services, plan capacity, and run day-two operations across Kubernetes and Nomad.
+      body: I built AIOS Console, the React and Go application that platform teams use to deploy the components behind fraud scoring, not only the models. Reliability engineers use it to scale services, manage traffic, plan capacity, and roll back changes across Kubernetes and Nomad.
       projects:
         - aios-console
     - title: Tools for AI agents
@@ -62,7 +62,7 @@ about:
         - Built the React and TypeScript architecture and a federated GraphQL backend across 5+ services, cutting core load times from 8s to 1.2s.
         - Designed and shipped a multi-agent conversational analytics system, improving answer reliability while reducing unnecessary tool calls and token usage.
         - Created a metadata-driven generative UI framework that turns AI responses into persistent, replayable React experiences for exploring model health, operational data, and incidents.
-        - Built AIOS Console, a React and Go application for deploying models, managing traffic, scaling services, and running operations across Kubernetes and Nomad.
+        - Built AIOS Console, a React and Go application for deploying the platform's components and models, managing traffic, scaling services, and running operations across Kubernetes and Nomad.
         - Owned product architecture across multiple applications, mentored 4 engineers, and introduced structured AI-assisted engineering workflows.
     - company: Scalable Commerce
       role: Frontend Engineer
