@@ -35,7 +35,7 @@ const tagBadges = projectBadges(project.data);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article" showHeader={false}>
-    <article class="page project-detail" style={`--title: project-${project.id}; --photo: image-${project.id}`}>
+    <article class="page project-detail" style={`--title: project-${project.id}`}>
         <header class="mb-7 sm:mb-9">
             <p class="eyebrow">
                 {year}
@@ -70,8 +70,8 @@ const tagBadges = projectBadges(project.data);
                     More projects
                 </h2>
                 <div>
-                    {nextProject && <ProjectPreview project={nextProject} headingLevel="h3" />}
-                    {prevProject && <ProjectPreview project={prevProject} headingLevel="h3" />}
+                    {nextProject && <ProjectPreview project={nextProject} headingLevel="h3" transition={false} />}
+                    {prevProject && <ProjectPreview project={prevProject} headingLevel="h3" transition={false} />}
                 </div>
             </div>
         )
