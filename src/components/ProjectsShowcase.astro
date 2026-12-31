@@ -21,7 +21,7 @@ const remaining = projects.filter(p => !featured.includes(p)).sort(sortItemsByDa
 )}
 {!home && remaining.length > 0 && (
     <section class="mt-10">
-        <div class="section-title"><h2>{featured.length ? 'more projects' : 'All Projects'}</h2></div>
+        <div class="section-title"><h2>{featured.length ? 'More projects' : 'All Projects'}</h2></div>
         {remaining.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
     </section>
 )}

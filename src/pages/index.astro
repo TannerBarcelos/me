@@ -28,7 +28,7 @@ const readingNowShelfOnly = readingNowShelves.length === 1 ? readingNowShelves[0
     {readingNow.length > 0 && (
         <section class="mt-12 sm:mt-16">
             <div class="section-title">
-                <h2>what I'm reading</h2>
+                <h2>What I'm reading</h2>
                 <a href={readsShelfPath(readingNowShelfOnly ?? DEFAULT_READ_SHELF)}>bookshelf →</a>
             </div>
             {readingNow.map(read => <ReadPreview read={read} headingLevel="h3" showTopicTags={false} hideMetaBadgesOnMobile />)}

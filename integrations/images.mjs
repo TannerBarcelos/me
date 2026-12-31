@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, serializeOuter } from 'parse5';
 
 function* images(node) {
     if (node.tagName === 'img' && node.sourceCodeLocation) yield node;
@@ -21,6 +20,28 @@ function localPath(src, page, site, root) {
     }
 }
 
+async function writeWebp(root, buffer) {
+    const name = createHash('sha256').update(buffer).digest('hex').slice(0, 16) + '.webp';
+    await writeFile(join(root, '_astro', name), buffer);
+    return '/_astro/' + name;
+}
+
+function openTag(node) {
+    const attrs = node.attrs
+        .map(({ name, value }) => (value === '' ? name : `${name}="${value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`))
+        .join(' ');
+    return attrs ? `<${node.tagName} ${attrs}>` : `<${node.tagName}>`;
+}
+
+async function projectThumb(sharp, path, root) {
+    const [w1, w2] = await Promise.all([
+        sharp(path).rotate().resize(168, 105, { fit: 'cover', position: 'top' }).webp({ quality: 82, smartSubsample: true }).toBuffer(),
+        sharp(path).rotate().resize(336, 210, { fit: 'cover', position: 'top' }).webp({ quality: 82, smartSubsample: true }).toBuffer()
+    ]);
+    const [src, src2x] = await Promise.all([writeWebp(root, w1), writeWebp(root, w2)]);
+    return { src, srcset: `${src} 1x, ${src2x} 2x` };
+}
+
 async function variants(sharp, path, root) {
     const input = await readFile(path);
     const image = sharp(input, { animated: true });
@@ -37,11 +58,10 @@ async function variants(sharp, path, root) {
             format === 'webp' && size === w && !orientation
                 ? input
                 : await image.clone().rotate().resize(size).webp({ quality: 90, smartSubsample: true }).toBuffer();
-        const name = createHash('sha256').update(buffer).digest('hex').slice(0, 16) + '.webp';
-        await writeFile(join(root, '_astro', name), buffer);
+        const src = await writeWebp(root, buffer);
         // A previously compressed original can be smaller than a new intermediate size.
         while (candidates.at(-1)?.bytes >= buffer.length) candidates.pop();
-        candidates.push({ bytes: buffer.length, src: '/_astro/' + name + ' ' + size + 'w' });
+        candidates.push({ bytes: buffer.length, src: src + ' ' + size + 'w' });
     }
     return {
         width: w,
@@ -53,12 +73,25 @@ async function variants(sharp, path, root) {
     };
 }
 
-export async function optimizeImages(dir, site, logger, load = () => import('sharp')) {
+export async function optimizeImages(
+    dir,
+    site,
+    logger,
+    loadSharp = () => import('sharp'),
+    loadParse5 = () => import('parse5')
+) {
     let sharp;
     try {
-        sharp = (await load()).default;
+        sharp = (await loadSharp()).default;
     } catch (error) {
         logger.warn('Skipping responsive images because Sharp is unavailable. ' + error.message);
+        return;
+    }
+    let parse, serializeOuter;
+    try {
+        ({ parse, serializeOuter } = await loadParse5());
+    } catch (error) {
+        logger.warn('Skipping responsive images because parse5 is unavailable. ' + error.message);
         return;
     }
     const root = resolve(fileURLToPath(dir));
@@ -73,7 +106,9 @@ export async function optimizeImages(dir, site, logger, load = () => import('sha
         if (html.includes('data-project-preview=')) lists.push(path);
         if (!/<img\b/i.test(html)) continue;
         const edits = [];
-        for (const img of images(parse(html, { sourceCodeLocationInfo: true }))) {
+        const portraitGroups = new Map();
+        const imgs = [...images(parse(html, { sourceCodeLocationInfo: true }))];
+        for (const img of imgs) {
             const src = img.attrs.find((a) => a.name === 'src')?.value;
             const local = localPath(src, relative(root, path), site, root);
             if (!local) continue;
@@ -87,16 +122,31 @@ export async function optimizeImages(dir, site, logger, load = () => import('sha
             }
             const data = cache.get(local);
             if (!data) continue;
-            if (!edits.length && /^projects\/[^/]+\/index.html$/.test(file)) {
-                const thumb = await sharp(local).rotate().resize(150, 110, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 65 }).toBuffer();
-                previews.set('/' + file.slice(0, -'index.html'.length), thumb.toString('base64'));
+            if (data.height > data.width * 1.25 && img.parentNode) {
+                portraitGroups.set(img.parentNode, (portraitGroups.get(img.parentNode) ?? 0) + 1);
             }
+        }
+        for (const img of imgs) {
+            const src = img.attrs.find((a) => a.name === 'src')?.value;
+            const local = localPath(src, relative(root, path), site, root);
+            if (!local) continue;
+            const data = cache.get(local);
+            if (!data) continue;
+            if (!edits.length && /^projects\/[^/]+\/index.html$/.test(file)) {
+                previews.set('/' + file.slice(0, -'index.html'.length), await projectThumb(sharp, local, root));
+            }
+            const portrait = data.height > data.width * 1.25;
+            const inPortraitGroup = portrait && (portraitGroups.get(img.parentNode) ?? 0) >= 2;
             const limit = img.attrs.find((attr) => attr.name === 'style')?.value.match(/max-width:\s*(\d+)px/i);
-            const sizes = limit ? `(max-width: ${Number(limit[1]) + 48}px) calc(100vw - 48px), ${limit[1]}px` : data.sizes;
+            const sizes = limit
+                ? `(max-width: ${Number(limit[1]) + 48}px) calc(100vw - 48px), ${limit[1]}px`
+                : inPortraitGroup
+                  ? '(max-width: 767px) 70vw, 300px'
+                  : data.sizes;
             const attrs = { ...data, sizes, loading: edits.length ? 'lazy' : 'eager', decoding: 'async', fetchpriority: edits.length ? 'auto' : 'high' };
             img.attrs = img.attrs.filter((a) => !(a.name in attrs));
             for (const [name, value] of Object.entries(attrs)) img.attrs.push({ name, value: String(value) });
-            if (data.height > data.width * 1.25) img.attrs.push({ name: 'data-portrait', value: '' });
+            if (portrait && !img.attrs.some((a) => a.name === 'data-portrait')) img.attrs.push({ name: 'data-portrait', value: '' });
             let tag = serializeOuter(img);
             // A full-size view keeps dense dashboard text accessible on small screens.
             if (
@@ -110,18 +160,36 @@ export async function optimizeImages(dir, site, logger, load = () => import('sha
             }
             edits.push({ ...img.sourceCodeLocation, tag });
         }
-        // Replace just the start tags, preserving metadata and all unrelated markup byte-for-byte.
-        for (const { startOffset, endOffset, tag } of edits.reverse()) html = html.slice(0, startOffset) + tag + html.slice(endOffset);
+        // Make grouped portrait screenshot rows keyboard-scrollable regions on small screens.
+        for (const [parent, count] of portraitGroups) {
+            if (count < 2 || (parent.tagName !== 'div' && parent.tagName !== 'p') || !parent.sourceCodeLocation?.startTag) continue;
+            const galleryAttrs = {
+                'data-portrait-gallery': '',
+                tabindex: '0',
+                role: 'region',
+                'aria-label': 'Screenshots'
+            };
+            for (const [name, value] of Object.entries(galleryAttrs)) {
+                if (!parent.attrs.some((a) => a.name === name)) parent.attrs.push({ name, value });
+            }
+            edits.push({ ...parent.sourceCodeLocation.startTag, tag: openTag(parent) });
+        }
+        // Replace just the edited tags, preserving metadata and all unrelated markup byte-for-byte.
+        for (const { startOffset, endOffset, tag } of edits.sort((a, b) => b.startOffset - a.startOffset)) {
+            html = html.slice(0, startOffset) + tag + html.slice(endOffset);
+        }
         if (edits.length) await writeFile(path, html);
     }
-    // Only embed tiny list thumbnails. The index never requests the full screenshots.
+    // Replace project list thumbnail placeholders with lazy WebP images in _astro (or remove if none).
     for (const file of lists) {
         const html = await readFile(file, 'utf8');
-        const out = html.replace(/data-project-preview="([^"]+)"/g, (_, url) => {
+        const out = html.replace(/<span\b[^>]*data-project-preview="([^"]+)"[^>]*><\/span>/g, (_, url) => {
             const thumb = previews.get(url);
-            return thumb ? `style="background-image:url(data:image/webp;base64,${thumb})"` : 'hidden';
+            return thumb
+                ? `<img class="thumb" src="${thumb.src}" srcset="${thumb.srcset}" width="168" height="105" alt="" loading="lazy" decoding="async">`
+                : '';
         });
-        await writeFile(file, out);
+        if (out !== html) await writeFile(file, out);
     }
 }
 

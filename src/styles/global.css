@@ -91,15 +91,6 @@
     .project-row .thumb {
         display: none;
     }
-    .project-row .thumb[style] {
-        display: block;
-        background: center right / contain no-repeat;
-        width: 48px;
-        height: 56px;
-        grid-column: 2;
-        grid-row: 1;
-        align-self: center;
-    }
     .project-row .year {
         grid-column: 2;
         grid-row: 1;
@@ -110,17 +101,24 @@
         grid-row: 1;
     }
     @media (min-width: 768px) {
-        .project-row:has(.thumb[style]) .year {
-            grid-column: 3;
-        }
-        .project-row:has(.thumb[style]) {
-            grid-template-columns: 1fr 92px auto;
+        .project-row:has(.thumb) {
+            grid-template-columns: 1fr 168px auto;
             column-gap: 2rem;
         }
-        .project-row .thumb[style] {
-            background-position: center;
-            width: 92px;
-            height: 86px;
+        .project-row:has(.thumb) .year {
+            grid-column: 3;
+        }
+        .project-row .thumb {
+            display: block;
+            grid-column: 2;
+            grid-row: 1;
+            align-self: center;
+            width: 168px;
+            height: 105px;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid rgb(var(--color-border-main));
+            background: rgb(var(--color-bg-muted));
         }
     }
     .project-title {
@@ -176,7 +174,7 @@
         @apply mb-2;
     }
     .page-prose > :not(img):not(:has(img)) {
-        max-width: 68ch;
+        max-width: 40.8em;
     }
     .page-prose img {
         width: 100%;
@@ -192,10 +190,28 @@
         align-items: center;
         gap: 1rem;
     }
-    @media (max-width: 600px) {
-        .page-prose :is(p, div):has(> img + img) img[data-portrait] {
-            width: 100% !important;
-            margin-inline: auto !important;
+    @media (max-width: 767px) {
+        .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            justify-content: flex-start !important;
+            align-items: flex-start;
+            gap: 0.75rem !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            max-width: 100%;
+            padding-bottom: 0.5rem;
+        }
+        .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) > img[data-portrait] {
+            flex: 0 0 70vw !important;
+            width: 70vw !important;
+            min-width: 0 !important;
+            max-width: 70vw !important;
+            margin: 0 !important;
+            scroll-snap-align: start;
         }
     }
     .page-prose a.screenshot {
@@ -217,20 +233,48 @@
 @font-face {
     font-family: 'IBM Plex Sans Variable';
     font-weight: 100 700;
-    font-display: optional;
+    font-display: swap;
     src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
     font-family: 'IBM Plex Mono';
-    font-display: optional;
+    font-display: swap;
     src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
     font-family: 'Plex Sans Fallback';
+    font-weight: 100 450;
     src: local('Arial'), local('Liberation Sans');
-    size-adjust: 100.5%;
-    ascent-override: 102%;
+    size-adjust: 100.4%;
+    ascent-override: 102.1%;
     descent-override: 27.4%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Plex Sans Fallback';
+    font-weight: 451 575;
+    src: local('Arial'), local('Liberation Sans');
+    size-adjust: 102.2%;
+    ascent-override: 100.3%;
+    descent-override: 26.9%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Plex Sans Fallback';
+    font-weight: 576 650;
+    src: local('Arial Bold'), local('Liberation Sans Bold'), local('Arial');
+    size-adjust: 97.1%;
+    ascent-override: 105.6%;
+    descent-override: 28.3%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Plex Sans Fallback';
+    font-weight: 651 700;
+    src: local('Arial Bold'), local('Liberation Sans Bold'), local('Arial');
+    size-adjust: 98.5%;
+    ascent-override: 104.1%;
+    descent-override: 27.9%;
     line-gap-override: 0%;
 }
 @font-face {

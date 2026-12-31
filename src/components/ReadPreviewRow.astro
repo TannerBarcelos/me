@@ -54,7 +54,7 @@ const topicChips = topics.slice(0, 4);
         {progressBadge && <span class:list={['font-mono text-xs px-1.5 py-0.5 leading-tight', progressBadge.classes]}>{progressBadge.label}</span>}
         <span class:list={['font-mono text-xs px-1.5 py-0.5 leading-tight', kindBadge.classes]}>{kindBadge.label}</span>
     </div>
-    {description && <p class="mt-2 text-[.95rem] leading-relaxed max-w-[70ch] text-muted">{description}</p>}
+    {description && <p class="mt-2 text-[.95rem] leading-relaxed max-w-[42em] text-muted">{description}</p>}
     {showTopicTags && topicChips.length > 0 && (
         <div class="flex flex-wrap gap-1.5 mt-3">
             {topicChips.map(t => <span class="font-mono text-xs px-1.5 py-0.5 leading-tight border border-main bg-muted text-muted dark:border-main dark:bg-muted dark:text-muted">{t}</span>)}

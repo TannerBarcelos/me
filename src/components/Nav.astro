@@ -5,8 +5,8 @@ import siteConfig from '../data/site-config';
 type Props = { contentMaxWidthClass: string };
 ---
 <nav aria-label="Main" class:list={['site-nav w-full mx-auto flex flex-wrap items-center py-3 md:py-5', Astro.props.contentMaxWidthClass]}>
-    <a href="/" class="mr-auto flex items-center min-h-11 font-mono text-sm tracking-tight" aria-label="Home">
-        <span class="text-accent mr-1">~/</span>tannerbarcelos
+    <a href="/" class="mr-auto flex items-center min-h-11 font-mono text-sm tracking-tight" aria-label="tannerbarcelos — Home">
+        <span class="text-accent mr-1" aria-hidden="true">~/</span>tannerbarcelos
     </a>
     <button class="menu-toggle md:hidden h-11 w-11" aria-label="Open Menu" aria-expanded="false" aria-controls="menu-items">
         <span aria-hidden="true"></span>

@@ -4,7 +4,9 @@ const HOST_LABELS: Record<string, string> = {
     'www.amazon.com': 'Amazon',
     'goodreads.com': 'Goodreads',
     'github.com': 'GitHub',
-    'raw.githubusercontent.com': 'GitHub'
+    'raw.githubusercontent.com': 'GitHub',
+    'oreilly.com': "O'Reilly",
+    'learning.oreilly.com': "O'Reilly"
 };
 
 export function externalLinkSiteLabel(url: string): string {

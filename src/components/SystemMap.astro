@@ -78,7 +78,11 @@ const root = height / 2;
     .system-map .trace { opacity: .7; stroke-dasharray: 1; }
     .system-map .signal { stroke-width: 2; stroke-dasharray: .13 1; opacity: 0; }
     .system-map .live { fill: #21946d; }
-    .system-map .beta { fill: #d0526b; }
+    .system-map .beta { fill: #0284c7; }
+    html.dark .system-map .beta { fill: #38bdf8; }
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .system-map .beta { fill: #38bdf8; }
+    }
     .system-map .in-progress { fill: #9270db; }
     .system-map .paused { fill: #bd822b; }
     .system-map .planned { fill: rgb(var(--color-text-muted)); }

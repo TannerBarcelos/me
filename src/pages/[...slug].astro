@@ -24,9 +24,6 @@ const { Content } = await page.render();
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} showHeader={false}>
     <article class="page">
         <header class="mb-7 sm:mb-9">
-            <p class="eyebrow">
-                {title.toLowerCase()}
-            </p>
             <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">
                 {title}
             </h1>

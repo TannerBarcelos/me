@@ -11,7 +11,7 @@ export const projectTagConfig: Record<ProjectTagId, { label: string; classes: st
     beta: {
         label: 'beta',
         classes:
-            'border border-rose-600/35 bg-rose-500/[0.06] text-rose-800 dark:border-rose-400/25 dark:bg-rose-400/[0.05] dark:text-rose-400'
+            'border border-sky-600/35 bg-sky-500/[0.06] text-sky-800 dark:border-sky-400/25 dark:bg-sky-400/[0.05] dark:text-sky-400'
     },
     'in-progress': {
         label: 'in progress',
