@@ -13,11 +13,11 @@ technologies:
   - Flask
 seo:
   image:
-    src: '/bi_secretary.webp'
-    alt: A chat where a user asks a question about business data and gets a table back
+    src: '/bi-secretary-answer.webp'
+    alt: A BI Secretary answer that repeats the user's question and shows a table of the top five products
 ---
 
-![A chat where a user asks a question about business data and gets a table back](/bi_secretary.webp)
+![A BI Secretary answer that repeats the user's question and shows a table of the top five products](/bi-secretary-answer.webp)
 
 **Status:** Deployed to business users inside Visa. I worked on it as part of my job there, so some details are left out for confidentiality.
 
