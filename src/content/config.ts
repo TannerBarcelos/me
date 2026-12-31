@@ -88,6 +88,8 @@ const projects = defineCollection({
         isWorkProject: z.boolean().default(false),
         /** Repo link, shown under the title with a GitHub icon. Omit for work projects or private repos. */
         github: z.string().url().optional(),
+        /** Live site link, shown under the title before GitHub. */
+        liveUrl: z.string().url().optional(),
         /** Stack chips rendered under the title (e.g. React, Swift, PostgreSQL). */
         technologies: z.array(z.string()).default([]),
         /** Apps vs AI & agents — drives the two lane tabs on the projects page. */

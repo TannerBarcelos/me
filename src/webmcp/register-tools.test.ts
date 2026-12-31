@@ -28,6 +28,7 @@ const project = (p: Partial<SiteData['projects'][number]> & { slug: string; titl
     featuredOrder: null,
     archived: false,
     github: null,
+    liveUrl: null,
     published: '2026-01-01',
     sections: [{ heading: 'Overview', text: `${p.title} overview.` }],
     ...p
@@ -63,6 +64,8 @@ const fixture: SiteData = {
         project({
             slug: 'coffee-connection',
             title: 'Coffee Connection',
+            liveUrl: 'https://coffee-connection.example',
+            github: 'https://github.com/tannerbarcelos/coffee-connection',
             technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
             description: 'Connects coffee fans with local shops.'
         }),
@@ -267,6 +270,17 @@ describe('get_project', () => {
         const { call } = await setup();
         expect((await call('get_project', { project: 'the podcast app' })).title).toBe('Seeker');
         expect((await call('get_project', { project: 'RELAY' })).title).toBe('Relay');
+    });
+
+    it('includes live_url and github on the first view when set, and omits them when null', async () => {
+        const { call } = await setup();
+        expect(await call('get_project', { project: 'coffee-connection' })).toMatchObject({
+            live_url: 'https://coffee-connection.example',
+            github: 'https://github.com/tannerbarcelos/coffee-connection'
+        });
+        const relay = await call('get_project', { project: 'relay' });
+        expect(relay.live_url).toBeUndefined();
+        expect(relay.github).toBeUndefined();
     });
 
     it('treats a technology name as a technology, never guessing a project', async () => {

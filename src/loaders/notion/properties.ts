@@ -56,6 +56,7 @@ export function toProject(page: PageObjectResponse): NotionProject {
 
     // Optional, so a database without the column still builds.
     const archived = page.properties['Archived'] ? get('Archived', 'checkbox').checkbox : undefined;
+    const liveUrl = page.properties['Live URL'] ? get('Live URL', 'url').url || undefined : undefined;
 
     const tags = names('Tags');
     const data: ProjectData = {
@@ -66,6 +67,7 @@ export function toProject(page: PageObjectResponse): NotionProject {
         featuredOrder: get('Featured Order', 'number').number ?? undefined,
         isWorkProject: get('Work Project', 'checkbox').checkbox,
         github: get('GitHub', 'url').url || undefined,
+        liveUrl,
         technologies: names('Technologies'),
         lane: get('Lane', 'select').select?.name,
         // Left undefined when empty so the schema default (['planned']) applies.

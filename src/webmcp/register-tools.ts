@@ -340,6 +340,7 @@ async function getProject(args: Args, signal: AbortSignal) {
                   ownership: projectOwnership(p),
                   technologies: p.technologies,
                   page_url: p.url,
+                  ...(p.liveUrl ? { live_url: p.liveUrl } : {}),
                   ...(p.github ? { github: p.github } : {})
               }
             : {}),

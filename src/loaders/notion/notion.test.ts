@@ -133,7 +133,7 @@ describe('toProject', () => {
         const { slug, data, seoImage } = toProject(page());
         expect(slug).toBe('relay');
         expect(data).toMatchObject({ title: 'Relay', publishDate: '2026-08-04', technologies: ['Swift'] });
-        for (const key of ['description', 'featuredOrder', 'github', 'lane', 'tags', 'seo'] as const) {
+        for (const key of ['description', 'featuredOrder', 'github', 'liveUrl', 'lane', 'tags', 'seo'] as const) {
             expect(data[key], key).toBeUndefined();
         }
         expect(seoImage).toBeUndefined();
@@ -149,6 +149,13 @@ describe('toProject', () => {
         expect(toProject(page()).data.archived).toBeUndefined();
         expect(toProject(page({ Archived: { type: 'checkbox', checkbox: true } })).data.archived).toBe(true);
         expect(() => toProject(page({ Archived: rich('yes') }))).toThrow(/"Archived"/);
+    });
+
+    it('reads the optional Live URL property', () => {
+        expect(toProject(page()).data.liveUrl).toBeUndefined();
+        expect(toProject(page({ 'Live URL': { type: 'url', url: null } })).data.liveUrl).toBeUndefined();
+        expect(toProject(page({ 'Live URL': { type: 'url', url: 'https://coininsights.pages.dev' } })).data.liveUrl).toBe('https://coininsights.pages.dev');
+        expect(() => toProject(page({ 'Live URL': rich('https://coininsights.pages.dev') }))).toThrow(/"Live URL"/);
     });
 
     it('names the property when the database schema has drifted', () => {

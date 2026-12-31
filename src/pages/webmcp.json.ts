@@ -81,6 +81,7 @@ export const GET: APIRoute = async () => {
         featuredOrder: p.data.featuredOrder ?? null,
         archived: p.data.archived,
         github: p.data.isWorkProject ? null : (p.data.github ?? null),
+        liveUrl: p.data.liveUrl ?? null,
         published: isoDate(p.data.publishDate),
         sections: toSections(p.body ?? '')
     }));

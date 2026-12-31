@@ -27,7 +27,7 @@ type Props = {
 };
 
 const { project, prevProject, nextProject } = Astro.props;
-const { title, description, seo, publishDate, github, technologies } = project.data;
+const { title, description, seo, publishDate, github, liveUrl, technologies } = project.data;
 const { Content } = await render(project);
 const year = publishDate.getFullYear();
 
@@ -55,7 +55,7 @@ const tagBadges = projectBadges(project.data);
                 </div>
             </div>
             {description && <p class="mt-2 text-lg text-muted leading-relaxed max-w-xl">{description}</p>}
-            <ProjectMeta github={github} technologies={technologies} class="mt-4" />
+            <ProjectMeta liveUrl={liveUrl} github={github} title={title} technologies={technologies} class="mt-4" />
         </header>
 
         <div class="page-prose prose prose-dante sm:prose-lg">

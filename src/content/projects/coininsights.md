@@ -1,42 +1,42 @@
 ---
 title: 'CoinInsights'
-description: 'A web app for people who follow cryptocurrency and want prices, price history and news for each coin in one place.'
+description: 'A static web app for checking crypto prices, price history charts and a local watchlist, with no account needed.'
 publishDate: 'Oct 04 2022'
 lane: apps
 tags:
   - live
+liveUrl: 'https://coininsights.pages.dev'
 github: 'https://github.com/TannerBarcelos/Coinsights'
 technologies:
   - React
-  - Chart.js
-  - Firebase
-  - CoinGecko API
-  - Bootstrap
+  - TypeScript
+  - Vite
+  - Cloudflare Pages
+  - CoinLore API
 seo:
   image:
-    src: '/coin.webp'
-    alt: CoinInsights page for Bitcoin with a line chart of its price over 90 days
+    src: '/coininsights-prices.webp'
+    alt: CoinInsights desktop prices screen showing the top gainers, top losers and the top 100 coins ranked by CoinLore
 ---
 
-![CoinInsights page for Bitcoin, with the current price, buttons for 7 to 365 days and a 90-day price chart](/coin.webp)
+<img src="/coininsights-prices.webp" alt="CoinInsights desktop prices screen showing the top gainers, top losers and the top 100 coins ranked by CoinLore" width="1440" height="900" />
 
-**Status:** A personal project from when I was learning to code, last updated in March 2024. The site is [still online](https://coininsights.vercel.app), and you need an account to see the coin pages.
+**Status:** Live. I first built this while learning to code and rebuilt it in December 2026.
 
 ## The problem
 
-A coin's price, history and news often sit on different sites. CoinInsights puts them together.
+The old version blocked phones and needed a sign-in. I rebuilt it to work on phones, in light and dark mode, with no account.
 
 ## What it does
 
-- **Coin list:** Shows each coin's rank, price in US dollars and market cap (the total value of all its coins).
-- **Price chart:** Shows a coin's price over the last 7, 14, 30, 90 or 365 days.
-- **News:** Lists recent articles about the coin you open.
-- **Watchlist:** Saves the coins you pick, with their price at the time you added them.
-- **Trending coins:** Shows the coins that are trending on CoinGecko, a crypto data site.
+- **Top 100 coins:** Shows the 100 largest coins as ranked by CoinLore, with price, 24-hour and 7-day change, sorting, and the day's top gainers and losers.
+- **Search and coin pages:** Search by name or ticker. Each coin page has a price chart for 24 hours, 7, 30, 90 days and 1 year, plus the 1-year high and low.
+- **Local watchlist:** Kept in your browser with no account needed. It does not follow you to another device.
+
+<img src="/coininsights-coin-phone.webp" alt="CoinInsights on a phone showing the Bitcoin page with its current price, range buttons and 7-day price chart" width="750" height="1624" style="width: 100%; max-width: 300px; height: auto; margin: 1.5rem auto;" />
 
 ## How it's built
 
-- **No server of my own:** The React app gets its data directly from outside services, so there is no backend to run.
-- **Sign-in:** Firebase, a Google service, handles accounts and passwords, so I didn't have to store them.
-- **Separate requests:** Prices and news load at the same time, and the chart still appears if the news fails.
-- **Local watchlist:** The list is stored in your browser. That avoids a database, but the list doesn't follow you to another device.
+- **Static site:** Built with React 19, TypeScript and Vite on Cloudflare Pages. There is no server and no API keys to protect.
+- **Hand-written SVG chart:** The price chart is plain SVG, works with a keyboard, and uses no chart library.
+- **Checked numbers:** I compared CoinLore's prices with CoinGecko's and left out market cap and trading volume, because they didn't match well enough.
