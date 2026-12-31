@@ -1,77 +1,69 @@
 ---
 title: About
 seo:
-  title: About — Tanner Barcelos
-  description: Senior full-stack engineer at Visa building AI-powered products, multi-agent systems, and the ML platforms behind them.
+  description: Senior software engineer at Visa building AI products, self-serve web apps, and native Apple apps.
 about:
-  headline: I build AI-powered products and the platforms that run them.
+  headline: I build AI products, self-serve web apps, and native Apple apps.
   intro:
     - |
-      I'm Tanner, a **senior full-stack engineer** on the **AI Studio** team at **Visa**, focused on AI products. I lead products from requirements through architecture and into production: React and TypeScript frontends, federated GraphQL backends, Go services, and the multi-agent systems and generative UI that are now part of how people use them.
+      I am Tanner, a **senior software engineer** at **Visa**. I have built web products for **Visa** and **Scalable Commerce**. I work across the full product, from early Figma designs to backend APIs (interfaces that connect apps to servers).
     - |
-      Outside of Visa I build tools for AI agents and native apps for iPhone, iPad, and Mac. I read a lot, both technical books and fiction, and I keep the list on my [bookshelf](/reads/shelf/technical/).
+      At work I focus on product UI (user interfaces), self-serve workflows, and AI features. On the side I build native apps for iPhone, iPad, and Mac, plus tools for AI coding agents. I also track the technical books and fiction I read on my [bookshelf](/reads/shelf/technical/).
   facts:
     - label: Role
-      value: Senior Full Stack Engineer
+      value: Senior Software Engineer
     - label: Team
       value: AI Studio, Visa
     - label: Based in
       value: San Jose, CA
     - label: Shipping since
       value: '2021'
-  metrics:
-    - value: 10M+
-      label: daily transactions processed by the fraud and risk models Nexus operates
-    - value: 200+
-      label: engineers and executives using Nexus to monitor, analyze, and deploy models
-    - value: 8s → 1.2s
-      label: core load times after the federated GraphQL backend
+  metrics: []
   focus:
-    - title: AI products
-      body: I led end-to-end development of Nexus, Visa's AI-powered product for operating fraud and risk models. That includes a multi-agent conversational analytics system with specialized routing, metrics, incident, and knowledge agents, and a generative UI framework that turns AI responses into persistent, replayable React views.
+    - title: AI products and workspaces
+      body: I build web interfaces that help data scientists, engineers, and leaders explore models and run AI workflows on their own.
       projects:
         - bi-secretary
-    - title: ML platform engineering
-      body: I built AIOS Console, the React and Go application that platform teams use to deploy the components behind fraud scoring, not only the models. Reliability engineers use it to scale services, manage traffic, plan capacity, and roll back changes across Kubernetes and Nomad.
+    - title: Release and operations tools
+      body: I design and build full-stack web apps that teams use to deploy and run platform components and models in one guided workflow.
       projects:
         - aios-console
     - title: Tools for AI agents
-      body: I use coding agents every day, and I build tools they can call, like a server that lets Claude look up and add my package deliveries.
+      body: I build MCP (Model Context Protocol, a standard way for AI tools to connect to apps) servers for everyday services.
       projects:
         - parcel-mcp
     - title: Native Apple apps
-      body: On the side I build Swift and SwiftUI apps that work offline and don't need an account, starting with a camping trip planner.
+      body: On the side I build offline SwiftUI apps for iPhone, iPad, and Mac that need no account or server.
       projects:
         - roamready
   principles:
-    - title: Own the product, not just the ticket
-      body: I work with product managers on the roadmap and the UX, then carry the work through architecture, build, and production.
-    - title: Own the whole stack
-      body: Interface, API, services, infrastructure. Holding the full picture is how I find the fix that one layer alone would miss.
-    - title: Set standards others can build on
-      body: I establish integration standards that monitoring, infrastructure, batch, and ML teams adopt, and I mentor engineers toward owning their own features.
-    - title: Build with agents, deliberately
-      body: I introduced structured AI-assisted workflows with Claude Code, Codex, and Cursor across requirements, planning, review, and delivery. My current setup is on the [stack page](/stack/).
+    - title: Own the product end to end
+      body: I work with product and design from the first mockup, then build and ship the feature to production.
+    - title: Work across the stack
+      body: I build both the user interface and the APIs behind it so I can fix problems at the right layer.
+    - title: Keep interfaces accessible and fast
+      body: I treat keyboard access, screen-reader support, and fast data loading as basic parts of shipping a product.
+    - title: Build with AI deliberately
+      body: I use spec-driven workflows with Claude Code, Cursor, and Codex, and I review every change before it ships. My setup is on the [stack page](/stack/).
   experience:
     - company: Visa
-      role: Senior Full Stack Engineer · AI Studio
+      role: Senior Software Engineer · AI Studio
       period: Feb 2022 – Present
       location: Foster City, CA
       highlights:
-        - Led end-to-end development of Nexus, an AI-powered product used by 200+ engineers and executives to monitor, analyze, deploy, and operate fraud and risk models processing 10M+ daily transactions.
-        - Built the React and TypeScript architecture and a federated GraphQL backend across 5+ services, cutting core load times from 8s to 1.2s.
-        - Designed and shipped a multi-agent conversational analytics system, improving answer reliability while reducing unnecessary tool calls and token usage.
-        - Created a metadata-driven generative UI framework that turns AI responses into persistent, replayable React experiences for exploring model health, operational data, and incidents.
-        - Built AIOS Console, a React and Go application for deploying the platform's components and models, managing traffic, scaling services, and running operations across Kubernetes and Nomad.
-        - Owned product architecture across multiple applications, mentored 4 engineers, and introduced structured AI-assisted engineering workflows.
+        - '**AI Studio batch deployments:** I built a self-serve deployment workflow in React and Java APIs with pausing and stage logs. It replaced a slow manual handoff so teams can run deployments on their own.'
+        - '**AI Studio Model Catalog:** I built the catalog from design to Java APIs. Leaders and model owners now check model details, plain summaries, and performance in one place instead of waiting on dashboards.'
+        - '**AI Studio metrics chat and speed:** I built a generative UI (interfaces built from AI answers) chat that turns plain questions into charts and saved dashboards. I also added caching and preloading so heavy data views load quickly.'
+        - '**AIOS Console:** I led design and full-stack development in React and Go GraphQL (a structured API query layer) for deploying and running the components and models behind Visa''s real-time fraud platform. A guided release flow replaced hand-typed commands and made releases much faster.'
+        - '**Cross-team standards:** I helped unify separate apps into a micro-frontend (independent apps sharing one shell) and set shared frontend patterns. I also led accessibility certification for both products and coached teammates on AI-assisted development.'
     - company: Scalable Commerce
       role: Frontend Engineer
       period: Apr 2021 – Feb 2022
       location: Santa Barbara, CA
       highlights:
-        - Built real-time React and TypeScript CRM products supporting 10K+ daily workflows over WebSockets.
-        - Redesigned onboarding and core workflows with product and design, raising retention 18% and adding $200K+ in annual recurring revenue.
-        - Improved frontend architecture, testing, and CI/CD to enable daily deployments.
+        - '**Onboarding and core workflows:** I redesigned and rebuilt the onboarding flow and main product workflows with product and design. The new flow improved customer retention and grew recurring revenue.'
+        - '**Real-time support tools:** I built live customer support tools in React and TypeScript using WebSockets (two-way live connections) for heavy daily use.'
+        - '**Daily releases:** I modularized the frontend codebase and added automated test checks so the team moved from weekly releases to daily deploys.'
   education:
     school: California State University, East Bay
     degree: B.S. Computer Science
