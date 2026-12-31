@@ -128,7 +128,7 @@ These steps work on the web and in the desktop app. On a Team or Enterprise plan
 2. Select **Add custom connector**. If you see only **Add**, select that first.
 3. Paste your server address and select **Add**.
 4. If your server's sign-in page doesn't open, select **Connect**.
-5. Paste your Parcel API key. To let Claude read deliveries but not add them, clear the checkbox.
+5. Paste your Parcel API key. To let Claude read deliveries but not add them, clear **Also let it add packages to Parcel**.
 6. Select **Connect**.
 
 To test it, start a new chat and ask "What packages are arriving today?"
