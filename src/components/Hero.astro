@@ -38,7 +38,6 @@ const phrases = ['building ai developer tools', 'ai engineering @ visa', 'web & 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     function startHero() {
         const line = document.querySelector<HTMLElement>('.tagline');
-        const map = document.querySelector<HTMLElement>('.system-map');
         if (!line || reduced.matches || !('IntersectionObserver' in window)) return;
         const phrases: string[] = JSON.parse(line.dataset.phrases!);
         let step = 0;
@@ -50,25 +49,18 @@ const phrases = ['building ai developer tools', 'ai engineering @ visa', 'web & 
             if (step < phrases.length) timer = window.setTimeout(next, 940);
         }
         const observer = new IntersectionObserver(entries => {
-            for (const { target, isIntersecting } of entries) {
-                if (target === map) {
-                    if (isIntersecting) map.classList.add('running');
-                    map.classList.toggle('paused', !isIntersecting);
-                } else {
-                    line.closest('.hero')?.classList.toggle('visible', isIntersecting);
-                    if (isIntersecting && step < phrases.length) timer = window.setTimeout(next, 940);
-                    else window.clearTimeout(timer);
-                }
+            for (const { isIntersecting } of entries) {
+                line.closest('.hero')?.classList.toggle('visible', isIntersecting);
+                if (isIntersecting && step < phrases.length) timer = window.setTimeout(next, 940);
+                else window.clearTimeout(timer);
             }
         });
         observer.observe(line);
-        if (map) observer.observe(map);
         function stop() {
             observer.disconnect();
             window.clearTimeout(timer);
             line!.textContent = phrases[0];
             line!.getAnimations().forEach(animation => animation.cancel());
-            map?.classList.remove('running');
             reduced.removeEventListener('change', stop);
         }
         reduced.addEventListener('change', stop);
