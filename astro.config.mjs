@@ -9,6 +9,20 @@ export default defineConfig({
     site: 'https://tannerbarcelos.com',
     trailingSlash: 'always',
     build: { inlineStylesheets: 'always' },
+    markdown: {
+        shikiConfig: {
+            themes: {
+                light: 'github-light-high-contrast',
+                dark: 'github-dark-default'
+            },
+            defaultColor: 'light',
+            colorReplacements: {
+                'github-light-high-contrast': {
+                    '#66707b': '#5d5a52'
+                }
+            }
+        }
+    },
     // ClientRouter already enables Astro's intent-based (hover/focus/tap) prefetch.
     vite: {
         build: {
