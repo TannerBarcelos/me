@@ -4,14 +4,14 @@ import SimpleIcon from '../components/SimpleIcon.astro';
 import {
     software,
     modelRankings,
-    modelHonorableMentions,
+    adeTool,
     harnessRankings,
-    harnessHonorableMentions,
+    personalAgentRankings,
     type RankItem
 } from '../data/stack';
 
 const title = 'Tech Stack & State of AI';
-const description = 'What I use in production: languages, platforms, and AI tooling.';
+const description = 'The languages, frameworks, AI models, ADE, harnesses, and personal agents I use.';
 
 const tagBase = 'font-mono text-xs px-1.5 py-0.5 leading-tight border';
 const tagNeutral =
@@ -44,29 +44,83 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
                 stack / tools / rankings
             </p>
             <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">{title}</h1>
-            <p
-                class="mt-5 max-w-[43.2em] text-sm text-muted leading-relaxed"
-            >
+            <p class="mt-5 max-w-[43.2em] text-sm text-muted leading-relaxed">
                 <span class="font-mono text-main">Disclaimer.</span>{' '}
-                Rankings here are my personal opinions — not universal truth or a live snapshot of the current state of the field. I still
-                review anything that touches production; models speed exploration but do not replace ownership.
+                Rankings here are my personal opinions, not universal truth or a benchmark table. I still review every change that goes to
+                production. Models speed up exploration, but they do not replace ownership.
             </p>
         </header>
 
-        {[
-            { heading: 'Models', items: modelRankings, mentions: modelHonorableMentions },
-            { heading: 'Harnesses', items: harnessRankings, mentions: harnessHonorableMentions }
-        ].map(({ heading, items, mentions }) => (
-            <section class="mb-12">
-                <div class="section-title"><h2>{heading}</h2></div>
-                <ol>
-                    {items.map(item => (
+        <section class="mb-12">
+            <div class="section-title"><h2>Models</h2></div>
+            <ol>
+                {modelRankings.map(item => (
+                    <li class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
+                        <div>
+                            <div class="flex gap-3 items-center">
+                                <span class="font-mono text-xs text-accent">{item.rank}</span>
+                                <SimpleIcon sprite icon={item.icon} class="h-6 w-6 shrink-0" title={item.name} viewBox={item.viewBox} />
+                                <h3 class="text-lg font-medium leading-tight">{item.name}</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-3">
+                                {item.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
+                            </div>
+                        </div>
+                        <div class="text-[.95rem] leading-relaxed max-w-[43.2em]">
+                            <p>{item.body}</p>
+                            <div class="grid gap-3 sm:grid-cols-2 sm:gap-6 mt-3 text-sm text-muted">
+                                {[{ label: 'Pros', list: item.pros }, { label: 'Cons', list: item.cons }].map(({ label, list }) => list?.length && (
+                                    <div>
+                                        <h4 class="font-medium text-main mb-1">{label}</h4>
+                                        <ul class="list-disc pl-4 space-y-1">{list.map(entry => <li>{entry}</li>)}</ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </section>
+
+        <section class="mb-12">
+            <div class="section-title"><h2>ADE</h2></div>
+            <div class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
+                <div>
+                    <div class="flex gap-3 items-center">
+                        <span class="font-mono text-xs text-accent">{adeTool.rank}</span>
+                        <SimpleIcon sprite icon={adeTool.icon} class="h-6 w-6 shrink-0" title={adeTool.name} viewBox={adeTool.viewBox} />
+                        <h3 class="text-lg font-medium leading-tight">{adeTool.name}</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1 mt-3">
+                        {adeTool.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
+                    </div>
+                </div>
+                <div class="text-[.95rem] leading-relaxed max-w-[43.2em]">
+                    <p>{adeTool.body}</p>
+                    <div class="grid gap-3 sm:grid-cols-2 sm:gap-6 mt-3 text-sm text-muted">
+                        {[{ label: 'Pros', list: adeTool.pros }, { label: 'Cons', list: adeTool.cons }].map(({ label, list }) => list?.length && (
+                            <div>
+                                <h4 class="font-medium text-main mb-1">{label}</h4>
+                                <ul class="list-disc pl-4 space-y-1">{list.map(entry => <li>{entry}</li>)}</ul>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h3 class="text-lg font-medium text-main">Harnesses I orchestrate</h3>
+                <p class="mt-1 text-sm text-muted leading-relaxed max-w-[43.2em]">
+                    I never work directly in these harnesses. Every thread runs inside T3 Code.
+                </p>
+                <ol class="mt-2">
+                    {harnessRankings.map(item => (
                         <li class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
                             <div>
                                 <div class="flex gap-3 items-center">
                                     <span class="font-mono text-xs text-accent">{item.rank}</span>
                                     <SimpleIcon sprite icon={item.icon} class="h-6 w-6 shrink-0" title={item.name} viewBox={item.viewBox} />
-                                    <h3 class="text-lg font-medium leading-tight">{item.name}</h3>
+                                    <h4 class="text-lg font-medium leading-tight">{item.name}</h4>
                                 </div>
                                 <div class="flex flex-wrap gap-1 mt-3">
                                     {item.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
@@ -75,9 +129,9 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
                             <div class="text-[.95rem] leading-relaxed max-w-[43.2em]">
                                 <p>{item.body}</p>
                                 <div class="grid gap-3 sm:grid-cols-2 sm:gap-6 mt-3 text-sm text-muted">
-                                    {[{label:'Pros', list:item.pros}, {label:'Cons', list:item.cons}].map(({label,list}) => list?.length && (
+                                    {[{ label: 'Pros', list: item.pros }, { label: 'Cons', list: item.cons }].map(({ label, list }) => list?.length && (
                                         <div>
-                                            <h4 class="font-medium text-main mb-1">{label}</h4>
+                                            <h5 class="font-medium text-main mb-1">{label}</h5>
                                             <ul class="list-disc pl-4 space-y-1">{list.map(entry => <li>{entry}</li>)}</ul>
                                         </div>
                                     ))}
@@ -86,20 +140,40 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
                         </li>
                     ))}
                 </ol>
-                <h3 class="mt-6 mb-3 text-lg font-medium">Honorable Mentions</h3>
-                <ul class="grid gap-4 sm:grid-cols-2">
-                    {mentions.map(item => (
-                        <li>
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <strong class="font-medium mr-1">{item.name}</strong>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="section-title"><h2>Personal agents</h2></div>
+            <ol>
+                {personalAgentRankings.map(item => (
+                    <li class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
+                        <div>
+                            <div class="flex gap-3 items-center">
+                                <span class="font-mono text-xs text-accent">{item.rank}</span>
+                                <SimpleIcon sprite icon={item.icon} class="h-6 w-6 shrink-0" title={item.name} viewBox={item.viewBox} />
+                                <h3 class="text-lg font-medium leading-tight">{item.name}</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-3">
                                 {item.tags.map(t => <span class:list={[tagBase, tagClasses(t.tone)]}>{t.label}</span>)}
                             </div>
-                            <p class="mt-1 text-sm leading-relaxed text-muted">{item.use}</p>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-        ))}
+                        </div>
+                        <div class="text-[.95rem] leading-relaxed max-w-[43.2em]">
+                            <p>{item.body}</p>
+                            <div class="grid gap-3 sm:grid-cols-2 sm:gap-6 mt-3 text-sm text-muted">
+                                {[{ label: 'Pros', list: item.pros }, { label: 'Cons', list: item.cons }].map(({ label, list }) => list?.length && (
+                                    <div>
+                                        <h4 class="font-medium text-main mb-1">{label}</h4>
+                                        <ul class="list-disc pl-4 space-y-1">{list.map(entry => <li>{entry}</li>)}</ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </section>
+
         <section>
             <div class="section-title"><h2>Tech stack</h2></div>
             {software.map(block => (

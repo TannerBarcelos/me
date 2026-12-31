@@ -131,14 +131,14 @@
         },
         {
             "name": "get_tech_stack",
-            "description": "Returns the languages, frameworks, infrastructure, and AI tools Tanner works with, including his ranked opinions of AI models and coding agent harnesses with pros and cons. Use for questions about his stack, which tools he uses, or which AI model or coding agent he prefers.",
+            "description": "Returns the languages, frameworks, infrastructure, and AI tools Tanner works with, including his ranked opinions of AI models, ADE and coding harnesses, and personal agents with pros and cons. Use for questions about his stack, which tools he uses, or which AI model or agent he prefers.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "category": {
                         "type": "string",
-                        "enum": ["software", "ai_models", "coding_harnesses"],
-                        "description": "software = languages, frameworks, infra; ai_models / coding_harnesses = ranked picks with pros and cons. Omit for a brief overview of all."
+                        "enum": ["software", "ai_models", "coding_harnesses", "personal_agents"],
+                        "description": "software = languages, frameworks, infra; ai_models, coding_harnesses, personal_agents = ranked picks with pros and cons. Omit for an overview."
                     },
                     "page": {
                         "type": "integer",

@@ -5,7 +5,15 @@
 import type { APIRoute } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
 import siteConfig from '../data/site-config';
-import { software, modelRankings, modelHonorableMentions, harnessRankings, harnessHonorableMentions } from '../data/stack';
+import {
+    software,
+    modelRankings,
+    modelHonorableMentions,
+    adeTool,
+    harnessRankings,
+    harnessHonorableMentions,
+    personalAgentRankings
+} from '../data/stack';
 import type { ContentSection, ProjectRecord, ReadRecord, SiteData } from '../webmcp/site-data';
 import { activeProjects, archivedProjects, sortFeaturedProjects, sortReadsByAddedDesc } from '../utils/data-utils';
 import { readsShelfPath } from '../utils/reads-links';
@@ -130,8 +138,10 @@ export const GET: APIRoute = async () => {
             })),
             models: ranking(modelRankings),
             modelMentions: modelHonorableMentions.map((m) => ({ name: m.name, use: m.use })),
+            ade: ranking([adeTool])[0],
             harnesses: ranking(harnessRankings),
-            harnessMentions: harnessHonorableMentions.map((m) => ({ name: m.name, use: m.use }))
+            harnessMentions: harnessHonorableMentions.map((m) => ({ name: m.name, use: m.use })),
+            personalAgents: ranking(personalAgentRankings)
         }
     };
 

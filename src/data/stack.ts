@@ -1,53 +1,57 @@
 /**
- * Stack page content: languages, platforms, and AI model / harness rankings.
+ * Stack page content: languages, platforms, AI models, ADE & harnesses, and personal agents.
  * Shared by `pages/stack.astro` and the WebMCP `get_tech_stack` tool.
  */
 import type { SimpleIcon } from 'simple-icons';
 import {
     siAnthropic,
+    siApple,
     siAstro,
     siBun,
     siClaude,
-    siCursor,
-    siDatadog,
+    siCloudflareworkers,
     siDocker,
+    siFigma,
     siGithubactions,
     siGo,
+    siGoogle,
     siGooglegemini,
-    siGrafana,
     siGraphql,
-    siHelm,
-    siHono,
     siJavascript,
-    siKubernetes,
-    siLangchain,
-    siMongodb,
+    siModelcontextprotocol,
+    siMysql,
     siNodedotjs,
-    siOpentelemetry,
-    siJest,
+    siOpenjdk,
     siPostgresql,
-    siPrometheus,
-    siPython,
     siReact,
     siRedis,
     siSocketdotio,
-    siSvelte,
+    siSqlite,
+    siSwift,
     siTailwindcss,
     siTanstack,
-    siTerraform,
-    siTmux,
     siTypescript,
-    siVite,
-    siVitest
+    siVercel,
+    siVite
 } from 'simple-icons';
 
-// No official xAI/Grok mark ships in simple-icons yet; this is a plain "G" monogram, not a trademark asset.
+// Plain "G" monogram for Grok (no official mark in simple-icons).
 const siGrok: SimpleIcon = {
     title: 'Grok',
     slug: 'grok',
     svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 7" fill="currentColor"><path d="M1,0h1v1h-1z M2,0h1v1h-1z M3,0h1v1h-1z M0,1h1v1h-1z M4,1h1v1h-1z M0,2h1v1h-1z M0,3h1v1h-1z M3,3h1v1h-1z M4,3h1v1h-1z M0,4h1v1h-1z M4,4h1v1h-1z M0,5h1v1h-1z M4,5h1v1h-1z M1,6h1v1h-1z M2,6h1v1h-1z M3,6h1v1h-1z"/></svg>',
     path: 'M1,0h1v1h-1z M2,0h1v1h-1z M3,0h1v1h-1z M0,1h1v1h-1z M4,1h1v1h-1z M0,2h1v1h-1z M0,3h1v1h-1z M3,3h1v1h-1z M4,3h1v1h-1z M0,4h1v1h-1z M4,4h1v1h-1z M0,5h1v1h-1z M4,5h1v1h-1z M1,6h1v1h-1z M2,6h1v1h-1z M3,6h1v1h-1z',
     source: 'https://x.ai',
+    hex: '000000'
+};
+
+// Geometric terminal-grid mark for T3 Code (not in simple-icons).
+const siT3Code: SimpleIcon = {
+    title: 'T3 Code',
+    slug: 't3code',
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h20v18H2V3zm2 2v14h16V5H4zm2 2h7v2h-2.5v8h-2V9H6V7zm8 0h4v10h-4v-2h2v-2h-2v-2h2V9h-2V7z"/></svg>',
+    path: 'M2 3h20v18H2V3zm2 2v14h16V5H4zm2 2h7v2h-2.5v8h-2V9H6V7zm8 0h4v10h-4v-2h2v-2h-2v-2h2V9h-2V7z',
+    source: 'https://t3.codes',
     hex: '000000'
 };
 
@@ -66,85 +70,77 @@ export const software: { id: string; title: string; intro: string; rows: Softwar
     {
         id: 'languages',
         title: 'Languages',
-        intro: 'What I write most often — not the same thing as runtimes or frameworks below.',
+        intro: 'The programming languages I use across web, backend, and Apple apps.',
         rows: [
             {
-                icon: [siTypescript, siJavascript, siGo, siPython],
-                label: 'TypeScript · JavaScript · Go · Python',
-                detail: 'TypeScript and JavaScript for application code; Go for microservices and control planes; Python for tooling, notebooks, and ML-adjacent glue.'
-            }
-        ]
-    },
-    {
-        id: 'runtimes',
-        title: 'Runtimes',
-        intro: 'Where JS/TS executes — distinct from Hono or any web framework.',
-        rows: [
-            {
-                icon: [siBun, siNodedotjs],
-                label: 'Bun · Node.js',
-                detail: 'Bun is my usual Node-compatible runtime for new JS services and scripts. I still reach for Node.js when tooling, libraries, or deployment targets expect it.'
+                icon: [siTypescript, siJavascript, siGo, siOpenjdk, siSwift],
+                label: 'TypeScript · JavaScript · Go · Java · Swift · SQL',
+                detail: 'TypeScript and JavaScript for web apps and tools. Go and Java for backend services and APIs. Swift for native Apple apps, and SQL for database queries.'
             }
         ]
     },
     {
         id: 'web-ui',
-        title: 'Web UI & client stack',
-        intro: 'Product-facing work: frameworks, styling, and build tooling.',
+        title: 'Web UI and client tools',
+        intro: 'Frameworks and styling for product interfaces and content sites.',
         rows: [
             {
-                icon: [siReact, siTanstack, siSvelte, siTailwindcss, siVite, siAstro],
-                label: 'React · TanStack Suite · Svelte / SvelteKit · Tailwind CSS · Vite · Astro',
-                detail: 'React with the TanStack Suite (Query, Router, and whatever else fits the feature); Svelte and SvelteKit when I want lean reactivity. Tailwind everywhere; Vite for builds; Astro for content sites like this one.'
+                icon: [siReact, siTanstack, siTailwindcss, siVite, siAstro],
+                label: 'React · TanStack Query & Router · Tailwind CSS · Vite · Astro',
+                detail: 'React with TanStack Query and Router for fast data caching and navigation. Tailwind CSS for styling, Vite for builds, and Astro for static sites like this one.'
+            }
+        ]
+    },
+    {
+        id: 'apple',
+        title: 'Native Apple apps',
+        intro: 'Tools for offline-first iPhone, iPad, and Mac apps.',
+        rows: [
+            {
+                icon: [siSwift, siApple],
+                label: 'SwiftUI · SwiftData · CloudKit',
+                detail: 'Native interfaces in SwiftUI backed by on-device SwiftData storage and private CloudKit sync when iCloud is on.'
             }
         ]
     },
     {
         id: 'backend',
-        title: 'Backend & APIs',
-        intro: 'Services and HTTP boundaries — framework choice is separate from which runtime hosts it.',
+        title: 'Backend, runtimes and APIs',
+        intro: 'Servers, edge runtimes, and the interfaces connecting clients to data.',
         rows: [
             {
-                icon: [siGo, siHono, siGraphql, siSocketdotio],
-                label: 'Go (Gin, Chi) · Hono · GraphQL federation · REST · WebSockets',
-                detail: 'Go for most service logic. Hono is my go-to small web framework for TypeScript HTTP APIs; I usually run it on Bun, but that is a hosting choice — not the same dimension as “what language” or “what framework.” GraphQL (including federation), REST, and WebSockets for APIs and realtime surfaces (dashboards, control planes, live updates).'
+                icon: [siGo, siNodedotjs, siBun, siCloudflareworkers, siGraphql, siSocketdotio],
+                label: 'Go · Java · Node.js · Bun · Cloudflare Workers · GraphQL · REST · WebSockets',
+                detail: 'Go and Java for production services, plus Node.js, Bun, and Cloudflare Workers for TypeScript APIs. GraphQL (a structured query layer), REST, and WebSockets (live two-way connections) for client and real-time surfaces.'
+            }
+        ]
+    },
+    {
+        id: 'ai-tooling',
+        title: 'AI tooling and protocols',
+        intro: 'Libraries and standards for agent integrations and AI-driven interfaces.',
+        rows: [
+            {
+                icon: [siModelcontextprotocol, siVercel],
+                label: 'MCP · CopilotKit · Vercel AI SDK',
+                detail: 'MCP (Model Context Protocol, a standard way for AI tools to connect to apps) for agent servers, plus CopilotKit and the Vercel AI SDK for generative UI (interfaces built from AI answers) and tool calling.'
             }
         ]
     },
     {
         id: 'platform',
-        title: 'Data, infrastructure, observability & ML',
-        intro: 'The resume-shaped layer: storage, delivery, signals, tests, and production ML patterns.',
+        title: 'Data, delivery and design',
+        intro: 'Databases, deployment pipelines, and UI prototyping.',
         rows: [
             {
-                icon: [siPostgresql, siRedis, siMongodb],
-                label: 'PostgreSQL · Redis · MongoDB',
-                detail: ''
+                icon: [siPostgresql, siMysql, siSqlite, siRedis],
+                label: 'PostgreSQL · MySQL · SQLite · Redis',
+                detail: 'Relational databases for structured app data, SQLite for local and on-device storage, and Redis for caching.'
             },
             {
-                icon: [siKubernetes, siDocker, siTerraform, siHelm],
-                label: 'Kubernetes · Docker · Terraform · Helm',
-                detail: 'Multi-cluster and resilient deployments; GitOps and infra-as-code.'
-            },
-            {
-                icon: [siGithubactions],
-                label: 'GitHub Actions',
-                detail: 'CI/CD pipelines and release automation.'
-            },
-            {
-                icon: [siDatadog, siPrometheus, siGrafana, siOpentelemetry],
-                label: 'Datadog · Prometheus · Grafana · OpenTelemetry',
-                detail: 'Metrics, traces, and dashboards aligned with on-call reality.'
-            },
-            {
-                icon: [siVitest, siJest],
-                label: 'Playwright · Vitest · Jest · React Testing Library',
-                detail: ''
-            },
-            {
-                icon: [siLangchain],
-                label: 'LangChain · prompt engineering · model APIs',
-                detail: 'Plus evaluation and guardrail patterns for control planes in front of real models and traffic.'
+                icon: [siDocker, siGithubactions, siFigma],
+                label: 'Docker · GitHub Actions · Figma',
+                detail: 'Containers for repeatable builds, GitHub Actions for automated CI (continuous integration) checks and deploys, and Figma for early UI design.'
             }
         ]
     }
@@ -164,73 +160,83 @@ export type RankItem = {
 export const modelRankings: RankItem[] = [
     {
         rank: '01',
-        name: 'Claude Opus 5.5',
+        name: 'Claude Opus 5.6',
         icon: siAnthropic,
         tags: [
-            { label: 'frontend', tone: 'violet' },
             { label: 'backend', tone: 'sky' },
-            { label: 'distributed systems', tone: 'emerald' },
-            { label: 'agentic coding', tone: 'neutral' }
+            { label: 'deep research', tone: 'emerald' },
+            { label: 'orchestration', tone: 'violet' },
+            { label: 'UI fallback', tone: 'neutral' }
         ],
-        body: 'My default when the work is hard. I use Opus 5.5 for frontend product work alongside Grok, and for complex backend and distributed-systems problems when I need real judgment — architecture, tradeoffs, and follow-through across a messy codebase.',
+        body: 'My top overall model. I use Opus 5.6 for backend work and my hardest tasks, including deep research, 3D work and workout models for my IronMile app, and orchestrating sub-agents inside Claude Code or T3 Code. It is also strong on UI, so it is my first fallback when I hit usage limits on Astra.',
         pros: [
-            'Trusted for hard frontend and backend work, not just one side of the stack',
-            'Best partner when the problem is ambiguous and I need strong reasoning',
-            'Pairs well with Grok: Opus for judgment, Grok for fast iteration'
+            'Best judgment on complex backend work, deep research, and 3D or domain modeling',
+            'Orchestrates sub-agents reliably across Claude Code and T3 Code',
+            'Capable enough on UI to step in when Astra hits usage limits'
         ],
-        cons: ['Slower and more expensive than I want for every small edit', 'I switch to Grok 4.5 when I just need to move quickly in the editor']
+        cons: [
+            'Uses quota faster than lighter models during long sessions',
+            'Astra still wins when I want the highest visual polish and design taste'
+        ]
     },
     {
         rank: '02',
-        name: 'GPT 6.1 Sol',
+        name: 'GPT-6.3 Astra',
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'coding agents', tone: 'violet' },
-            { label: 'tool calling', tone: 'emerald' },
-            { label: 'long-horizon', tone: 'sky' },
-            { label: 'modern software', tone: 'neutral' }
+            { label: 'frontend', tone: 'violet' },
+            { label: 'UI polish', tone: 'emerald' },
+            { label: 'taste', tone: 'sky' }
         ],
-        body: 'I reach for Sol when I want a strong coding pass outside my Opus default — shipping a feature, driving tools hard, or working against newer APIs and libraries. It often one-shots work when I give it a clear prompt.',
+        body: 'My first pick for heavy UI work that requires deep polish and visual taste. When an interface needs to look intentional rather than generic, I start with Astra.',
         pros: [
-            'Great when I need reliable tool use and a long coding loop',
-            'Often one-shots a feature or feedback pass with a strong prompt',
-            'Feels current on modern tooling and patterns'
+            'Best model I use for high-polish frontend design and visual taste',
+            'Holds up well on large, multi-file UI refactors and browser checks'
         ],
-        cons: ['Opus still wins for my hardest architecture and systems reasoning', 'Grok is what I use for everyday in-editor iteration']
+        cons: [
+            'Usage limits run out fast on heavy UI sessions, sending me to Opus or Neon',
+            'Opus is still my default for hard backend systems and sub-agent orchestration'
+        ]
     },
     {
         rank: '03',
-        name: 'Grok 4.5',
-        icon: siGrok,
-        viewBox: '0 0 5 7',
+        name: 'Gemini 4 Neon',
+        icon: siGooglegemini,
         tags: [
-            { label: 'cursor', tone: 'neutral' },
-            { label: 'general purpose', tone: 'violet' },
-            { label: 'fast iteration', tone: 'emerald' },
-            { label: 'value', tone: 'sky' }
+            { label: 'frontend', tone: 'violet' },
+            { label: 'UI fallback', tone: 'emerald' },
+            { label: 'fast', tone: 'sky' }
         ],
-        body: 'My general-purpose developer agent in Cursor for fast work. I use Grok 4.5 for day-to-day implementation — layout, components, cleanup, and keeping momentum — and pull in Opus when the problem needs deeper judgment.',
+        body: 'An excellent UI model that I fall back to when my limits on Astra and Opus run out. It moves quickly across large codebases and handles visual polish well.',
         pros: [
-            'Fast enough that I stay in flow for day-to-day coding',
-            'Strong general-purpose default when I don’t need Opus-level reasoning',
-            'Feels native to the editor loop I already live in'
+            'Strong frontend and UI quality when Astra and Opus hit limits',
+            'Fast with a large context window for repo-wide changes'
         ],
-        cons: ['I still escalate to Opus or Sol when the problem gets hard', 'Not my pick for deep architecture or systems-level work']
+        cons: [
+            'Not as strong as Opus on complex backend engineering',
+            'Opus clearly outperforms it on hard architecture and systems tasks'
+        ]
     },
     {
         rank: '04',
-        name: 'Gemini 3.6 Flash',
-        icon: siGooglegemini,
+        name: 'GPT-6.2 Sol',
+        icon: siOpenAI,
+        viewBox: '0 0 16 16',
         tags: [
-            { label: 'general assistant', tone: 'neutral' },
-            { label: 'multimodal', tone: 'violet' },
-            { label: 'fast', tone: 'emerald' },
-            { label: 'image gen', tone: 'sky' }
+            { label: 'backend', tone: 'sky' },
+            { label: 'scoped tasks', tone: 'emerald' },
+            { label: 'fast', tone: 'neutral' }
         ],
-        body: 'I use Gemini 3.6 Flash in the Gemini app for everyday, non-coding help — travel, drafting, general chat, and image generation. It stays out of my coding harnesses on purpose.',
-        pros: ['Quick for everyday questions and drafts', 'My go-to in-app for image generation and other multimodal one-offs'],
-        cons: ['Not where I go for coding agents', 'Less integrated into my editor workflow than Cursor / Codex']
+        body: 'A solid backend coding model for clear, well-scoped implementation tasks. It is fast and dependable, though less capable than Opus when a problem gets hard.',
+        pros: [
+            'Reliable and fast for straightforward backend changes and tests',
+            'Lighter on usage limits than Astra or Opus'
+        ],
+        cons: [
+            'Less capable than Opus on ambiguous or complex backend work',
+            'Not my pick for high-taste UI work'
+        ]
     }
 ];
 
@@ -240,16 +246,27 @@ export type MentionItem = {
     tags: { label: string; tone: 'neutral' | 'violet' | 'emerald' | 'sky' }[];
 };
 
-export const modelHonorableMentions: MentionItem[] = [
-    {
-        name: 'Kimi K3',
-        use: 'Frontend and on-device work when I want a capable model outside my usual Cursor / Anthropic / OpenAI loop.',
-        tags: [
-            { label: 'frontend', tone: 'violet' },
-            { label: 'on-device', tone: 'sky' }
-        ]
-    }
-];
+export const modelHonorableMentions: MentionItem[] = [];
+
+export const adeTool: RankItem = {
+    rank: 'ADE',
+    name: 'T3 Code',
+    icon: siT3Code,
+    tags: [
+        { label: 'ADE', tone: 'violet' },
+        { label: 'orchestration', tone: 'emerald' },
+        { label: 'worktrees', tone: 'sky' }
+    ],
+    body: 'T3 Code is my ADE (Agentic Development Environment, a workspace for coordinating AI coding agents). I do not work directly inside individual harnesses anymore. Every coding thread runs through T3 Code across isolated Git worktrees (separate branch checkouts), and I also trigger runs remotely from Claude Duet or Grok Bot.',
+    pros: [
+        'One place to orchestrate Claude Code, Codex, and Antigravity side by side',
+        'Parallel threads, isolated Git worktrees, and cross-provider delegation keep big tasks clean',
+        'Connects with personal agents like Duet and Grok Bot so I can kick off work from anywhere'
+    ],
+    cons: [
+        'Heavier than opening a single CLI when I only want a tiny one-line edit'
+    ]
+};
 
 export const harnessRankings: RankItem[] = [
     {
@@ -257,62 +274,98 @@ export const harnessRankings: RankItem[] = [
         name: 'Claude Code',
         icon: siClaude,
         tags: [
-            { label: 'coding', tone: 'violet' },
-            { label: 'cli', tone: 'sky' },
-            { label: 'agentic', tone: 'emerald' }
+            { label: 'Opus 5.6', tone: 'violet' },
+            { label: 'backend', tone: 'sky' },
+            { label: 'sub-agents', tone: 'emerald' }
         ],
-        body: 'My top harness. Claude Code is where I reach for deep, agentic work — real ownership of a task across a messy repo, not just autocomplete. It pairs naturally with Opus and holds up well over long, multi-step sessions.',
+        body: 'My main harness inside T3 Code for Opus 5.6. I route backend engineering, deep research, and nested sub-agent orchestration here.',
         pros: [
-            'Best agentic follow-through of anything I use, especially on long-horizon tasks',
-            'Terminal-native, so it fits directly into my existing workflow and tooling',
-            'Strong default pairing with Opus for hard problems'
+            'Best follow-through on long, multi-step work and sub-agent coordination',
+            'Direct runner for Opus 5.6 inside T3 Code threads'
         ],
-        cons: ['Less of an all-in-one editor experience than Cursor for fast, visual UI iteration']
+        cons: [
+            'Usage limits tighten quickly when running several heavy threads at once'
+        ]
     },
     {
         rank: '02',
-        name: 'Cursor',
-        icon: siCursor,
-        tags: [
-            { label: 'coding', tone: 'violet' },
-            { label: 'editor', tone: 'sky' },
-            { label: 'cloud agents', tone: 'emerald' }
-        ],
-        body: 'My main editor harness. Cursor wins for me because I can use all the models I care about, Grok usage is generous, cloud agents are a huge plus for real, ad-hoc development work, and the overall UX, speed, and reliability are strong enough that it just works and just makes sense.',
-        pros: [
-            'Cloud agents are a major strength',
-            'Best overall mix of model access, UX, speed, and reliability',
-            'Multi-surface clients (agents UI, editor, CLI) that all consume the same models and agents on my subscription'
-        ],
-        cons: ['Platform churn still happens from time to time, especially for research tasks']
-    },
-    {
-        rank: '03',
         name: 'Codex',
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'coding', tone: 'violet' },
-            { label: 'agents', tone: 'emerald' },
-            { label: 'openai', tone: 'sky' }
+            { label: 'Astra', tone: 'violet' },
+            { label: 'Sol', tone: 'sky' },
+            { label: 'UI & backend', tone: 'emerald' }
         ],
-        body: 'My number three harness. I reach for Codex often because it lives in ChatGPT — I can do knowledge work and coding in one interface, then kick off agent loops when I want to implement something without switching tools.',
+        body: 'My OpenAI harness inside T3 Code for GPT-6.3 Astra and GPT-6.2 Sol. I use it for high-polish UI threads on Astra and scoped backend tasks on Sol.',
         pros: [
-            'ChatGPT + coding in one place, so knowledge work and implementation stay together',
-            'Strong when I want an agent to take a clear task and run with it',
-            'Nice complement to Claude Code and Cursor when I’m already in the OpenAI surface'
+            'Runs Astra for polished UI work and Sol for fast backend passes',
+            'Reliable inside isolated worktrees for autonomous multi-step runs'
         ],
-        cons: ['Claude Code and Cursor are still my default for editor-centric and deep agentic work', 'I miss Cursor’s full IDE loop when I’m deep in a repo']
+        cons: [
+            'Astra quota burns quickly during heavy design and frontend loops'
+        ]
+    },
+    {
+        rank: '03',
+        name: 'Antigravity',
+        icon: siGoogle,
+        tags: [
+            { label: 'Neon', tone: 'violet' },
+            { label: 'UI fallback', tone: 'emerald' },
+            { label: 'fast', tone: 'sky' }
+        ],
+        body: 'Google’s harness inside T3 Code for Gemini 4 Neon. I use it for fast frontend work and UI polish when my Astra and Opus limits run out.',
+        pros: [
+            'Fast runner for Neon on frontend polish and multi-file edits',
+            'Extra capacity when Anthropic and OpenAI quotas are tight'
+        ],
+        cons: [
+            'Not as strong as Claude Code with Opus on deep backend work'
+        ]
     }
 ];
 
-export const harnessHonorableMentions: MentionItem[] = [
+export const harnessHonorableMentions: MentionItem[] = [];
+
+export const personalAgentRankings: RankItem[] = [
     {
-        name: 'Pi',
-        use: 'A minimal, MIT-licensed terminal coding harness from Mario Zechner — a lean open agent harness I keep an eye on when I want something outside Claude Code, Cursor, and Codex.',
+        rank: '01',
+        name: 'Claude Duet',
+        icon: siClaude,
         tags: [
-            { label: 'coding', tone: 'violet' },
-            { label: 'open', tone: 'emerald' }
+            { label: 'workhorse', tone: 'violet' },
+            { label: 'T3 orchestration', tone: 'emerald' },
+            { label: 'artifacts', tone: 'sky' }
+        ],
+        body: 'My main personal agent and daily workhorse. Duet integrates tightly with Claude projects and artifacts (reusable plans, docs, and outputs) so finished artifacts feed straight into new chats and work. I use it heavily to kick off threads in T3 Code, react to system events for automated software-factory workflows, and handle occasional personal tasks.',
+        pros: [
+            'Tight integration with Claude projects and artifacts keeps context reusable across chats',
+            'Best driver for kicking off T3 Code runs and reacting to system events',
+            'Fits naturally into the rest of the Claude ecosystem I already rely on'
+        ],
+        cons: [
+            'I use it less than Grok Bot for everyday personal errands and social workflows'
+        ]
+    },
+    {
+        rank: '02',
+        name: 'Grok Bot',
+        icon: siGrok,
+        viewBox: '0 0 5 7',
+        tags: [
+            { label: 'X workflows', tone: 'sky' },
+            { label: 'personal', tone: 'emerald' },
+            { label: 'T3 orchestration', tone: 'neutral' }
+        ],
+        body: 'My personal agent for X and everyday tasks. Grok Bot handles my X bookmark management, content management, and post notifications, and I also use it to send tasks off to T3 Code.',
+        pros: [
+            'Handles X bookmarks, content workflows, and post notifications well',
+            'More useful than Duet for general personal tasks and quick updates',
+            'Can dispatch coding work to T3 Code when needed'
+        ],
+        cons: [
+            'Duet is still my primary driver for T3 Code orchestration and artifact-heavy project work'
         ]
     }
 ];

@@ -79,7 +79,9 @@ export type SiteData = {
         software: { category: string; summary: string; items: { tools: string; detail: string }[] }[];
         models: StackRanking[];
         modelMentions: StackMention[];
+        ade?: StackRanking;
         harnesses: StackRanking[];
         harnessMentions: StackMention[];
+        personalAgents?: StackRanking[];
     };
 };

@@ -395,7 +395,8 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         ['get_tech_stack', { category: 'ai_models' }],
         ['get_tech_stack', { category: 'ai_models', page: 2 }],
         ['get_tech_stack', { category: 'coding_harnesses' }],
-        ['get_tech_stack', { category: 'coding_harnesses', page: 2 }]
+        ['get_tech_stack', { category: 'coding_harnesses', page: 2 }],
+        ['get_tech_stack', { category: 'personal_agents' }]
     ];
 
     it.each(cases)('%s %j stays within 1,500 characters', async (name, args) => {

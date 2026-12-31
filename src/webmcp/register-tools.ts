@@ -408,7 +408,9 @@ async function getTechStack(args: Args, signal: AbortSignal) {
         return {
             software: stack.software.map((s) => ({ category: s.category, tools: s.items.map((i) => i.tools).join(' · ') })),
             ai_models_ranked: stack.models.map((m) => m.name),
+            ...(stack.ade ? { ade: stack.ade.name } : {}),
             coding_harnesses_ranked: stack.harnesses.map((h) => h.name),
+            ...(stack.personalAgents?.length ? { personal_agents_ranked: stack.personalAgents.map((a) => a.name) } : {}),
             note: 'Call again with category for details, reasoning, and pros/cons.'
         };
     }
@@ -422,30 +424,47 @@ async function getTechStack(args: Args, signal: AbortSignal) {
         };
     }
 
-    if (category === 'ai_models' || category === 'coding_harnesses') {
-        const ranked = category === 'ai_models' ? stack.models : stack.harnesses;
-        const mentions = category === 'ai_models' ? stack.modelMentions : stack.harnessMentions;
+    if (category === 'ai_models' || category === 'coding_harnesses' || category === 'personal_agents') {
+        const ranked =
+            category === 'ai_models'
+                ? stack.models
+                : category === 'coding_harnesses'
+                  ? stack.harnesses
+                  : (stack.personalAgents ?? []);
+        const mentions =
+            category === 'ai_models' ? stack.modelMentions : category === 'coding_harnesses' ? stack.harnessMentions : [];
         const { slice, meta } = paginate(ranked, page, RANKINGS_PAGE_SIZE);
         if (slice.length === 0) {
             return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
         }
         return {
+            ...(category === 'coding_harnesses' && page === 1 && stack.ade
+                ? {
+                      ade: {
+                          name: stack.ade.name,
+                          why: clip(stack.ade.summary, 200),
+                          pros: stack.ade.pros.slice(0, 2).map((x) => clip(x, 85))
+                      }
+                  }
+                : {}),
             rankings: slice.map((r) => ({
                 rank: Number(r.rank),
                 name: r.name,
                 good_for: r.tags.join(', '),
-                why: clip(r.summary, 260),
-                pros: r.pros.slice(0, 2).map((x) => clip(x, 90)),
-                cons: r.cons.slice(0, 1).map((x) => clip(x, 90))
+                why: clip(r.summary, 240),
+                pros: r.pros.slice(0, 2).map((x) => clip(x, 85)),
+                cons: r.cons.slice(0, 1).map((x) => clip(x, 85))
             })),
-            ...(meta.has_more ? {} : { honorable_mentions: mentions.map((m) => `${m.name}: ${clip(m.use, 110)}`) }),
+            ...(meta.has_more || !mentions.length
+                ? {}
+                : { honorable_mentions: mentions.map((m) => `${m.name}: ${clip(m.use, 110)}`) }),
             ...meta,
             disclaimer: 'Personal opinions, not benchmarks.'
         };
     }
 
     return fail('INVALID_CATEGORY', `Unknown category "${category}".`, {
-        suggestion: 'Use software, ai_models, or coding_harnesses, or omit category.'
+        suggestion: 'Use software, ai_models, coding_harnesses, or personal_agents, or omit category.'
     });
 }
 

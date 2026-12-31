@@ -1,10 +1,12 @@
-import { software, harnessRankings, modelRankings } from '../data/stack';
+import { software, adeTool, harnessRankings, modelRankings, personalAgentRankings } from '../data/stack';
 
 export function GET() {
     const symbols = new Map<string, string>();
     const items = [
+        adeTool,
         ...harnessRankings,
         ...modelRankings,
+        ...personalAgentRankings,
         ...software.flatMap((section) => section.rows.flatMap((row) => row.icon.map((icon) => ({ icon, viewBox: undefined }))))
     ];
     for (const { icon, viewBox } of items) {
