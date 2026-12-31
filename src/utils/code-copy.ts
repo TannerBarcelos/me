@@ -89,7 +89,7 @@ async function copyFrom(button: HTMLButtonElement, doc: Document): Promise<void>
     }
 }
 
-/** Adds one copy button above each project `<pre>`, once per block. */
+/** Adds one copy button beside each project `<pre>`, once per block. */
 export function enhanceCodeBlocks(doc: Document): void {
     const blocks = doc.querySelectorAll<HTMLElement>(SELECTOR);
     if (!blocks.length) return;
@@ -100,16 +100,13 @@ export function enhanceCodeBlocks(doc: Document): void {
 
         const wrap = doc.createElement('div');
         wrap.className = 'code-block';
-        const bar = doc.createElement('div');
-        bar.className = 'code-block-bar';
         const button = doc.createElement('button');
         button.type = 'button';
         button.className = 'code-copy';
         button.setAttribute('aria-label', buildCopyLabel(extractCodeText(pre)));
         button.textContent = 'Copy';
-        bar.appendChild(button);
         pre.replaceWith(wrap);
-        wrap.append(bar, pre);
+        wrap.append(pre, button);
     }
 
     liveRegion(doc);
