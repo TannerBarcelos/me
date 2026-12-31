@@ -166,13 +166,13 @@ export const modelRankings: RankItem[] = [
             { label: 'backend', tone: 'sky' },
             { label: 'deep research', tone: 'emerald' },
             { label: 'orchestration', tone: 'violet' },
-            { label: 'UI fallback', tone: 'neutral' }
+            { label: 'UI builds', tone: 'neutral' }
         ],
-        body: 'My top overall model. I use Opus 5.6 for backend work and my hardest tasks, including deep research, 3D work and workout models for my IronMile app, and orchestrating sub-agents inside Claude Code or T3 Code. It is also strong on UI, so it is my first fallback when I hit usage limits on Astra.',
+        body: 'My top overall model. I use Opus 5.6 for backend work and my hardest tasks, including deep research, 3D work and workout models for my IronMile app, and orchestrating sub-agents inside Claude Code or T3 Code. It also builds my UI from Astra’s plans, because it writes cleaner UI code and uses far less of my allowance.',
         pros: [
             'Best judgment on complex backend work, deep research, and 3D or domain modeling',
             'Orchestrates sub-agents reliably across Claude Code and T3 Code',
-            'Capable enough on UI to step in when Astra hits usage limits'
+            'Writes clean UI code from Astra’s plans while using far less of my allowance'
         ],
         cons: [
             'Uses quota faster than lighter models during long sessions',
@@ -185,17 +185,17 @@ export const modelRankings: RankItem[] = [
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'frontend', tone: 'violet' },
-            { label: 'UI polish', tone: 'emerald' },
-            { label: 'taste', tone: 'sky' }
+            { label: 'UI planning', tone: 'violet' },
+            { label: 'taste', tone: 'emerald' },
+            { label: 'frontend', tone: 'sky' }
         ],
-        body: 'My first pick for heavy UI work that requires deep polish and visual taste. When an interface needs to look intentional rather than generic, I start with Astra.',
+        body: 'My UI planner. Astra has the best visual taste, so it plans the design and direction, then Opus 5.6 builds it. That saves Astra for the part where its taste matters most.',
         pros: [
-            'Best model I use for high-polish frontend design and visual taste',
-            'Holds up well on large, multi-file UI refactors and browser checks'
+            'Best model I use for visual taste and frontend design direction',
+            'Its plans give Opus 5.6 a clear design to build from'
         ],
         cons: [
-            'Usage limits run out fast on heavy UI sessions, sending me to Opus or Neon',
+            'Expensive and burns through usage limits fast, so I save it for planning',
             'Opus is still my default for hard backend systems and sub-agent orchestration'
         ]
     },
@@ -278,7 +278,7 @@ export const harnessRankings: RankItem[] = [
             { label: 'backend', tone: 'sky' },
             { label: 'sub-agents', tone: 'emerald' }
         ],
-        body: 'My main harness inside T3 Code for Opus 5.6. I route backend engineering, deep research, and nested sub-agent orchestration here.',
+        body: 'My main harness inside T3 Code for Opus 5.6. I route backend engineering, UI builds from Astra’s plans, deep research, and nested sub-agent orchestration here.',
         pros: [
             'Best follow-through on long, multi-step work and sub-agent coordination',
             'Direct runner for Opus 5.6 inside T3 Code threads'
@@ -295,15 +295,15 @@ export const harnessRankings: RankItem[] = [
         tags: [
             { label: 'Astra', tone: 'violet' },
             { label: 'Sol', tone: 'sky' },
-            { label: 'UI & backend', tone: 'emerald' }
+            { label: 'UI planning & backend', tone: 'emerald' }
         ],
-        body: 'My OpenAI harness inside T3 Code for GPT-6.3 Astra and GPT-6.2 Sol. I use it for high-polish UI threads on Astra and scoped backend tasks on Sol.',
+        body: 'My OpenAI harness inside T3 Code for GPT-6.3 Astra and GPT-6.2 Sol. I use it to plan UI on Astra and to run well-defined backend tasks on Sol.',
         pros: [
-            'Runs Astra for polished UI work and Sol for fast backend passes',
+            'Runs Astra for UI planning and Sol for fast backend passes',
             'Reliable inside isolated worktrees for autonomous multi-step runs'
         ],
         cons: [
-            'Astra quota burns quickly during heavy design and frontend loops'
+            'Astra quota burns quickly, so I keep its threads to UI planning'
         ]
     },
     {
