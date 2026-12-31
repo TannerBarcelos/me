@@ -222,8 +222,110 @@
     .page-prose :is(a, code) {
         overflow-wrap: anywhere;
     }
+    .page-prose {
+        --code-bar-h: 2.75rem;
+        --code-pad-y: 0.875rem;
+        --code-pad-x: 1rem;
+        --code-mt: 1.25rem;
+        --code-mb: 1.5rem;
+    }
+    @media (min-width: 640px) {
+        .page-prose {
+            --code-pad-y: 1rem;
+            --code-pad-x: 1.25rem;
+        }
+    }
+    .page-prose :is(pre, .code-block) {
+        margin-block: var(--code-mt) var(--code-mb);
+        border: 1px solid rgb(var(--color-border-main));
+        border-radius: 0;
+    }
     .page-prose pre {
         overflow-x: auto;
+        padding: var(--code-pad-y) var(--code-pad-x);
+        background-color: rgb(var(--color-bg-muted) / 0.45) !important;
+        font-size: 0.875rem;
+        line-height: 1.65;
+    }
+    html[data-theme] .project-detail .page-prose pre {
+        padding-top: calc(var(--code-bar-h) + 1px + var(--code-pad-y));
+    }
+    html[data-theme] .project-detail .page-prose .code-block > pre {
+        padding-top: var(--code-pad-y);
+    }
+    .page-prose .code-block > pre {
+        margin: 0;
+        border: 0;
+    }
+    .page-prose pre code {
+        box-shadow: none;
+        overflow-wrap: normal;
+    }
+    .code-block-bar {
+        display: flex;
+        justify-content: flex-end;
+        box-sizing: border-box;
+        height: calc(var(--code-bar-h) + 1px);
+        background-color: rgb(var(--color-bg-muted));
+        border-bottom: 1px solid rgb(var(--color-border-main));
+    }
+    .code-copy {
+        min-width: 7.5rem;
+        min-height: var(--code-bar-h);
+        height: var(--code-bar-h);
+        padding-inline: 0.875rem;
+        border: 0;
+        border-left: 1px solid rgb(var(--color-border-main));
+        border-radius: 0;
+        background: transparent;
+        color: rgb(var(--color-text-main));
+        font-family: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    .code-copy:hover,
+    .code-copy[data-state='copied'] {
+        color: rgb(var(--color-accent));
+    }
+    .code-copy:hover,
+    .code-copy[data-state='error'] {
+        background-color: rgb(var(--color-bg-main) / 0.6);
+    }
+    .page-prose li > :is(pre, .code-block) {
+        --code-mt: 0.75rem;
+        --code-mb: 1rem;
+    }
+    .page-prose li > :is(pre, .code-block):last-child {
+        --code-mb: 0.25rem;
+    }
+    .page-prose li:has(> :is(pre, .code-block)) {
+        margin-block: 1.25rem;
+    }
+    .page-prose li > p:has(+ :is(pre, .code-block)) {
+        margin-bottom: 0;
+    }
+    @media (max-width: 639px) {
+        .page-prose ol {
+            padding-inline-start: 1.25rem;
+        }
+        .page-prose ol > li {
+            padding-inline-start: 0.125rem;
+        }
+        .page-prose ol > li > :is(pre, .code-block):not(:first-child) {
+            margin-inline-start: -1.375rem;
+        }
+    }
+    html.dark .astro-code,
+    html.dark .astro-code span {
+        color: var(--shiki-dark) !important;
+    }
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) .astro-code,
+        html:not([data-theme]) .astro-code span {
+            color: var(--shiki-dark) !important;
+        }
     }
     .page-prose table {
         display: block;
@@ -320,6 +422,11 @@
     .theme-toggle-trigger svg,
     .destination span {
         transition: transform 160ms ease-out;
+    }
+    .code-copy {
+        transition:
+            color 140ms ease-out,
+            background-color 140ms ease-out;
     }
     .theme-toggle-trigger svg {
         transform: rotate(0deg);
