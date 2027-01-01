@@ -32,6 +32,7 @@ type Props = {
 const { project, prevProject, nextProject } = Astro.props;
 const { title, description, seo, publishDate, github, isWorkProject, liveUrl, technologies } = project.data;
 const { Content } = await render(project);
+const hasCode = project.rendered?.html.includes('<pre');
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article">
@@ -61,8 +62,12 @@ const { Content } = await render(project);
         )
     }
 
-    <script>
-        import { initCodeCopy } from '../../utils/code-copy';
-        initCodeCopy();
-    </script>
+    {
+        hasCode && (
+            <script>
+                import { initCodeCopy } from '../../utils/code-copy';
+                initCodeCopy();
+            </script>
+        )
+    }
 </BaseLayout>
