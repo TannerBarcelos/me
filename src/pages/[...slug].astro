@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
+import Prose from '../components/Prose.astro';
 
 export async function getStaticPaths() {
     const pages = await getCollection('pages');
@@ -25,8 +26,8 @@ const { Content } = await page.render();
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image}>
     <article class="page">
         <Header title={title} />
-        <div class="mt-8 page-prose prose prose-dante sm:prose-lg">
+        <Prose class="mt-8">
             <Content />
-        </div>
+        </Prose>
     </article>
 </BaseLayout>
