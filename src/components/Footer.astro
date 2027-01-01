@@ -23,7 +23,11 @@ const links = [...siteConfig.footerNavLinks, ...siteConfig.socialLinks.map((link
         </div>
         <p class="shrink-0 font-mono text-xs text-muted">&copy; {new Date().getFullYear()} Tanner Barcelos</p>
     </div>
-    <p class="mt-3 max-w-prose text-sm/6 text-muted">
-        This site supports WebMCP. With a compatible browser and AI assistant, try asking “What did Tanner build at Visa?”
+    <p class="webmcp-callout mt-3 max-w-prose text-sm/6 text-muted">
+        This site supports <NavLink
+            class="whitespace-nowrap py-1 text-accent underline decoration-solid underline-offset-4"
+            href="https://webmachinelearning.github.io/webmcp/"
+            newTab
+            translate="no">WebMCP</NavLink>. With a compatible browser and AI assistant, try asking “What did Tanner build at Visa?”
     </p>
 </footer>

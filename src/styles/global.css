@@ -257,6 +257,45 @@
     .projects-lane-toggle .filter {
         @apply px-4 text-sm;
     }
+    /* Footer WebMCP note: dim accent wash, quieter grey rule, accent corner ticks. */
+    .webmcp-callout {
+        --webmcp-corner: 0.5rem;
+        --webmcp-tick: 1px;
+        padding: 0.625rem 0.875rem;
+        border: 1px solid rgb(var(--color-border-main) / 0.45);
+        background-color: rgb(var(--color-accent) / 0.06);
+        background-image:
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
+            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent)));
+        background-size:
+            var(--webmcp-corner) var(--webmcp-tick),
+            var(--webmcp-tick) var(--webmcp-corner),
+            var(--webmcp-corner) var(--webmcp-tick),
+            var(--webmcp-tick) var(--webmcp-corner),
+            var(--webmcp-corner) var(--webmcp-tick),
+            var(--webmcp-tick) var(--webmcp-corner),
+            var(--webmcp-corner) var(--webmcp-tick),
+            var(--webmcp-tick) var(--webmcp-corner);
+        background-position:
+            0 0,
+            0 0,
+            100% 0,
+            100% 0,
+            0 100%,
+            0 100%,
+            100% 100%,
+            100% 100%;
+        background-repeat: no-repeat;
+    }
+    .webmcp-callout a:hover {
+        text-decoration-thickness: 2px;
+    }
 }
 /*
  * IBM Plex in two parts: a small preloaded file with the characters the site uses, and the full one, which
