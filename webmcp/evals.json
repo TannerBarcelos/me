@@ -218,12 +218,12 @@
                     "projects": [
                         {
                             "slug": "roamready",
-                            "title": "RoamReady",
-                            "status": "beta",
+                            "title": "RoamReady: Camping Planner",
+                            "status": "live",
                             "lane": "apps",
                             "ownership": "personal",
                             "technologies": ["Swift", "SwiftUI"],
-                            "summary": "A native camping trip planner for iPhone, iPad, and Mac."
+                            "summary": "An offline camping planner for iPhone, iPad, and Mac. Free on the App Store."
                         },
                         {
                             "slug": "seeker",
@@ -374,7 +374,7 @@
                         "code": "NOT_FOUND",
                         "retryable": false,
                         "available": [
-                            "RoamReady",
+                            "RoamReady: Camping Planner",
                             "RoleMark",
                             "AIOS Console",
                             "Relay",

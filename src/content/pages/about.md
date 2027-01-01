@@ -31,7 +31,7 @@ about:
       projects:
         - parcel-mcp
     - title: Native Apple apps
-      body: I build offline SwiftUI apps for iPhone, iPad and Mac that work without an account or server.
+      body: I build offline SwiftUI apps for iPhone, iPad, and Mac. My camping planner, RoamReady, is available on the App Store.
       projects:
         - roamready
   principles:

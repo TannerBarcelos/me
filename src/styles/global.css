@@ -181,7 +181,7 @@
     .project-row.compact .entry-description {
         @apply mt-1 text-sm/6;
     }
-    .project-row:is(:hover, :focus-visible) .entry-title,
+    .project-row .entry-title a:is(:hover, :focus-visible),
     a.read-preview:is(:hover, :focus-visible) .entry-title {
         @apply text-accent underline underline-offset-4 decoration-1;
     }
