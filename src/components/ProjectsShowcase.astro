@@ -20,20 +20,15 @@ const remaining = projects.filter(p => !featured.includes(p)).sort(sortItemsByDa
     </section>
 )}
 {!home && remaining.length > 0 && (
-    <section class="mt-10">
-        <div class="section-title"><h2>{featured.length ? 'More projects' : 'All Projects'}</h2></div>
+    <section class:list={{ 'page-section': featured.length > 0 }}>
+        <div class="section-title"><h2>{featured.length ? 'More projects' : 'All projects'}</h2></div>
         {remaining.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
     </section>
 )}
 {home && !featured.length && <a class="text-link page-section" href="/projects/">All projects ({projects.length})</a>}
 {archived.length > 0 && (
-    <section class="archive mt-14" aria-labelledby="archived-projects-heading">
-        <h2 id="archived-projects-heading" class="font-mono text-sm text-muted pb-3 border-b border-main">Archived</h2>
-        {archived.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
+    <section class="page-section">
+        <div class="section-title"><h2>Archived</h2></div>
+        {archived.map(project => <ProjectPreview project={project} headingLevel="h3" compact />)}
     </section>
 )}
-<style>
-    .archive :global(.project-row) { padding-block: 1rem; }
-    .archive :global(.project-title) { font-size: 1.125rem; }
-    .archive :global(p) { font-size: .9375rem; }
-</style>

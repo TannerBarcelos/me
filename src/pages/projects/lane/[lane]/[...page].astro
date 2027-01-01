@@ -38,12 +38,12 @@ const lane = parseProjectLaneFromParam(Astro.params.lane);
                         portfolio.length > 0 ? (
                             portfolio.map((project) => <ProjectPreview project={project} />)
                         ) : (
-                            <p class="text-muted text-sm py-8">Nothing in this lane yet.</p>
+                            <p class="entry-description">No projects in this category yet.</p>
                         )
                     }
                 </div>
 
-                {page.lastPage > 1 && <Pagination page={page} class="mt-8 sm:mt-10" />}
+                {page.lastPage > 1 && <Pagination page={page} class="mt-8" />}
             </ProjectsLanePanel>
         </ProjectsLaneToggle>
     </div>

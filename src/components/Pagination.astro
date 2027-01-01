@@ -3,35 +3,7 @@ const { page, class: className } = Astro.props;
 ---
 
 <nav aria-label="Pagination" class:list={['flex items-center justify-between', className]}>
-    {
-        page.url.prev ? (
-            <a
-                href={page.url.prev}
-                class="font-mono text-xs text-muted hover:text-main inline-flex items-center min-h-11 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
-                aria-label={`Go to page ${page.currentPage - 1} of ${page.lastPage}`}
-            >
-                ← Prev
-            </a>
-        ) : (
-            <span />
-        )
-    }
-
-    <span class="font-mono text-xs text-muted" aria-current="page">
-        {page.currentPage} / {page.lastPage}
-    </span>
-
-    {
-        page.url.next ? (
-            <a
-                href={page.url.next}
-                class="font-mono text-xs text-muted hover:text-main inline-flex items-center min-h-11 px-2 py-1 -mx-2 border border-transparent hover:border-main/25 hover:bg-muted/50"
-                aria-label={`Go to page ${page.currentPage + 1} of ${page.lastPage}`}
-            >
-                Next →
-            </a>
-        ) : (
-            <span />
-        )
-    }
+    {page.url.prev ? <a class="text-link" href={page.url.prev}>← Previous</a> : <span />}
+    <span class="font-mono text-xs text-muted tabular-nums">Page {page.currentPage} of {page.lastPage}</span>
+    {page.url.next ? <a class="text-link" href={page.url.next}>Next →</a> : <span />}
 </nav>

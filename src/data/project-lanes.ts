@@ -1,5 +1,5 @@
 /**
- * Valid project lane ids for the “Things I’ve built” tabs (Apps vs AI).
+ * Valid project lane ids for the Projects page tabs (Apps vs AI).
  * `apps` is for products people use; `ai` is for AI infrastructure and tooling.
  * To add a lane: append an id here and a label in `projectLaneTabLabel`, extend the projects schema,
  * then add a matching tab link in `ProjectsLaneToggle.astro`.

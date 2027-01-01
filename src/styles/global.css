@@ -79,21 +79,21 @@
         @apply text-3xl/tight sm:text-5xl/tight font-medium tracking-tight text-main;
     }
     .page-intro {
-        @apply mt-4 max-w-prose space-y-4 text-base/7 text-muted;
+        @apply mt-4 max-w-prose space-y-4 text-pretty text-base/7 text-muted;
     }
     .entry-title {
         @apply text-lg/snug sm:text-xl/snug font-medium tracking-tight text-main;
     }
     .entry-description {
-        @apply mt-3 max-w-prose text-base/7 text-muted;
+        @apply mt-3 max-w-prose text-pretty text-base/7 text-muted;
     }
     .entry-meta {
         @apply mt-1 text-sm/6 text-muted;
     }
-    :is(.page-intro, .entry-description) a {
-        @apply text-accent underline underline-offset-4;
-    }
-    :is(.page-intro, .entry-description, .page-prose p) a {
+    :is(.page-intro, .entry-description, .page-prose) a:not(.screenshot) {
+        @apply text-accent underline decoration-solid underline-offset-4;
+        text-decoration-color: currentColor;
+        /* Padding keeps an inline link at least 24px tall without moving the line. */
         padding-block: 0.2rem;
     }
     .eyebrow {
@@ -141,32 +141,18 @@
     }
     .project-row {
         @apply items-baseline gap-x-4;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
     }
     .project-row .thumb {
         display: none;
     }
-    .project-row .year {
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-    }
-    .project-row article {
-        grid-column: 1;
-        grid-row: 1;
-    }
     @media (min-width: 768px) {
         .project-row:has(.thumb) {
-            grid-template-columns: 1fr 168px auto;
-            column-gap: 2rem;
-        }
-        .project-row:has(.thumb) .year {
-            grid-column: 3;
+            @apply gap-x-8;
+            grid-template-columns: minmax(0, 1fr) 168px auto;
         }
         .project-row .thumb {
             display: block;
-            grid-column: 2;
-            grid-row: 1;
             align-self: center;
             width: 168px;
             height: 105px;
@@ -176,14 +162,23 @@
             background: rgb(var(--color-bg-muted));
         }
     }
-    .project-title {
-        @apply text-xl font-medium tracking-tight;
+    .project-row.featured {
+        padding-block: var(--space-row-spacious);
     }
-    .featured .project-title {
-        @apply text-[1.375rem] sm:text-[1.625rem];
+    .project-row.featured .entry-title {
+        @apply text-xl/snug sm:text-2xl/snug;
     }
-    .project-row:is(:hover, :focus-visible) .project-title,
-    a.read-preview:is(:hover, :focus-visible) :is(h2, h3) {
+    .project-row.compact {
+        @apply py-4;
+    }
+    .project-row.compact .entry-title {
+        @apply text-base/snug sm:text-lg/snug;
+    }
+    .project-row.compact .entry-description {
+        @apply mt-1 text-sm/6;
+    }
+    .project-row:is(:hover, :focus-visible) .entry-title,
+    a.read-preview:is(:hover, :focus-visible) .entry-title {
         @apply text-accent underline underline-offset-4 decoration-1;
     }
     .destination {
@@ -199,8 +194,8 @@
         }
     }
     .filter {
-        @apply inline-flex items-center gap-1.5 font-mono text-xs px-1.5 py-0.5 leading-tight border border-main text-muted bg-muted/40 dark:bg-muted/50 dark:border-main dark:text-muted;
-        min-height: 2rem;
+        @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border bg-muted/40 px-3 py-0.5 font-mono text-xs leading-tight text-muted dark:bg-muted/50;
+        border-color: rgb(var(--color-text-muted));
     }
     .filter:is(:hover, [aria-current]) {
         @apply text-accent border-accent bg-muted;
@@ -210,13 +205,29 @@
     }
     [data-shelf-tab],
     .projects-lane-toggle .filter {
-        @apply min-h-11 px-4 text-sm;
+        @apply px-4 text-sm;
     }
     [data-bookshelf-root] > nav {
         @apply mb-2;
     }
-    .page-prose > :not(img):not(:has(img)) {
-        max-width: 40.8em;
+    .page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
+        @apply max-w-prose;
+    }
+    .page-prose :is(h2, h3) {
+        @apply mb-4 text-xl sm:text-2xl;
+    }
+    .page-prose :is(h2, h3):not(:first-child) {
+        @apply mt-10;
+    }
+    .page-prose li {
+        @apply my-2;
+    }
+    /* A lone italic line right under an image or diagram is its caption. */
+    .page-prose :is(img, svg, :has(img)) + p:has(> em:only-child) {
+        @apply mt-3 text-sm/6 text-muted;
+    }
+    .page-prose :is(img, svg, :has(img)) + p > em:only-child {
+        font-style: normal;
     }
     .page-prose img {
         width: 100%;
@@ -225,6 +236,7 @@
     }
     .page-prose img[data-portrait] {
         max-width: 300px;
+        margin-inline: 0;
     }
     .page-prose :is(p, div):has(> img + img) {
         display: flex;
@@ -491,10 +503,6 @@
 @media (prefers-reduced-motion: no-preference) {
     .reads-browse-filters summary::after {
         transition: transform 150ms;
-    }
-    .project-title,
-    .project-detail h1 {
-        view-transition-name: var(--title);
     }
     @keyframes vt-in {
         from {

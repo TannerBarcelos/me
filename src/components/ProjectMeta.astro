@@ -1,43 +1,16 @@
 ---
-import SimpleIcon from './SimpleIcon.astro';
-import { siGithub } from 'simple-icons';
-type Props = { liveUrl?: string; github?: string; title?: string; technologies: string[]; class?: string };
-const { liveUrl, github, title, technologies, class: className } = Astro.props;
+import NavLink from './NavLink.astro';
+type Props = { liveUrl?: string; github?: string; technologies: string[]; class?: string };
+const { liveUrl, github, technologies, class: className } = Astro.props;
 ---
-{(liveUrl || github || technologies.length > 0) && (
-    <div class:list={['flex gap-x-5 gap-y-2 flex-wrap items-center font-mono text-xs text-muted', className]}>
-        {liveUrl && (
-            <a
-                href={liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={title ? `${title} live site` : undefined}
-                class="inline-flex min-h-11 items-center gap-2 text-main underline underline-offset-4"
-            >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="w-4 h-4"
-                    aria-hidden="true"
-                >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-                Live site
-            </a>
-        )}
-        {github && (
-            <a href={github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-main underline underline-offset-4">
-                <SimpleIcon icon={siGithub} class="w-4 h-4" />GitHub
-            </a>
-        )}
-        <ul class="flex flex-wrap gap-x-4 gap-y-1">
-            {technologies.map(tech => <li>{tech}</li>)}
-        </ul>
+{(liveUrl || github) && (
+    <div class:list={['flex flex-wrap gap-x-5', className]}>
+        {liveUrl && <NavLink class="text-link" href={liveUrl} newTab>Live site</NavLink>}
+        {github && <NavLink class="text-link" href={github} newTab>GitHub</NavLink>}
     </div>
+)}
+{technologies.length > 0 && (
+    <ul aria-label="Technologies" class:list={['flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted', className]}>
+        {technologies.map(tech => <li>{tech}</li>)}
+    </ul>
 )}
