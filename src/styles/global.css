@@ -91,10 +91,9 @@
         @apply mt-1 text-sm/6 text-muted;
     }
     :is(.page-intro, .entry-description, .page-prose) a:not(.screenshot) {
-        @apply text-accent underline decoration-solid underline-offset-4;
-        text-decoration-color: currentColor;
         /* Padding keeps an inline link at least 24px tall without moving the line. */
-        padding-block: 0.2rem;
+        @apply py-1 text-accent underline decoration-solid underline-offset-4;
+        text-decoration-color: currentColor;
     }
     .eyebrow {
         @apply font-mono text-sm text-accent mb-3;
@@ -256,9 +255,6 @@
     .projects-lane-toggle .filter {
         @apply px-4 text-sm;
     }
-    .page-prose {
-        @apply text-pretty;
-    }
     .page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
         @apply max-w-prose;
     }
@@ -330,6 +326,7 @@
         overflow-wrap: anywhere;
     }
     .page-prose {
+        @apply text-pretty;
         --code-copy-w: 4.75rem;
         --code-min-h: 3rem;
         --code-pad-y: 0.7rem;
