@@ -1,15 +1,15 @@
 ---
 import type { SimpleIcon as SimpleIconType } from 'simple-icons';
+import { stackSpriteUrl } from '../utils/stack-sprite';
 
 type Props = {
     icon: SimpleIconType;
     class?: string;
     title?: string;
     viewBox?: string;
-    sprite?: boolean;
 };
 
-const { sprite, icon, class: className, title, viewBox = '0 0 24 24' } = Astro.props;
+const { icon, class: className, title, viewBox = '0 0 24 24' } = Astro.props;
 const label = title ?? icon.title;
 ---
 
@@ -21,5 +21,5 @@ const label = title ?? icon.title;
     aria-hidden={label ? undefined : 'true'}
 >
     {label && <title>{label}</title>}
-    {sprite ? <use href={`/stack-icons.svg#${icon.slug}`} /> : <path fill="currentColor" d={icon.path} />}
+    <use href={`${stackSpriteUrl}#${icon.slug}`} />
 </svg>

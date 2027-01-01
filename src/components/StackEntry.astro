@@ -15,7 +15,7 @@ const comparisons = [
     <div class="flex items-center gap-3">
         {showRank && <span class="font-mono text-xs text-accent tabular-nums">{item.rank}</span>}
         {/* An empty title hides the icon from screen readers: the name is right next to it. */}
-        <SimpleIcon sprite icon={item.icon} class="h-6 w-6 shrink-0" title="" viewBox={item.viewBox} />
+        <SimpleIcon icon={item.icon} class="h-6 w-6 shrink-0" title="" viewBox={item.viewBox} />
         <h3 class="entry-title">{item.name}</h3>
     </div>
     <p class="entry-description">{item.body}</p>
