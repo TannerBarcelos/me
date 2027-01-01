@@ -778,6 +778,7 @@ async function getLife(args: Args, signal: AbortSignal) {
             ? {
                   intro: clip(info.intro, hasStats ? 95 : 120),
                   ...(info.facts?.length ? { facts: compactFacts(info.facts, hasStats) } : {}),
+                  ...(topic === 'health' && life.health.stravaUrl ? { strava_url: life.health.stravaUrl } : {}),
                   ...(hasStats ? { stats: compactTrainingStats(life.health.stats) } : {})
               }
             : {}),

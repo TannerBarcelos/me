@@ -6,8 +6,7 @@ import type { HealthData } from './types';
  */
 export const healthData: HealthData = {
     intro: 'Software work puts me in a chair most of the day, so training is how I keep my energy, sleep, and head steady. Building out a garage gym removed the commute friction, and the 2027 reset is built around simple daily habits: waking up at 5:30 AM, lifting four days a week, getting daily walks and conditioning in, and cooking at home every day.',
-    // Set your public Strava profile URL here to display an outbound link in the Training log section:
-    // stravaUrl: 'https://www.strava.com/athletes/...',
+    stravaUrl: 'https://www.strava.com/athletes/1433976275',
     facts: [
         { label: 'Split', value: 'Push / Pull / Legs · 4x/week' },
         { label: 'Cardio', value: 'Daily walks, runs, Echo Bike & treadmill' },
