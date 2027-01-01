@@ -18,6 +18,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run check
       # Build first: the tests also check the output budgets against dist/webmcp.json.
       - run: npm run build
       - run: npm test

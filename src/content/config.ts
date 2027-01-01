@@ -1,16 +1,17 @@
 import { defineCollection, z } from 'astro:content';
 import { projectsLoader } from '../loaders/projects';
-import { READ_KINDS, type ReadKind } from '../data/read-kinds';
-import { READ_SHELVES, type ReadShelf } from '../data/read-shelves';
-import { PROJECT_LANES, type ProjectLane } from '../data/project-lanes';
-import { PROJECT_TAG_IDS, type ProjectTagId } from '../data/project-tags';
+import { READ_KINDS } from '../data/read-kinds';
+import { READ_PROGRESS_IDS } from '../data/read-progress';
+import { READ_SHELVES } from '../data/read-shelves';
+import { PROJECT_LANES } from '../data/project-lanes';
+import { PROJECT_TAG_IDS } from '../data/project-tags';
 
-const readKindSchema = z.enum(READ_KINDS as [ReadKind, ...ReadKind[]]);
-const readShelfSchema = z.enum(READ_SHELVES as [ReadShelf, ...ReadShelf[]]);
-const readProgressSchema = z.enum(['reading', 'finished', 'queued']);
+const readKindSchema = z.enum(READ_KINDS);
+const readShelfSchema = z.enum(READ_SHELVES);
+const readProgressSchema = z.enum(READ_PROGRESS_IDS);
 
-const projectLaneSchema = z.enum(PROJECT_LANES as [ProjectLane, ...ProjectLane[]]);
-const projectTagIdSchema = z.enum(PROJECT_TAG_IDS as [ProjectTagId, ...ProjectTagId[]]);
+const projectLaneSchema = z.enum(PROJECT_LANES);
+const projectTagIdSchema = z.enum(PROJECT_TAG_IDS);
 
 const seoSchema = z.object({
     title: z.string().min(5).max(120).optional(),
