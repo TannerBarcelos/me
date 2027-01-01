@@ -13,7 +13,7 @@ const details = facts.filter(({ label }) => ['Role', 'Team', 'Based in'].include
         <h1 class="page-title text-4xl/tight sm:text-6xl/tight">{siteConfig.title}</h1>
         <p class="page-intro text-balance text-xl sm:text-2xl">{headline}</p>
     </div>
-    <dl class="mt-4 text-sm/6 text-muted lg:col-start-3 lg:row-span-2 lg:mt-0 lg:self-end lg:border-l lg:border-main lg:pl-8">
+    <dl class="mt-4 text-sm/6 text-muted lg:col-start-3 lg:row-span-2 lg:mt-4 lg:self-start">
         {
             details.map(({ label, value }) => (
                 <div>
