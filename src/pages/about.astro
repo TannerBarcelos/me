@@ -56,6 +56,15 @@ const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image}>
     <article class="page">
         <Header title={title}>
+            {
+                resume && (
+                    <p slot="meta" class="mt-3">
+                        <NavLink href={resume.href} class="text-link">
+                            TLDR; View my Resume
+                        </NavLink>
+                    </p>
+                )
+            }
             <Fragment slot="intro">
                 {about.intro.map((p) => <Fragment set:html={md(p)} />)}
             </Fragment>
