@@ -6,55 +6,17 @@ import { healthData } from '../../data/life/health';
 import { homeGymBadge } from '../../data/life-tags';
 import type { ActivityDayKind } from '../../data/life/types';
 import { loadPublicTrainingStats } from '../../loaders/workouts';
+import { formatDayTitle, formatTrainingViewModel } from '../../utils/life-health-live';
 import { syncLifeHealth } from '../../utils/life-health-sync';
 
 const stats = await loadPublicTrainingStats();
-const activeDays = stats.days.filter((day) => day.kind !== 'rest').length;
-
-const sourceStatus =
-    stats.source === 'fallback'
-        ? 'Sample snapshot · connects to Hevy & Strava'
-        : stats.sources.hevy && stats.sources.strava
-          ? 'Hevy + Strava'
-          : stats.sources.hevy
-            ? 'Hevy'
-            : 'Strava';
-
-const dayKindLabel: Record<ActivityDayKind, string> = {
-    rest: 'Rest',
-    strength: 'Lifting',
-    cardio: 'Cardio',
-    both: 'Lifting & cardio'
-};
-
-const shortDateFormatter = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC'
-});
-
-const formatShortDate = (isoDate: string) => shortDateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
-const firstDay = stats.days[0]?.date;
-const lastDay = stats.days[stats.days.length - 1]?.date;
-const dateRangeLabel = firstDay && lastDay ? `${formatShortDate(firstDay)} – ${formatShortDate(lastDay)}` : 'Last 12 weeks';
+const vm = formatTrainingViewModel(stats);
 
 const trainingFacts = [
-    {
-        label: 'Weekly volume',
-        value: `${stats.weeklyVolumeLbs.toLocaleString('en-US')} lb · ${stats.weeklySets} ${stats.weeklySets === 1 ? 'set' : 'sets'}`
-    },
-    {
-        label: 'Miles this year',
-        value: `${stats.milesThisYear.toFixed(1)} mi`
-    },
-    {
-        label: 'Workout streak',
-        value: `${stats.workoutStreakDays} ${stats.workoutStreakDays === 1 ? 'day' : 'days'} · ${stats.workoutStreakWeeks} ${stats.workoutStreakWeeks === 1 ? 'wk' : 'wks'}`
-    },
-    {
-        label: 'Active days (12w)',
-        value: `${activeDays} / ${stats.days.length}`
-    }
+    { key: 'volume', label: 'Weekly volume', value: vm.volumeValue },
+    { key: 'secondary', label: vm.secondaryLabel, value: vm.secondaryValue },
+    { key: 'streak', label: 'Workout streak', value: vm.streakValue },
+    { key: 'active', label: 'Active days (12w)', value: vm.activeValue }
 ];
 
 const viewTabs = [
@@ -71,7 +33,6 @@ const legendItems: { kind: ActivityDayKind; label: string }[] = [
 ];
 
 const gymItems = healthData.gym ?? [];
-const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${activeDays} of ${stats.days.length} active days`;
 ---
 
 <BaseLayout
@@ -97,15 +58,15 @@ const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${act
         <section class="page-section">
             <div class="section-title">
                 <h2>Training log</h2>
-                <p class="shrink-0 text-right font-mono text-xs text-muted">{sourceStatus}</p>
+                <p class="shrink-0 text-right font-mono text-xs text-muted" data-health-source>{vm.sourceStatus}</p>
             </div>
 
             <dl class="facts">
                 {
                     trainingFacts.map((fact) => (
                         <div>
-                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
-                            <dd class="text-main tabular-nums">{fact.value}</dd>
+                            <dt class="text-sm/6 text-muted" data-health-metric-label={fact.key}>{fact.label}</dt>
+                            <dd class="text-main tabular-nums" data-health-metric={fact.key}>{fact.value}</dd>
                         </div>
                     ))
                 }
@@ -130,18 +91,18 @@ const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${act
                         </div>
                     </nav>
                     <p class="font-mono text-xs text-muted tabular-nums" data-activity-view-summary>
-                        {activeDays} / {stats.days.length} active days
+                        {vm.activeDays} / {stats.days.length} active days
                     </p>
                 </div>
 
                 <div class="health-grid-wrap mt-4">
-                    <div class="health-grid" role="img" aria-label={gridAriaLabel}>
+                    <div class="health-grid" role="img" aria-label={vm.gridAriaLabel} data-health-grid>
                         {
                             stats.days.map((day) => (
                                 <span
                                     class="health-cell"
                                     data-day-kind={day.kind}
-                                    title={`${day.date} · ${dayKindLabel[day.kind]}`}
+                                    title={formatDayTitle(day)}
                                 />
                             ))
                         }
@@ -157,7 +118,7 @@ const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${act
                                 ))
                             }
                         </div>
-                        <span class="tabular-nums">{dateRangeLabel}</span>
+                        <span class="tabular-nums" data-health-range>{vm.dateRangeLabel}</span>
                     </div>
                 </div>
             </div>
@@ -257,8 +218,60 @@ const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${act
     {/* Runs while the page is parsed so deep links highlight the chosen view before first paint. */}
     <script is:inline set:html={`(${syncLifeHealth})(document, new URL(location.href));`} />
     <script>
+        import type { PublicTrainingStats } from '../../data/life/types';
+        import { applyTrainingStats, isPublicTrainingStats } from '../../utils/life-health-live';
         import { syncLifeHealth } from '../../utils/life-health-sync';
-        document.addEventListener('astro:before-swap', (event) => syncLifeHealth(event.newDocument, event.to));
+
+        const LIVE_CACHE_TTL_MS = 60_000;
+        let cachedStats: PublicTrainingStats | null = null;
+        let cachedAt = 0;
+        let inflight: Promise<PublicTrainingStats | null> | null = null;
+
+        async function fetchLiveWorkouts(): Promise<PublicTrainingStats | null> {
+            if (cachedStats && Date.now() - cachedAt < LIVE_CACHE_TTL_MS) {
+                return cachedStats;
+            }
+            if (inflight) return inflight;
+
+            inflight = fetch('/api/workouts', { headers: { Accept: 'application/json' } })
+                .then(async (response) => {
+                    if (!response.ok) return null;
+                    const payload: unknown = await response.json();
+                    if (!isPublicTrainingStats(payload)) return null;
+                    if (payload.source !== 'live') return null;
+                    cachedStats = payload;
+                    cachedAt = Date.now();
+                    return payload;
+                })
+                .catch(() => null)
+                .finally(() => {
+                    inflight = null;
+                });
+
+            return inflight;
+        }
+
+        async function hydrateHealthPage() {
+            if (!document.querySelector('[data-health-grid]')) return;
+            if (cachedStats) {
+                applyTrainingStats(document, cachedStats);
+                syncLifeHealth(document, new URL(location.href));
+            }
+            const fresh = await fetchLiveWorkouts();
+            if (!fresh) return;
+            if (!document.querySelector('[data-health-grid]')) return;
+            applyTrainingStats(document, fresh);
+            syncLifeHealth(document, new URL(location.href));
+        }
+
+        document.addEventListener('astro:before-swap', (event) => {
+            if (cachedStats) applyTrainingStats(event.newDocument, cachedStats);
+            syncLifeHealth(event.newDocument, event.to);
+        });
+
+        document.addEventListener('astro:page-load', () => {
+            void hydrateHealthPage();
+        });
     </script>
 </BaseLayout>
 

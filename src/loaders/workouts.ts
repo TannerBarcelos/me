@@ -522,7 +522,7 @@ let cachedDefaultPromise: Promise<PublicTrainingStats> | undefined;
  */
 export async function loadPublicTrainingStats(options: LoadPublicTrainingStatsOptions = {}): Promise<PublicTrainingStats> {
     const useCache = options.now === undefined && options.env === undefined && options.fetchImpl === undefined;
-    const env = options.env ?? process.env;
+    const env = options.env ?? (typeof process !== 'undefined' ? process.env : {});
 
     if (useCache) {
         const envKey = [
