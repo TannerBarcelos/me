@@ -53,5 +53,16 @@ const contentMaxWidthClass = 'max-w-[62rem]';
             <Footer contentMaxWidthClass={contentMaxWidthClass} />
         </div>
         <WebMcp />
+        <script>
+            // ClientRouter prefetches a page on hover, which a touch screen has no equivalent for. Start on touch, before the click.
+            document.addEventListener(
+                'touchstart',
+                ({ target }) => {
+                    const link = target instanceof Element && target.closest('a');
+                    if (link && link.origin === location.origin && link.pathname !== location.pathname) void fetch(link.href);
+                },
+                { passive: true }
+            );
+        </script>
     </body>
 </html>
