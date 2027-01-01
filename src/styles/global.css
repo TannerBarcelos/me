@@ -1,3 +1,5 @@
+/* Required: article.css names its own config, and Tailwind would otherwise reuse that one here and drop every layout class. */
+@config '../../tailwind.config.cjs';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -255,202 +257,37 @@
     .projects-lane-toggle .filter {
         @apply px-4 text-sm;
     }
-    .page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
-        @apply max-w-prose;
-    }
-    .page-prose :is(h2, h3) {
-        @apply mb-4 text-xl sm:text-2xl;
-    }
-    .page-prose :is(h2, h3):not(:first-child) {
-        @apply mt-10;
-    }
-    /* A link on its own under a heading, such as a contact method, gets a 44px target without moving the line. */
-    .page-prose h2 + p > a:only-child {
-        @apply py-3;
-    }
-    .page-prose li {
-        @apply my-2;
-    }
-    /* A lone italic line right under an image or diagram is its caption. */
-    .page-prose :is(img, svg, :has(img)) + p:has(> em:only-child) {
-        @apply mt-3 text-sm/6 text-muted;
-    }
-    .page-prose :is(img, svg, :has(img)) + p > em:only-child {
-        font-style: normal;
-    }
-    .page-prose img {
-        width: 100%;
-        height: auto;
-        margin-inline: auto;
-    }
-    .page-prose img[data-portrait] {
-        max-width: 300px;
-        margin-inline: 0;
-    }
-    .page-prose :is(p, div):has(> img + img) {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem;
-    }
-    @media (max-width: 767px) {
-        .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            justify-content: flex-start !important;
-            align-items: flex-start;
-            gap: 0.75rem !important;
-            overflow-x: auto;
-            overflow-y: hidden;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior-x: contain;
-            max-width: 100%;
-            padding-bottom: 0.5rem;
-        }
-        .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) > img[data-portrait] {
-            flex: 0 0 70vw !important;
-            width: 70vw !important;
-            min-width: 0 !important;
-            max-width: 70vw !important;
-            margin: 0 !important;
-            scroll-snap-align: start;
-        }
-    }
-    .page-prose a.screenshot {
-        display: block;
-        cursor: zoom-in;
-        padding: 0;
-    }
-    .page-prose :is(a, code) {
-        overflow-wrap: anywhere;
-    }
-    .page-prose {
-        @apply text-pretty;
-        --code-copy-w: 4.75rem;
-        --code-min-h: 3rem;
-        --code-pad-y: 0.7rem;
-        --code-pad-x: 1rem;
-        --code-mt: 1.25rem;
-        --code-mb: 1.5rem;
-    }
-    @media (min-width: 640px) {
-        .page-prose {
-            --code-pad-x: 1.25rem;
-        }
-    }
-    .page-prose :is(pre, .code-block) {
-        margin-block: var(--code-mt) var(--code-mb);
-        border: 1px solid rgb(var(--color-border-main));
-        border-radius: 0;
-    }
-    .page-prose pre {
-        overflow-x: auto;
-        padding: var(--code-pad-y) var(--code-pad-x);
-        background-color: rgb(var(--color-bg-muted) / 0.45) !important;
-        font-size: 0.875rem;
-        line-height: 1.65;
-    }
-    html[data-theme] .project-detail .page-prose pre:not(.code-block > pre) {
-        min-height: var(--code-min-h);
-        padding-right: calc(var(--code-pad-x) + var(--code-copy-w));
-    }
-    .page-prose .code-block {
-        display: flex;
-        align-items: stretch;
-        min-height: var(--code-min-h);
-        overflow: visible;
-    }
-    .page-prose .code-block > pre {
-        flex: 1 1 auto;
-        min-width: 0;
-        margin: 0;
-        border: 0;
-        padding-right: var(--code-pad-x);
-    }
-    .page-prose pre code {
-        box-shadow: none;
-        overflow-wrap: normal;
-    }
-    .code-copy {
-        box-sizing: border-box;
-        display: flex;
-        flex: 0 0 var(--code-copy-w);
-        align-items: center;
-        justify-content: center;
-        width: var(--code-copy-w);
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0.25rem 0.3rem;
-        border: 0;
-        border-left: 1px solid rgb(var(--color-border-main));
-        border-radius: 0;
-        background: rgb(var(--color-bg-muted));
-        color: rgb(var(--color-text-main));
-        font-family: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.75rem;
-        line-height: 1.2;
-        text-align: center;
-        white-space: normal;
-        cursor: pointer;
-    }
-    .code-copy:hover,
-    .code-copy[data-state='copied'] {
-        color: rgb(var(--color-accent));
-    }
-    .code-copy:hover,
-    .code-copy[data-state='error'] {
-        background-color: rgb(var(--color-bg-main) / 0.6);
-    }
-    .page-prose li > :is(pre, .code-block) {
-        --code-mt: 0.75rem;
-        --code-mb: 1rem;
-    }
-    .page-prose li > :is(pre, .code-block):last-child {
-        --code-mb: 0.25rem;
-    }
-    .page-prose li:has(> :is(pre, .code-block)) {
-        margin-block: 1.25rem;
-    }
-    .page-prose li > p:has(+ :is(pre, .code-block)) {
-        margin-bottom: 0;
-    }
-    @media (max-width: 639px) {
-        .page-prose ol {
-            padding-inline-start: 1.25rem;
-        }
-        .page-prose ol > li {
-            padding-inline-start: 0.125rem;
-        }
-        .page-prose ol > li > :is(pre, .code-block):not(:first-child) {
-            margin-inline-start: -1.375rem;
-        }
-    }
-    html.dark .astro-code,
-    html.dark .astro-code span {
-        color: var(--shiki-dark) !important;
-    }
-    @media (prefers-color-scheme: dark) {
-        html:not([data-theme]) .astro-code,
-        html:not([data-theme]) .astro-code span {
-            color: var(--shiki-dark) !important;
-        }
-    }
-    .page-prose table {
-        display: block;
-        overflow-x: auto;
-    }
+}
+/* Each font is two files. The small "basic" one (scripts/subset-fonts.sh) covers normal English text and is
+   preloaded by BaseLayout. The full file downloads only on a page that uses a character from its list, such as é.
+   Both files of a font need the same font-weight, or browsers stop treating them as one font. */
+@font-face {
+    font-family: 'IBM Plex Sans Variable';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/ibm-plex-sans-basic.woff2') format('woff2');
+    unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
 }
 @font-face {
     font-family: 'IBM Plex Sans Variable';
-    font-weight: 100 700;
+    font-weight: 400 700;
     font-display: swap;
     src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
+    unicode-range: U+00A1-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304,
+        U+0308-0309, U+0323, U+2002, U+2009, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: 'IBM Plex Mono';
+    font-display: swap;
+    src: url('../fonts/ibm-plex-mono-basic.woff2') format('woff2');
+    unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026;
 }
 @font-face {
     font-family: 'IBM Plex Mono';
     font-display: swap;
     src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+00A1-00A8, U+00AA-00B6, U+00B8-00D6, U+00D8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303-0304,
+        U+0308-0309, U+0323, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 @font-face {
     font-family: 'Plex Sans Fallback';
@@ -509,8 +346,7 @@
     .text-link,
     .disclosure > summary,
     .nav-link,
-    .theme-toggle-trigger,
-    .code-copy {
+    .theme-toggle-trigger {
         transition:
             color var(--motion-color),
             background-color var(--motion-color);

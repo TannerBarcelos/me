@@ -30,6 +30,15 @@ Spacing, type and motion live in [`src/styles/global.css`](src/styles/global.css
 - Projects: loaded by [`src/loaders/projects.ts`](src/loaders/projects.ts) from Notion when `NOTION_TOKEN` and `NOTION_PROJECTS_DB_ID` are set, otherwise from [`src/content/projects/`](src/content/projects/) (see "Notion CMS" in README.md). Tags in [`src/data/project-tags.ts`](src/data/project-tags.ts). Entries use `entry.id` (the slug) and `render(entry)`. A new field goes in the schema, the markdown fallback and [`src/loaders/notion/properties.ts`](src/loaders/notion/properties.ts).
 - Reads: [`src/content/reads/`](src/content/reads/), kinds in [`src/data/read-kinds.ts`](src/data/read-kinds.ts).
 
+## Fonts and CSS weight
+
+All CSS is inlined into every page, so each rule costs bytes on every page view.
+
+- **Site styles:** `src/styles/global.css` with `tailwind.config.cjs`. **Article styles** (prose, code blocks, screenshots): `src/styles/article.css` with `tailwind.article.cjs`, imported only by pages that render an article body.
+- **Every stylesheet with `@tailwind` needs its own `@config` line.** Tailwind otherwise reuses the last one it saw and drops most classes without an error.
+- **Fonts:** `src/fonts/*-basic.woff2` hold common characters at weights 400-700. The full fontsource files load only when a page uses another character, such as é. Rebuild with `scripts/subset-fonts.sh`.
+- **Budgets:** `integrations/page-weight.test.mjs` checks the built site. Run `npm run build` first.
+
 ## WebMCP tools (in-browser AI agents)
 
 The site registers [WebMCP](https://webmachinelearning.github.io/webmcp/) tools so browser agents can query it without scraping. It uses `window.toolManager` when the browser has it, otherwise `document.modelContext`, which the spec dropped in December 2026 but Chrome and Edge still ship. Each tool is registered on one of them, never both.

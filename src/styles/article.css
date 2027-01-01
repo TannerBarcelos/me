@@ -1,0 +1,198 @@
+/* Styles for rendered Markdown and Notion content. Import this only on pages that render an article body:
+   stylesheets are inlined into every page that imports them. */
+@config '../../tailwind.article.cjs';
+@tailwind components;
+
+.page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
+    @apply max-w-prose;
+}
+.page-prose :is(h2, h3) {
+    @apply mb-4 text-xl sm:text-2xl;
+}
+.page-prose :is(h2, h3):not(:first-child) {
+    @apply mt-10;
+}
+/* A link on its own under a heading, such as a contact method, gets a 44px target without moving the line. */
+.page-prose h2 + p > a:only-child {
+    @apply py-3;
+}
+.page-prose li {
+    @apply my-2;
+}
+/* A lone italic line right under an image or diagram is its caption. */
+.page-prose :is(img, svg, :has(img)) + p:has(> em:only-child) {
+    @apply mt-3 text-sm/6 text-muted;
+}
+.page-prose :is(img, svg, :has(img)) + p > em:only-child {
+    font-style: normal;
+}
+.page-prose img {
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+.page-prose img[data-portrait] {
+    max-width: 300px;
+    margin-inline: 0;
+}
+.page-prose :is(p, div):has(> img + img) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+@media (max-width: 767px) {
+    .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: flex-start;
+        gap: 0.75rem !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        max-width: 100%;
+        padding-bottom: 0.5rem;
+    }
+    .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) > img[data-portrait] {
+        flex: 0 0 70vw !important;
+        width: 70vw !important;
+        min-width: 0 !important;
+        max-width: 70vw !important;
+        margin: 0 !important;
+        scroll-snap-align: start;
+    }
+}
+.page-prose a.screenshot {
+    display: block;
+    cursor: zoom-in;
+    padding: 0;
+}
+.page-prose :is(a, code) {
+    overflow-wrap: anywhere;
+}
+.page-prose {
+    @apply text-pretty;
+    --code-copy-w: 4.75rem;
+    --code-min-h: 3rem;
+    --code-pad-y: 0.7rem;
+    --code-pad-x: 1rem;
+    --code-mt: 1.25rem;
+    --code-mb: 1.5rem;
+}
+@media (min-width: 640px) {
+    .page-prose {
+        --code-pad-x: 1.25rem;
+    }
+}
+.page-prose :is(pre, .code-block) {
+    margin-block: var(--code-mt) var(--code-mb);
+    border: 1px solid rgb(var(--color-border-main));
+    border-radius: 0;
+}
+.page-prose pre {
+    overflow-x: auto;
+    padding: var(--code-pad-y) var(--code-pad-x);
+    background-color: rgb(var(--color-bg-muted) / 0.45) !important;
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+html[data-theme] .project-detail .page-prose pre:not(.code-block > pre) {
+    min-height: var(--code-min-h);
+    padding-right: calc(var(--code-pad-x) + var(--code-copy-w));
+}
+.page-prose .code-block {
+    display: flex;
+    align-items: stretch;
+    min-height: var(--code-min-h);
+    overflow: visible;
+}
+.page-prose .code-block > pre {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    padding-right: var(--code-pad-x);
+}
+.page-prose pre code {
+    box-shadow: none;
+    overflow-wrap: normal;
+}
+.code-copy {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 var(--code-copy-w);
+    align-items: center;
+    justify-content: center;
+    width: var(--code-copy-w);
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-left: 1px solid rgb(var(--color-border-main));
+    border-radius: 0;
+    background: rgb(var(--color-bg-muted));
+    color: rgb(var(--color-text-main));
+    font-family: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+}
+.code-copy:hover,
+.code-copy[data-state='copied'] {
+    color: rgb(var(--color-accent));
+}
+.code-copy:hover,
+.code-copy[data-state='error'] {
+    background-color: rgb(var(--color-bg-main) / 0.6);
+}
+.page-prose li > :is(pre, .code-block) {
+    --code-mt: 0.75rem;
+    --code-mb: 1rem;
+}
+.page-prose li > :is(pre, .code-block):last-child {
+    --code-mb: 0.25rem;
+}
+.page-prose li:has(> :is(pre, .code-block)) {
+    margin-block: 1.25rem;
+}
+.page-prose li > p:has(+ :is(pre, .code-block)) {
+    margin-bottom: 0;
+}
+@media (max-width: 639px) {
+    .page-prose ol {
+        padding-inline-start: 1.25rem;
+    }
+    .page-prose ol > li {
+        padding-inline-start: 0.125rem;
+    }
+    .page-prose ol > li > :is(pre, .code-block):not(:first-child) {
+        margin-inline-start: -1.375rem;
+    }
+}
+html.dark .astro-code,
+html.dark .astro-code span {
+    color: var(--shiki-dark) !important;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .astro-code,
+    html:not([data-theme]) .astro-code span {
+        color: var(--shiki-dark) !important;
+    }
+}
+.page-prose table {
+    display: block;
+    overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .code-copy {
+        transition:
+            color var(--motion-color),
+            background-color var(--motion-color);
+    }
+}

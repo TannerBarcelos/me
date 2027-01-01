@@ -6,6 +6,7 @@ import ProjectPreview from '../../components/ProjectPreview.astro';
 import { activeProjects, sortItemsByDateDesc } from '../../utils/data-utils';
 import { projectBadges } from '../../data/project-tags';
 import ProjectMeta from '../../components/ProjectMeta.astro';
+import '../../styles/article.css';
 
 export async function getStaticPaths() {
     const projects = (await getCollection('projects')).sort(sortItemsByDateDesc);
