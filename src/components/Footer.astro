@@ -7,7 +7,7 @@ export type Props = {
 };
 
 const { contentMaxWidthClass } = Astro.props;
-const links = [...(siteConfig.footerNavLinks ?? []), ...(siteConfig.socialLinks ?? []).map((link) => ({ ...link, newTab: true }))];
+const links = [...siteConfig.footerNavLinks, ...siteConfig.socialLinks.map((link) => ({ ...link, newTab: true }))];
 ---
 
 <footer class:list={['page-section w-full mx-auto border-t border-main py-6 sm:py-8', contentMaxWidthClass]}>

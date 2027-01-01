@@ -61,9 +61,9 @@ export const GET: APIRoute = async () => {
 
     const links: SiteData['profile']['links'] = [
         ...(email ? [{ label: 'Email', url: `mailto:${email}` }] : []),
-        ...(siteConfig.socialLinks ?? []).map((l) => ({ label: l.text, url: l.href })),
-        ...(siteConfig.footerNavLinks ?? []).filter((l) => l.text === 'Resume').map((l) => ({ label: l.text, url: l.href })),
-        ...(siteConfig.headerNavLinks ?? []).filter((l) => l.text === 'Blog').map((l) => ({ label: l.text, url: l.href }))
+        ...siteConfig.socialLinks.map((l) => ({ label: l.text, url: l.href })),
+        ...siteConfig.footerNavLinks.filter((l) => l.text === 'Resume').map((l) => ({ label: l.text, url: l.href })),
+        ...siteConfig.headerNavLinks.filter((l) => l.text === 'Blog').map((l) => ({ label: l.text, url: l.href }))
     ];
 
     const collection = await getCollection('projects');

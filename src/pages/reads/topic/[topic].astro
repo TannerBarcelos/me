@@ -50,7 +50,6 @@ const urlShelf = parseShelfFromQuery(Astro.url.searchParams.get('shelf'));
 <BaseLayout
     title={`Bookshelf · ${topicLabel}`}
     description={`Shelf picks tagged “${topicLabel}”.`}
-    showHeader={false}
 >
     <div class="page">
         <Header title={topicLabel} />

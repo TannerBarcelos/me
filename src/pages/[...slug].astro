@@ -22,7 +22,7 @@ const { title, seo } = page.data;
 const { Content } = await page.render();
 ---
 
-<BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} showHeader={false}>
+<BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image}>
     <article class="page">
         <Header title={title} />
         <div class="mt-8 page-prose prose prose-dante sm:prose-lg">

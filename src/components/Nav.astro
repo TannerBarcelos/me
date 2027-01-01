@@ -12,7 +12,7 @@ type Props = { contentMaxWidthClass: string };
         <span aria-hidden="true"></span>
     </button>
     <ul id="menu-items" class="menu grid grid-cols-2 order-last w-full md:flex md:items-center md:w-auto md:order-none">
-        {siteConfig.headerNavLinks?.map(link => (
+        {siteConfig.headerNavLinks.map(link => (
             <li><NavLink class="nav-link" href={link.href} newTab={link.newTab}>{link.text}</NavLink></li>
         ))}
     </ul>

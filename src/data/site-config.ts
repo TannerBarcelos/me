@@ -1,40 +1,18 @@
-export type Image = {
-    src: string;
-    alt?: string;
-    caption?: string;
-};
-
 export type Link = {
     text: string;
     href: string;
     newTab?: boolean;
 };
 
-export type Hero = {
-    title?: string;
-    text?: string;
-    image?: Image;
-    actions?: Link[];
-};
-
-export type Subscribe = {
-    title?: string;
-    text?: string;
-    formUrl: string;
-};
-
-export type SiteConfig = {
-    logo?: Image;
+type SiteConfig = {
     title: string;
-    subtitle?: string;
     description: string;
-    headerNavLinks?: Link[];
-    footerNavLinks?: Link[];
-    socialLinks?: Link[];
-    hero?: Hero;
-    subscribe?: Subscribe;
-    projectsPerPage?: number;
-    readsPerPage?: number;
+    headerNavLinks: Link[];
+    footerNavLinks: Link[];
+    socialLinks: Link[];
+    /** Buttons under the homepage headline. The first one is the primary action. */
+    heroActions: Link[];
+    projectsPerPage: number;
 };
 
 const siteConfig: SiteConfig = {
@@ -96,22 +74,18 @@ const siteConfig: SiteConfig = {
             href: 'https://www.github.com/tannerbarcelos'
         }
     ],
-    hero: {
-        text: "I&apos;m a Senior Full Stack Engineer on the AI Studio team at [Visa](https://usa.visa.com/), building AI-powered products, multi-agent systems, and the ML platforms behind them.",
-        actions: [
-            {
-                text: 'Get in touch',
-                href: '/contact/'
-            },
-            {
-                text: 'Blog',
-                href: 'https://blog.tannerbarcelos.com',
-                newTab: true
-            }
-        ]
-    },
-    projectsPerPage: 8,
-    readsPerPage: 20
+    heroActions: [
+        {
+            text: 'Get in touch',
+            href: '/contact/'
+        },
+        {
+            text: 'Blog',
+            href: 'https://blog.tannerbarcelos.com',
+            newTab: true
+        }
+    ],
+    projectsPerPage: 8
 };
 
 export default siteConfig;

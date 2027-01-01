@@ -5,7 +5,6 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Header from '../../../../components/Header.astro';
 import Pagination from '../../../../components/Pagination.astro';
 import ProjectPreview from '../../../../components/ProjectPreview.astro';
-import ProjectsLanePanel from '../../../../components/ProjectsLanePanel.astro';
 import ProjectsLaneToggle from '../../../../components/ProjectsLaneToggle.astro';
 import siteConfig from '../../../../data/site-config';
 import { PROJECT_LANES, parseProjectLaneFromParam, type ProjectLane } from '../../../../data/project-lanes';
@@ -13,7 +12,7 @@ import { activeProjects, sortItemsByDateDesc } from '../../../../utils/data-util
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     const allProjects = activeProjects(await getCollection('projects')).sort(sortItemsByDateDesc);
-    const pageSize = siteConfig.projectsPerPage || 6;
+    const pageSize = siteConfig.projectsPerPage;
     return PROJECT_LANES.flatMap((lane: ProjectLane) => {
         const filtered = allProjects.filter((p) => p.data.lane === lane);
         return paginate(filtered, { params: { lane }, pageSize, props: { count: allProjects.length } });
@@ -27,24 +26,20 @@ const portfolio = page.data;
 const lane = parseProjectLaneFromParam(Astro.params.lane);
 ---
 
-<BaseLayout title="Projects" description="A selection of things I've built" showHeader={false}>
+<BaseLayout title="Projects" description="A selection of things I've built">
     <div class="page">
         <Header title="Projects" />
 
         <ProjectsLaneToggle currentLane={lane} count={count}>
-            <ProjectsLanePanel lane={lane}>
-                <div>
-                    {
-                        portfolio.length > 0 ? (
-                            portfolio.map((project) => <ProjectPreview project={project} />)
-                        ) : (
-                            <p class="entry-description">No projects in this category yet.</p>
-                        )
-                    }
-                </div>
+            {
+                portfolio.length > 0 ? (
+                    portfolio.map((project) => <ProjectPreview project={project} />)
+                ) : (
+                    <p class="entry-description">No projects in this category yet.</p>
+                )
+            }
 
-                {page.lastPage > 1 && <Pagination page={page} class="mt-8" />}
-            </ProjectsLanePanel>
+            {page.lastPage > 1 && <Pagination page={page} class="mt-8" />}
         </ProjectsLaneToggle>
     </div>
 </BaseLayout>

@@ -25,7 +25,7 @@ const details = facts.filter(({ label }) => ['Role', 'Team', 'Based in'].include
     </dl>
     <div class="mt-4 flex flex-wrap gap-3 sm:mt-6 lg:col-span-2">
         {
-            siteConfig.hero?.actions?.map((action, i) => (
+            siteConfig.heroActions.map((action, i) => (
                 <Button href={action.href} newTab={action.newTab} variant={i === 0 ? 'primary' : 'ghost'}>
                     {action.text}
                 </Button>

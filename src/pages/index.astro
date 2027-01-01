@@ -18,7 +18,7 @@ const readingNowShelves = [...new Set(readingNow.map((r) => r.data.shelf))];
 const readingNowShelfOnly = readingNowShelves.length === 1 ? readingNowShelves[0] : undefined;
 ---
 
-<BaseLayout description={siteConfig.description} showHeader={false}>
+<BaseLayout description={siteConfig.description}>
     <Hero headline={about.headline} facts={about.facts} />
     <ProjectsShowcase projects={projects} home />
     {readingNow.length > 0 && (
