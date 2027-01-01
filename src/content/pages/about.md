@@ -54,7 +54,7 @@ about:
           highlights:
             - "Designed and built AI Studio’s self-serve batch deployment experience, from React UI to Java APIs over a partner deployment service, with runs, pausing and per-stage logs; cut a 1–2 week manual process to about 15 minutes."
             - "Owned AI Studio’s Model Catalog from design to Java APIs, giving executives and model owners one place for each model’s metadata, business-level explainer and performance, so leaders no longer wait weeks for dashboards."
-            - "Moved AI Studio from plain fetch to TanStack Query with caching and preloading, cutting large data loads from ~3 s to ~500 ms and cached p99 loads from 2 s to 15 ms, with Lighthouse LCP under 2.5 s and CLS under 0.1."
+            - "Moved AI Studio from plain fetch to TanStack Query with caching and preloading, cutting large data loads by about 83% and cached p99 loads by 99%, with Lighthouse LCP under 2.5 s and CLS under 0.1."
             - "Built the metrics agent, a generative UI chat (React, CopilotKit, Java APIs) that turns plain-language questions into charts and saved dashboards, so users no longer write queries or file tickets for dashboards."
         - title: AiOS Console
           detail: release and operations console for Visa’s real-time fraud platform
