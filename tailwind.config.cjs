@@ -10,8 +10,8 @@ module.exports = {
     darkMode: ['variant', ['&:is(.dark *)', '@media (prefers-color-scheme: dark) { &:is(html:not([data-theme]) *) }']],
     theme: {
         fontFamily: {
-            sans: ['IBM Plex Sans Variable', 'Plex Sans Fallback', ...defaultTheme.fontFamily.sans],
-            mono: ['IBM Plex Mono', 'Plex Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+            sans: ['Site Sans', 'Plex Sans Fallback', ...defaultTheme.fontFamily.sans],
+            mono: ['Site Mono', 'Plex Mono Fallback', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
         },
         extend: {
             textColor: {

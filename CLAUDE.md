@@ -24,6 +24,7 @@ Spacing, type and motion live in [`src/styles/global.css`](src/styles/global.css
 - **Entries:** `.entry`, `.entry-title`, `.entry-description`, `.entry-meta`, `.project-row`, `.reading-row`, `.link-row`.
 - **Links and controls:** `.text-link`, `.button` (through `Button.astro`), `.filter`, `.disclosure`. Links that open a new tab use `newTab` on `NavLink` or `Button`.
 - **Article text:** [`src/components/Prose.astro`](src/components/Prose.astro) wraps rendered markdown and loads [`src/styles/prose.css`](src/styles/prose.css) (typography plugin, code blocks, galleries). All CSS is inlined in each page, so keep article-only rules there and out of `global.css`.
+- **Fonts:** pages preload the small files in [`src/fonts/`](src/fonts/) (`Site Sans`, `Site Mono`: IBM Plex cut to the characters the site uses). A character outside that set makes the page download the full Plex file too. To add one that is used often, edit `CORE` in [`src/fonts/subset.py`](src/fonts/subset.py), run it, and copy the printed ranges to `global.css`.
 - **Tailwind config:** each stylesheet names its own (`@config`). `tailwind.config.cjs` scans only files that hold class names. Add a file to `content` there if you put class names anywhere else.
 - **Motion:** feedback only (color, button press, chevrons, arrows). No entrance, scroll or page-change animation.
 

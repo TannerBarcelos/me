@@ -134,7 +134,7 @@ html[data-theme] .project-detail .page-prose pre:not(.code-block > pre) {
     border-radius: 0;
     background: rgb(var(--color-bg-muted));
     color: rgb(var(--color-text-main));
-    font-family: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: theme('fontFamily.mono');
     font-size: 0.75rem;
     line-height: 1.2;
     text-align: center;
