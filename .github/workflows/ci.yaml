@@ -19,6 +19,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      # Build first: the tests also check the output budgets against dist/webmcp.json.
+      # Build first: the tests also check the built site in dist (page weight, links and WebMCP output budgets).
       - run: npm run build
       - run: npm test

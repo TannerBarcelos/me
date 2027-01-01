@@ -27,6 +27,7 @@ Spacing, type and motion live in [`src/styles/global.css`](src/styles/global.css
 - **Images:** the build ([`integrations/images.mjs`](integrations/images.mjs)) wraps local images in `<picture>` with an AVIF source and keeps the original as the fallback. `astro dev` does not, so CSS has to work for an `img` with and without it.
 - **Fonts:** pages preload the small files in [`src/fonts/`](src/fonts/) (`Site Sans`, `Site Mono`: IBM Plex cut to the characters the site uses). A character outside that set makes the page download the full Plex file too. To add one that is used often, edit `CORE` in [`src/fonts/subset.py`](src/fonts/subset.py), run it, and copy the printed ranges to `global.css`.
 - **Tailwind config:** each stylesheet names its own (`@config`). `tailwind.config.cjs` scans only files that hold class names. Add a file to `content` there if you put class names anywhere else.
+- **Size budget:** [`integrations/page-weight.test.mjs`](integrations/page-weight.test.mjs) checks the built site: inline CSS, fonts, scripts, and links that redirect or go nowhere. Run `npm run build` before `npm test`.
 - **Motion:** feedback only (color, button press, chevrons, arrows). No entrance, scroll or page-change animation.
 
 ## Content collections

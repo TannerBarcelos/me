@@ -83,13 +83,7 @@ async function variants(sharp, path, root) {
     };
 }
 
-export async function optimizeImages(
-    dir,
-    site,
-    logger,
-    loadSharp = () => import('sharp'),
-    loadParse5 = () => import('parse5')
-) {
+export async function optimizeImages(dir, site, logger, loadSharp = () => import('sharp'), loadParse5 = () => import('parse5')) {
     let sharp, parse, serializeOuter;
     try {
         sharp = (await loadSharp()).default;
@@ -150,7 +144,15 @@ export async function optimizeImages(
                 : inPortraitGroup
                   ? '(max-width: 767px) 70vw, 300px'
                   : data.sizes;
-            const attrs = { width: data.width, height: data.height, sizes, srcset: data.webp, loading: edits.length ? 'lazy' : 'eager', decoding: 'async', fetchpriority: edits.length ? 'auto' : 'high' };
+            const attrs = {
+                width: data.width,
+                height: data.height,
+                sizes,
+                srcset: data.webp,
+                loading: edits.length ? 'lazy' : 'eager',
+                decoding: 'async',
+                fetchpriority: edits.length ? 'auto' : 'high'
+            };
             img.attrs = img.attrs.filter((a) => !(a.name in attrs));
             for (const [name, value] of Object.entries(attrs)) img.attrs.push({ name, value: String(value) });
             if (portrait && !img.attrs.some((a) => a.name === 'data-portrait')) img.attrs.push({ name: 'data-portrait', value: '' });

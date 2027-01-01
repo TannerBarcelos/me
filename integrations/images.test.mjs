@@ -87,10 +87,7 @@ it('writes lazy 1x/2x WebP project thumbnails, omits missing ones and links wide
     await mkdir(folder, { recursive: true });
     const project = join(folder, 'index.html');
     await writeFile(project, '<p><img src="/screen.webp" alt="Overview"></p><a href="/"><img src="/screen.webp"></a>');
-    await writeFile(
-        page,
-        '<span hidden data-project-preview="/projects/sample/"></span><span hidden data-project-preview="/projects/no-image/"></span>'
-    );
+    await writeFile(page, '<span hidden data-project-preview="/projects/sample/"></span><span hidden data-project-preview="/projects/no-image/"></span>');
     await sharp({ create: { width: 800, height: 1500, channels: 3, background: 'white' } })
         .webp()
         .toFile(join(dir, 'screen.webp'));
