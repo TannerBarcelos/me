@@ -80,18 +80,15 @@ export async function optimizeImages(
     loadSharp = () => import('sharp'),
     loadParse5 = () => import('parse5')
 ) {
-    let sharp;
+    let sharp, parse, serializeOuter;
     try {
         sharp = (await loadSharp()).default;
-    } catch (error) {
-        logger.warn('Skipping responsive images because Sharp is unavailable. ' + error.message);
-        return;
-    }
-    let parse, serializeOuter;
-    try {
         ({ parse, serializeOuter } = await loadParse5());
     } catch (error) {
-        logger.warn('Skipping responsive images because parse5 is unavailable. ' + error.message);
+        const message = `Cannot optimize images: ${error.message}`;
+        // A deploy without this step ships full-size screenshots and no thumbnails, so stop it. Cloudflare Pages and GitHub Actions both set CI.
+        if (process.env.CI) throw new Error(message, { cause: error });
+        logger.warn(message);
         return;
     }
     const root = resolve(fileURLToPath(dir));

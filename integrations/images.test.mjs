@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mkdtemp, readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -47,20 +47,23 @@ it('keeps original images, metadata and external sources and reserves space for 
     expect(await sharp(join(dir, 'test.png')).metadata()).toMatchObject({ format: 'png' });
 });
 
-it('warns and leaves all HTML untouched without Sharp', async () => {
-    await optimizeImages(pathToFileURL(dir), site, logger, async () => {
-        throw new Error('missing');
-    });
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Sharp is unavailable'));
-    expect(await readFile(page, 'utf8')).toBe(html);
-});
+describe.each([
+    ['Sharp', [async () => Promise.reject(new Error('no sharp'))], 'no sharp'],
+    ['parse5', [undefined, async () => Promise.reject(new Error('no parse5'))], 'no parse5']
+])('without %s', (_, loaders, reason) => {
+    afterEach(() => vi.unstubAllEnvs());
 
-it('warns and leaves all HTML untouched without parse5', async () => {
-    await optimizeImages(pathToFileURL(dir), site, logger, undefined, async () => {
-        throw new Error('missing');
+    it('warns and leaves all HTML untouched locally', async () => {
+        vi.stubEnv('CI', '');
+        await optimizeImages(pathToFileURL(dir), site, logger, ...loaders);
+        expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(reason));
+        expect(await readFile(page, 'utf8')).toBe(html);
     });
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('parse5 is unavailable'));
-    expect(await readFile(page, 'utf8')).toBe(html);
+
+    it('fails the build in CI', async () => {
+        vi.stubEnv('CI', 'true');
+        await expect(optimizeImages(pathToFileURL(dir), site, logger, ...loaders)).rejects.toThrow(reason);
+    });
 });
 
 it('writes lazy 1x/2x WebP project thumbnails, omits missing ones and links wide screenshots without nesting links', async () => {
