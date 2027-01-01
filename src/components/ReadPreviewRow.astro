@@ -12,13 +12,11 @@ type Props = {
     description?: string;
     topics: string[];
     publicationYear?: number;
-    addedYear: number;
     headingLevel: 'h2' | 'h3';
-    showTopicTags: boolean;
+    /** Leaves out the description, format and progress. */
+    compact: boolean;
     /** Visible external destination. */
     destinationLabel?: string | null;
-    /** Hide read-progress + kind badges below `sm`; year stays visible. */
-    hideMetaBadgesOnMobile?: boolean;
 };
 
 const {
@@ -29,36 +27,34 @@ const {
     description,
     topics,
     publicationYear,
-    addedYear,
     headingLevel,
-    showTopicTags,
-    destinationLabel,
-    hideMetaBadgesOnMobile = false
+    compact,
+    destinationLabel
 } = Astro.props;
 
 const TitleTag = headingLevel;
 const kindBadge = readKindToBadge(kind);
 const progressBadge = readProgressToBadge(readProgress);
-const authorLine = authors.join(', ');
-const yearLabel = publicationYear ?? addedYear;
+const byline = authors.join(', ') + (publicationYear ? ` (${publicationYear})` : '');
 const topicChips = topics.slice(0, 4);
 ---
 
 <article class="reading-row">
-    <div class="flex flex-wrap gap-x-2 gap-y-1 items-baseline">
-        <TitleTag class="text-lg sm:text-xl font-medium tracking-tight">{title}</TitleTag>
-        <span class="font-mono text-xs text-muted">{yearLabel}</span>
+    <div class="min-w-0">
+        <TitleTag class="entry-title">{title}</TitleTag>
+        <p class="entry-meta tabular-nums">{byline}</p>
+        {!compact && description && <p class="entry-description">{description}</p>}
+        {!compact && (
+            <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                {progressBadge && <span class:list={['badge', progressBadge.classes]}>{progressBadge.label}</span>}
+                <span class:list={['badge', kindBadge.classes]}>{kindBadge.label}</span>
+            </div>
+        )}
+        {!compact && topicChips.length > 0 && (
+            <div class="mt-3 flex flex-wrap gap-1.5">
+                {topicChips.map(t => <span class="badge border border-main bg-muted text-muted">{t}</span>)}
+            </div>
+        )}
     </div>
-    <p class="text-muted text-sm mt-1">{authorLine}</p>
-    <div class:list={['read-meta gap-1.5 flex-wrap items-center', hideMetaBadgesOnMobile ? 'hidden sm:flex' : 'flex']}>
-        {progressBadge && <span class:list={['font-mono text-xs px-1.5 py-0.5 leading-tight', progressBadge.classes]}>{progressBadge.label}</span>}
-        <span class:list={['font-mono text-xs px-1.5 py-0.5 leading-tight', kindBadge.classes]}>{kindBadge.label}</span>
-    </div>
-    {description && <p class="mt-2 text-[.95rem] leading-relaxed max-w-[42em] text-muted">{description}</p>}
-    {showTopicTags && topicChips.length > 0 && (
-        <div class="flex flex-wrap gap-1.5 mt-3">
-            {topicChips.map(t => <span class="font-mono text-xs px-1.5 py-0.5 leading-tight border border-main bg-muted text-muted dark:border-main dark:bg-muted dark:text-muted">{t}</span>)}
-        </div>
-    )}
-    {destinationLabel && <span class="destination font-mono text-xs text-accent">{destinationLabel} <span aria-hidden="true">↗</span></span>}
+    {destinationLabel && <span class="destination">{destinationLabel} <span aria-hidden="true">↗</span></span>}
 </article>

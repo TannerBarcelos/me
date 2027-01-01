@@ -1,12 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type AnchorProps = HTMLAttributes<'a'> & { type?: never; variant?: 'primary' | 'ghost' };
-type ButtonProps = HTMLAttributes<'button'> & { href?: never; variant?: 'primary' | 'ghost' };
+type AnchorProps = HTMLAttributes<'a'> & { type?: never; variant?: 'primary' | 'ghost'; newTab?: boolean };
+type ButtonProps = HTMLAttributes<'button'> & { href?: never; variant?: 'primary' | 'ghost'; newTab?: never };
 
 type Props = ButtonProps | AnchorProps;
 
-const { href, class: className, variant = 'primary', ...rest } = Astro.props;
+const { href, class: className, variant = 'primary', newTab = false, ...rest } = Astro.props;
 
 const variants = {
     primary: 'button-primary',
@@ -18,8 +18,16 @@ const buttonClasses = `button ${variants[variant as keyof typeof variants] ?? va
 
 {
     href ? (
-        <a href={href} class:list={[buttonClasses, className]} {...rest}>
+        <a
+            href={href}
+            class:list={[buttonClasses, className]}
+            target={newTab ? '_blank' : undefined}
+            rel={newTab ? 'noopener noreferrer' : undefined}
+            {...rest}
+        >
             <slot />
+            {newTab && <span aria-hidden="true">↗</span>}
+            {newTab && <span class="sr-only">(opens in new tab)</span>}
         </a>
     ) : (
         <button class:list={[buttonClasses, className]} {...rest}>

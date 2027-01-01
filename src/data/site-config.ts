@@ -100,7 +100,7 @@ const siteConfig: SiteConfig = {
         text: "I&apos;m a Senior Full Stack Engineer on the AI Studio team at [Visa](https://usa.visa.com/), building AI-powered products, multi-agent systems, and the ML platforms behind them.",
         actions: [
             {
-                text: 'Reach Out',
+                text: 'Get in touch',
                 href: '/contact/'
             },
             {

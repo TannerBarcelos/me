@@ -8,15 +8,12 @@ type Props = {
     read: CollectionEntry<'reads'>;
     class?: string;
     headingLevel?: 'h2' | 'h3';
-    /** Topic chips under the description (off for home “reading now” strip). */
-    showTopicTags?: boolean;
-    /** Hide read-progress + kind badges below `sm` (e.g. home reading strip). */
-    hideMetaBadgesOnMobile?: boolean;
+    /** Title, authors, year and destination only (home “Reading now” list). */
+    compact?: boolean;
 };
 
-const { read, class: className, headingLevel = 'h2', showTopicTags = true, hideMetaBadgesOnMobile = false } =
-    Astro.props;
-const { title, authors, kind, description, topics, publicationYear, addedDate, url, readProgress } = read.data;
+const { read, class: className, headingLevel = 'h2', compact = false } = Astro.props;
+const { title, authors, kind, description, topics, publicationYear, url, readProgress } = read.data;
 const topicSlugList = topics.map(slugifyTopic).filter(Boolean).join(' ');
 const siteLabel = url ? externalLinkSiteLabel(url) : null;
 const destinationLabel = siteLabel ? `View on ${siteLabel}` : null;
@@ -33,11 +30,9 @@ const rowProps = {
     description,
     topics,
     publicationYear,
-    addedYear: addedDate.getFullYear(),
     headingLevel,
-    showTopicTags,
-    destinationLabel,
-    hideMetaBadgesOnMobile
+    compact,
+    destinationLabel
 };
 ---
 

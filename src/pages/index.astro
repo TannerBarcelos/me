@@ -19,15 +19,15 @@ const readingNowShelfOnly = readingNowShelves.length === 1 ? readingNowShelves[0
 ---
 
 <BaseLayout description={siteConfig.description} showHeader={false}>
-    <Hero headline={about.headline} />
+    <Hero headline={about.headline} facts={about.facts} />
     <ProjectsShowcase projects={projects} home />
     {readingNow.length > 0 && (
-        <section class="mt-12 sm:mt-16">
+        <section class="page-section">
             <div class="section-title">
-                <h2>What I'm reading</h2>
-                <a href={readsShelfPath(readingNowShelfOnly ?? DEFAULT_READ_SHELF)}>bookshelf →</a>
+                <h2>Reading now</h2>
+                <a class="text-link" href={readsShelfPath(readingNowShelfOnly ?? DEFAULT_READ_SHELF)}>Bookshelf</a>
             </div>
-            {readingNow.map(read => <ReadPreview read={read} headingLevel="h3" showTopicTags={false} hideMetaBadgesOnMobile />)}
+            {readingNow.map(read => <ReadPreview read={read} headingLevel="h3" compact />)}
         </section>
     )}
 </BaseLayout>

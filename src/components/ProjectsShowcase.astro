@@ -11,10 +11,10 @@ const featured = projects.filter(p => p.data.isFeatured).sort(sortFeaturedProjec
 const remaining = projects.filter(p => !featured.includes(p)).sort(sortItemsByDateDesc);
 ---
 {featured.length > 0 && (
-    <section aria-labelledby="featured-projects-heading">
+    <section class:list={{ 'page-section': home }}>
         <div class="section-title">
-            <h2 id="featured-projects-heading">Featured Projects</h2>
-            {home && <a href="/projects/">All Projects ({projects.length})</a>}
+            <h2>Featured projects</h2>
+            {home && <a class="text-link" href="/projects/">All projects ({projects.length})</a>}
         </div>
         {featured.map(project => <ProjectPreview project={project} headingLevel="h3" featured />)}
     </section>
@@ -25,7 +25,7 @@ const remaining = projects.filter(p => !featured.includes(p)).sort(sortItemsByDa
         {remaining.map(project => <ProjectPreview project={project} headingLevel="h3" />)}
     </section>
 )}
-{home && !featured.length && <a href="/projects/">All Projects ({projects.length})</a>}
+{home && !featured.length && <a class="text-link page-section" href="/projects/">All projects ({projects.length})</a>}
 {archived.length > 0 && (
     <section class="archive mt-14" aria-labelledby="archived-projects-heading">
         <h2 id="archived-projects-heading" class="font-mono text-sm text-muted pb-3 border-b border-main">Archived</h2>
