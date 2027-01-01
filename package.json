@@ -8,10 +8,10 @@
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
+        "check": "astro check",
         "test": "vitest run"
     },
     "dependencies": {
-        "@astrojs/mdx": "^4.3.1",
         "@astrojs/rss": "^4.0.12",
         "@astrojs/sitemap": "^3.4.1",
         "@astrojs/tailwind": "^6.0.2",
@@ -20,13 +20,18 @@
         "@notionhq/client": "^5.34.0",
         "astro": "^5.12.0",
         "marked": "^14.1.2",
+        "parse5": "^7.3.0",
+        "sharp": "^0.34.5",
         "simple-icons": "^16.16.0",
         "tailwindcss": "^3.4.11"
     },
     "devDependencies": {
+        "@astrojs/check": "0.9.8",
+        "@astrojs/language-server": "2.16.15",
         "@tailwindcss/typography": "^0.5.15",
         "prettier": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.6.6",
+        "typescript": "5.9.3",
         "vitest": "^3.2.7",
         "webmcp-types": "^0.1.10"
     }

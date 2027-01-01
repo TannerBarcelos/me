@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import responsiveImages from './integrations/images.mjs';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 
@@ -40,7 +39,6 @@ export default defineConfig({
     },
     integrations: [
         responsiveImages(),
-        mdx(),
         sitemap(),
         tailwind({
             applyBaseStyles: false
