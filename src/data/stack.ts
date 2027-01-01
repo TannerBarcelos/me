@@ -257,11 +257,11 @@ export const adeTool: RankItem = {
         { label: 'orchestration', tone: 'emerald' },
         { label: 'worktrees', tone: 'sky' }
     ],
-    body: 'T3 Code is my ADE (Agentic Development Environment, a workspace for coordinating AI coding agents). I do not work directly inside individual harnesses anymore. Every coding thread runs through T3 Code across isolated Git worktrees (separate branch checkouts), and I also trigger runs remotely from Claude Duet or Grok Bot.',
+    body: 'T3 Code is my ADE (Agentic Development Environment, a workspace for coordinating AI coding agents). I do not work directly inside individual harnesses anymore. Every coding thread runs through T3 Code across isolated Git worktrees (separate branch checkouts), and I also trigger runs remotely from Grok Bot.',
     pros: [
         'One place to orchestrate Claude Code, Codex, and Antigravity side by side',
         'Parallel threads, isolated Git worktrees, and cross-provider delegation keep big tasks clean',
-        'Connects with personal agents like Duet and Grok Bot so I can kick off work from anywhere'
+        'Connects with Grok Bot so I can kick off work from anywhere'
     ],
     cons: [
         'Heavier than opening a single CLI when I only want a tiny one-line edit'
@@ -331,25 +331,6 @@ export const harnessHonorableMentions: MentionItem[] = [];
 export const personalAgentRankings: RankItem[] = [
     {
         rank: '01',
-        name: 'Claude Duet',
-        icon: siClaude,
-        tags: [
-            { label: 'workhorse', tone: 'violet' },
-            { label: 'T3 orchestration', tone: 'emerald' },
-            { label: 'artifacts', tone: 'sky' }
-        ],
-        body: 'My main personal agent and daily workhorse. Duet integrates tightly with Claude projects and artifacts (reusable plans, docs, and outputs) so finished artifacts feed straight into new chats and work. I use it heavily to kick off threads in T3 Code, react to system events for automated software-factory workflows, and handle occasional personal tasks.',
-        pros: [
-            'Tight integration with Claude projects and artifacts keeps context reusable across chats',
-            'Best driver for kicking off T3 Code runs and reacting to system events',
-            'Fits naturally into the rest of the Claude ecosystem I already rely on'
-        ],
-        cons: [
-            'I use it less than Grok Bot for everyday personal errands and social workflows'
-        ]
-    },
-    {
-        rank: '02',
         name: 'Grok Bot',
         icon: siGrok,
         viewBox: '0 0 5 7',
@@ -361,11 +342,8 @@ export const personalAgentRankings: RankItem[] = [
         body: 'My personal agent for X and everyday tasks. Grok Bot handles my X bookmark management, content management, and post notifications, and I also use it to send tasks off to T3 Code.',
         pros: [
             'Handles X bookmarks, content workflows, and post notifications well',
-            'More useful than Duet for general personal tasks and quick updates',
+            'Useful for general personal tasks and quick updates',
             'Can dispatch coding work to T3 Code when needed'
-        ],
-        cons: [
-            'Duet is still my primary driver for T3 Code orchestration and artifact-heavy project work'
         ]
     }
 ];
