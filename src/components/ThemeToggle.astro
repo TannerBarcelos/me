@@ -1,5 +1,8 @@
-<button type="button" class="theme-toggle-trigger flex items-center justify-center text-muted hover:text-main" aria-label="Toggle color scheme" title="Toggle light / dark">
+{/* The name is the next action. CSS picks it from the theme class, so it stays right across page swaps and system changes. */}
+<button type="button" class="theme-toggle-trigger flex h-11 w-11 -mr-3 items-center justify-center text-muted hover:text-main">
+    <span class="sr-only dark:hidden">Switch to dark mode</span>
+    <span class="sr-only hidden dark:block">Switch to light mode</span>
     <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 1.5a6.5 6.5 0 1 1 0 13z" />
+        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 1.5a6.5 6.5 0 1 1 0 13z"></path>
     </svg>
 </button>

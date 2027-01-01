@@ -110,6 +110,9 @@
     .text-link {
         @apply inline-flex min-h-11 min-w-11 items-center gap-1 text-sm text-accent underline-offset-4 hover:underline;
     }
+    .text-link-quiet {
+        @apply text-muted hover:text-accent;
+    }
     .button {
         @apply inline-flex min-h-11 items-center justify-center gap-1.5 border px-5 py-2 text-sm font-medium;
     }
@@ -462,8 +465,14 @@
     transform: rotate(225deg);
 }
 
+.dark .theme-toggle-trigger svg {
+    transform: rotate(180deg);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .text-link,
+    .nav-link,
+    .theme-toggle-trigger,
     .code-copy {
         transition:
             color var(--motion-color),
@@ -496,33 +505,16 @@
     .destination span {
         transition: transform var(--motion-transform);
     }
-    .theme-toggle-trigger svg {
-        transform: rotate(0deg);
-    }
-    .dark .theme-toggle-trigger svg {
-        transform: rotate(180deg);
-    }
     .destination span {
         display: inline-block;
     }
     .read-preview:is(:hover, :focus-visible) .destination span {
         transform: translate(2px, -2px);
     }
-    .menu-toggle[aria-expanded='true'] + .menu {
-        animation: open-menu 150ms ease-out;
-    }
-    @keyframes open-menu {
-        from {
-            transform: translateY(-5px);
-        }
-    }
 }
 @media (prefers-reduced-motion: no-preference) {
     .reads-browse-filters summary::after {
         transition: transform 150ms;
-    }
-    .nav-marker {
-        view-transition-name: active-nav;
     }
     .project-title,
     .project-detail h1 {

@@ -1,4 +1,5 @@
 ---
+import NavLink from './NavLink.astro';
 import siteConfig from '../data/site-config';
 
 export type Props = {
@@ -6,54 +7,23 @@ export type Props = {
 };
 
 const { contentMaxWidthClass } = Astro.props;
-const socialLinks = siteConfig.socialLinks || [];
-const navLinks = siteConfig.footerNavLinks || [];
+const links = [...(siteConfig.footerNavLinks ?? []), ...(siteConfig.socialLinks ?? []).map((link) => ({ ...link, newTab: true }))];
 ---
 
-<footer
-    class:list={[
-        'w-full mx-auto py-6 sm:py-8 border-t border-main page-section',
-        contentMaxWidthClass
-    ]}
->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-        {/* Left: nav + social */}
-        <div class="grid grid-cols-3 gap-x-4 sm:flex sm:flex-wrap sm:items-center">
+<footer class:list={['page-section w-full mx-auto border-t border-main py-6 sm:py-8', contentMaxWidthClass]}>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div class="grid grid-cols-3 gap-x-4 sm:flex sm:flex-wrap sm:gap-x-5">
             {
-                navLinks.map((link) => (
-                    <a
-                        class="inline-flex items-center gap-1 min-h-11 font-mono text-xs text-muted hover:text-accent hover:underline"
-                        href={link.href}
-                        target={link.newTab ? '_blank' : undefined}
-                        rel={link.newTab ? 'noopener noreferrer' : undefined}
-                    >
+                links.map((link) => (
+                    <NavLink class="text-link text-link-quiet" href={link.href} newTab={link.newTab}>
                         {link.text}
-                        {link.newTab && (
-                            <>
-                                {' '}
-                                <span aria-hidden="true">&#8599;</span>
-                            </>
-                        )}
-                    </a>
-                ))
-            }
-            {
-                socialLinks.map((link) => (
-                    <a
-                        class="inline-flex items-center gap-1 min-h-11 font-mono text-xs text-muted hover:text-accent hover:underline"
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {link.text} <span aria-hidden="true">&#8599;</span>
-                    </a>
+                    </NavLink>
                 ))
             }
         </div>
-
-        {/* Right: copyright */}
-        <p class="font-mono text-xs text-muted shrink-0">
-            &copy; {new Date().getFullYear()} Tanner Barcelos
-        </p>
+        <p class="shrink-0 font-mono text-xs text-muted">&copy; {new Date().getFullYear()} Tanner Barcelos</p>
     </div>
+    <p class="mt-3 max-w-prose text-sm/6 text-muted">
+        This site supports WebMCP. With a compatible browser and AI assistant, try asking “What did Tanner build at Visa?”
+    </p>
 </footer>

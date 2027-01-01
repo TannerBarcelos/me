@@ -42,10 +42,6 @@ const siteConfig: SiteConfig = {
     description: 'My personal website and blog',
     headerNavLinks: [
         {
-            text: 'Home',
-            href: '/'
-        },
-        {
             text: 'Projects',
             href: '/projects/'
         },
@@ -60,6 +56,10 @@ const siteConfig: SiteConfig = {
         {
             text: 'About',
             href: '/about/'
+        },
+        {
+            text: 'Contact',
+            href: '/contact/'
         },
         {
             text: 'Blog',

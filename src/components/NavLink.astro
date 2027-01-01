@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Props = HTMLAttributes<'a'>;
+type Props = HTMLAttributes<'a'> & { newTab?: boolean };
 
-const { href, class: className, ...props } = Astro.props;
+const { href, class: className, newTab = false, ...props } = Astro.props;
 
 const { pathname } = Astro.url;
 const pathNorm = pathname.replace(/\/$/, '') || '/';
@@ -35,14 +35,19 @@ if (isExternal) {
 } else {
     isActive = pathNorm === hrefNorm || pathNorm.startsWith(`${hrefNorm}/`);
 }
+/** `page` marks the linked page itself. Detail, lane, shelf and topic pages are a `location` inside its section. */
+const current = isActive ? (pathNorm === hrefNorm ? 'page' : 'location') : undefined;
 ---
 
 <a
     class={className}
     href={href}
-    aria-current={isActive ? 'page' : undefined}
+    aria-current={current}
+    target={newTab ? '_blank' : undefined}
+    rel={newTab ? 'noopener noreferrer' : undefined}
     {...props}
 >
     <slot />
-    {isActive && <span class="nav-marker" aria-hidden="true"></span>}
+    {newTab && <span aria-hidden="true">↗</span>}
+    {newTab && <span class="sr-only">(opens in new tab)</span>}
 </a>
