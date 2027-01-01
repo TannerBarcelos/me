@@ -19,7 +19,6 @@ Without credentials the build loads [`src/content/projects/*.md`](src/content/pr
 
 - **Notion:** the integration only needs to read content. Add it to the Site Projects database under the database's connections.
 - **Cloudflare Pages:** add both under _Settings → Variables and Secrets_, with the token encrypted. Set them for Preview too if preview deploys should read Notion.
-- **Netlify** (while it still serves the live site): set the same two variables there, or it keeps building from markdown.
 - **Local:** export them in your shell. The loader does not read `.env` files.
 
 Editing Notion does not deploy anything by itself. Trigger a new build (for example with a deploy hook) to publish changes.
@@ -38,7 +37,7 @@ The markdown files are the fallback only. They do not sync from Notion, so they 
 
 ## Cloudflare Pages
 
-> **The live site is still served by Netlify** and stays there until DNS is cut over. The config in this repo does not create a Cloudflare Pages project or change DNS.
+Cloudflare Pages builds and serves the live site. Every push to `main` deploys.
 
 ### Build settings
 
@@ -53,15 +52,17 @@ Cloudflare Pages also honors a `NODE_VERSION` environment variable. If you set o
 
 ### Project name
 
-[`wrangler.toml`](wrangler.toml) sets `name = "tannerbarcelos"`. Name the Pages project `tannerbarcelos` when you create it, or update `name` to match the project. Once Pages reads this file, it is the source of truth for the settings it defines, and those can no longer be edited in the dashboard.
+[`wrangler.toml`](wrangler.toml) sets `name = "tannerbarcelos"`, which must match the Pages project. This file is the source of truth for the settings it defines, so those cannot be edited in the dashboard.
 
 ### Redirects
 
-[`public/_redirects`](public/_redirects) holds the 301s. Cloudflare Pages applies them even where a page exists at the same path. Netlify serves the existing page instead, so the in-page meta-refresh redirects stay while the site is on Netlify. If you add a read format or change the default shelf, update the `/reads/kind/` rules too.
+[`public/_redirects`](public/_redirects) is the only place for redirects from old addresses. Cloudflare Pages applies them even where a page exists at the same path. If you change the default shelf, update the `/reads/kind/` rules too.
+
+`/reads/` and `/reads/<slug>/` are pages that redirect in the browser, because their target depends on the query string or on the read.
 
 ### Manual deploy (optional)
 
-Once the Pages project exists, you can also deploy from your machine:
+You can also deploy from your machine:
 
 ```sh
 npm run build
