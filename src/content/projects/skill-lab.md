@@ -17,43 +17,43 @@ Skill Lab will show whether a skill for an AI coding agent actually helps. Nothi
 <marker id="sl-loop-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="rgb(var(--color-accent))" stroke="none" /></marker>
 </defs>
 <g opacity="0.55">
-<rect x="2" y="2" width="156" height="90" />
-<rect x="202" y="2" width="156" height="90" />
-<rect x="202" y="140" width="156" height="90" />
-<rect x="202" y="278" width="156" height="90" />
-<rect x="2" y="278" width="156" height="90" />
-<rect x="2" y="140" width="156" height="90" />
+<rect x="2" y="2" width="128" height="90" />
+<rect x="230" y="2" width="128" height="90" />
+<rect x="230" y="140" width="128" height="90" />
+<rect x="230" y="278" width="128" height="90" />
+<rect x="2" y="278" width="128" height="90" />
+<rect x="2" y="140" width="128" height="90" />
 </g>
 <g>
-<path d="M160 47H198" marker-end="url(#sl-loop-arrow)" />
-<path d="M280 94V136" marker-end="url(#sl-loop-arrow)" />
-<path d="M280 232V274" marker-end="url(#sl-loop-arrow)" />
-<path d="M200 323H162" marker-end="url(#sl-loop-arrow)" />
-<path d="M80 276V234" marker-end="url(#sl-loop-arrow)" />
-<path d="M80 138V96" marker-end="url(#sl-loop-arrow)" />
+<path d="M132 47H226" marker-end="url(#sl-loop-arrow)" />
+<path d="M294 94V136" marker-end="url(#sl-loop-arrow)" />
+<path d="M294 232V274" marker-end="url(#sl-loop-arrow)" />
+<path d="M228 323H134" marker-end="url(#sl-loop-arrow)" />
+<path d="M66 276V234" marker-end="url(#sl-loop-arrow)" />
+<path d="M66 138V96" marker-end="url(#sl-loop-arrow)" />
 </g>
-<path d="M160 185H198" stroke="rgb(var(--color-accent))" stroke-dasharray="4 3" marker-end="url(#sl-loop-accent)" />
+<path d="M132 185H226" stroke="rgb(var(--color-accent))" stroke-dasharray="4 3" marker-end="url(#sl-loop-accent)" />
 <g fill="currentColor" stroke="none" text-anchor="middle" font-size="15" font-weight="500">
-<text x="80" y="30">Build</text>
-<text x="280" y="30">Experiment</text>
-<text x="280" y="168">Evaluate</text>
-<text x="280" y="306">Score</text>
-<text x="80" y="306">Promote</text>
-<text x="80" y="168">Track</text>
+<text x="66" y="30">Build</text>
+<text x="294" y="30">Experiment</text>
+<text x="294" y="168">Evaluate</text>
+<text x="294" y="306">Score</text>
+<text x="66" y="306">Promote</text>
+<text x="66" y="168">Track</text>
 </g>
 <g fill="currentColor" stroke="none" text-anchor="middle" font-size="12" opacity="0.78">
-<text x="80" y="52">Write or import</text>
-<text x="80" y="68">a numbered version</text>
-<text x="280" y="52">Run each task</text>
-<text x="280" y="68">three ways</text>
-<text x="280" y="190">Code checks first,</text>
-<text x="280" y="206">then an AI judge</text>
-<text x="280" y="328">Fixed benchmark</text>
-<text x="280" y="344">on one score card</text>
-<text x="80" y="328">Mark the best</text>
-<text x="80" y="344">version to use</text>
-<text x="80" y="190">Record daily</text>
-<text x="80" y="206">sessions</text>
+<text x="66" y="52">Write or import</text>
+<text x="66" y="68">a numbered version</text>
+<text x="294" y="52">Run each task</text>
+<text x="294" y="68">three ways</text>
+<text x="294" y="190">Code checks first,</text>
+<text x="294" y="206">then an AI judge</text>
+<text x="294" y="328">Fixed benchmark</text>
+<text x="294" y="344">on one score card</text>
+<text x="66" y="328">Mark the best</text>
+<text x="66" y="344">version to use</text>
+<text x="66" y="190">Record daily</text>
+<text x="66" y="206">sessions</text>
 </g>
 <g fill="rgb(var(--color-accent))" stroke="none" text-anchor="middle" font-size="12">
 <text x="180" y="176">failures</text>
@@ -106,40 +106,52 @@ An **eval** is an automated test for an AI agent. It runs a task, checks the res
 
 Each lab run happens in a **sandbox**: a Docker sandbox on your device. A skill can contain scripts, so the sandbox is locked down. It holds none of your secrets and has no open internet access. It is deleted after the run.
 
-<svg viewBox="0 0 360 448" role="img" aria-labelledby="skill-lab-eval-title" style="display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto;" fill="none" stroke="currentColor" stroke-width="1.25">
-<title id="skill-lab-eval-title">One eval. A coding task starts from the same repo copy in a Docker sandbox and runs three ways: with no skill, with a one-line prompt, and with the skill. Each run is checked by code first and an AI judge second, then repeated. The score card compares the skill with the one-line prompt.</title>
+<svg viewBox="0 0 360 372" role="img" aria-labelledby="skill-lab-eval-title" style="display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto;" fill="none" stroke="currentColor" stroke-width="1.25">
+<title id="skill-lab-eval-title">One eval. A coding task starts from the same repo copy in a Docker sandbox and runs three ways in parallel: with no skill, with a one-line prompt, and with the skill. Each run is checked by code first and an AI judge second, then repeated. The score card compares the skill with the one-line prompt.</title>
 <defs>
 <marker id="sl-eval-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="currentColor" stroke="none" /></marker>
 </defs>
 <g opacity="0.55">
-<rect x="20" y="2" width="320" height="70" />
-<rect x="20" y="96" width="320" height="52" />
-<rect x="20" y="156" width="320" height="52" />
-<rect x="20" y="292" width="320" height="80" />
-<rect x="20" y="396" width="320" height="50" />
+<rect x="20" y="2" width="320" height="62" />
+<rect x="8" y="100" width="108" height="88" />
+<rect x="126" y="100" width="108" height="88" />
+<rect x="20" y="224" width="320" height="72" />
+<rect x="20" y="320" width="320" height="50" />
 </g>
-<rect x="20" y="216" width="320" height="52" stroke="rgb(var(--color-accent))" />
+<rect x="244" y="100" width="108" height="88" stroke="rgb(var(--color-accent))" />
 <g>
-<path d="M180 74V92" marker-end="url(#sl-eval-arrow)" />
-<path d="M180 270V288" marker-end="url(#sl-eval-arrow)" />
-<path d="M180 374V392" marker-end="url(#sl-eval-arrow)" />
+<path d="M180 64V78" />
+<path d="M62 78H298" />
+<path d="M62 78V96" marker-end="url(#sl-eval-arrow)" />
+<path d="M180 78V96" marker-end="url(#sl-eval-arrow)" />
+<path d="M298 78V96" marker-end="url(#sl-eval-arrow)" />
+<path d="M62 188V202" />
+<path d="M180 188V202" />
+<path d="M298 188V202" />
+<path d="M62 202H298" />
+<path d="M180 202V220" marker-end="url(#sl-eval-arrow)" />
+<path d="M180 296V316" marker-end="url(#sl-eval-arrow)" />
 </g>
 <g fill="currentColor" stroke="none" text-anchor="middle" font-size="15" font-weight="500">
-<text x="180" y="30">One coding task</text>
-<text x="180" y="118">No skill</text>
-<text x="180" y="178">One-line prompt</text>
-<text x="180" y="238">The skill</text>
-<text x="180" y="318">Check each run</text>
-<text x="180" y="418">Score card</text>
+<text x="180" y="28">One coding task</text>
+<text x="62" y="128">No skill</text>
+<text x="180" y="122">One-line</text>
+<text x="180" y="140">prompt</text>
+<text x="298" y="128">The skill</text>
+<text x="180" y="250">Check each run</text>
+<text x="180" y="342">Score card</text>
 </g>
 <g fill="currentColor" stroke="none" text-anchor="middle" font-size="12" opacity="0.78">
-<text x="180" y="52">Same repo copy, Docker sandbox</text>
-<text x="180" y="136">The agent works alone</text>
-<text x="180" y="196">One sentence of advice</text>
-<text x="180" y="256">The full skill folder</text>
-<text x="180" y="340">Code checks first, then an AI judge</text>
-<text x="180" y="356">Repeat the task many times</text>
-<text x="180" y="436">Pass rate, cost and time vs one-line prompt</text>
+<text x="180" y="48">Same repo copy, Docker sandbox</text>
+<text x="62" y="152">Agent works</text>
+<text x="62" y="168">alone</text>
+<text x="180" y="160">One sentence</text>
+<text x="180" y="176">of advice</text>
+<text x="298" y="152">Full skill</text>
+<text x="298" y="168">folder</text>
+<text x="180" y="272">Code checks first, then an AI judge</text>
+<text x="180" y="288">Repeat the task many times</text>
+<text x="180" y="360">Pass rate, cost and time vs one-line prompt</text>
 </g>
 </svg>
 
