@@ -26,7 +26,7 @@ const seoSchema = z.object({
 
 /** Structured profile data for the About page (pages/about.md only). Inline markdown is allowed in text fields. */
 const aboutSchema = z.object({
-    /** One-sentence headline shown as the page h1. */
+    /** One-sentence headline under the name on the homepage, also sent to WebMCP. */
     headline: z.string(),
     /** Intro paragraphs (markdown). */
     intro: z.array(z.string()).min(1),
@@ -118,7 +118,7 @@ const reads = defineCollection({
         /** Free-form facets for browsing at scale */
         topics: z.array(z.string()).default([]),
         description: z.string().optional(),
-        /** Leisure (or any) progress chip on the shelf — optional. */
+        /** Progress shown beside the format on the shelf. Optional: `readingNow` already shows “Reading”. */
         readProgress: readProgressSchema.optional(),
         /** Show on homepage under “what I’m reading”. */
         readingNow: z.boolean().default(false),

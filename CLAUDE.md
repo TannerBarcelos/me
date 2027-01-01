@@ -4,17 +4,26 @@ Personal site (Astro): projects, reads, pages.
 
 ## UI: sharp badge / status language
 
-Categorical tags (project **status**, read **kind**, secondary **topic** chips on reads) use a **sharp-edged** system—not rounded pills.
+Categorical tags (project **status**, read **kind**, Stack tags) use a **sharp-edged** system—not rounded pills.
 
 **Pattern** (match existing implementations before inventing new styles):
 
-- **Typography:** `font-mono text-xs` (topic row may use `text-[0.65rem]` + uppercase for topics only).
-- **Box:** `px-1.5 py-0.5 leading-tight` — **no `rounded` / `rounded-*`** on these chips.
+- **Structure:** the shared `.badge` class in [`src/styles/global.css`](src/styles/global.css) (mono, `text-xs`, tight padding, **no `rounded` / `rounded-*`**).
 - **Look:** `border` + low-opacity background + semantic `text-*` / `border-*`, with **dark:** variants mirroring project tags (see [`src/data/project-tags.ts`](src/data/project-tags.ts)).
-- **Read formats** (book, article, …): use [`src/data/read-kinds.ts`](src/data/read-kinds.ts) — same structural classes as project statuses, distinct hue per kind.
-- **Browse / filter links** on reads ([`src/components/ReadsBrowseStrip.astro`](src/components/ReadsBrowseStrip.astro)): same sharp treatment (`leading-tight`, no rounded) for consistency.
+- **Read formats** (book, article, …): use [`src/data/read-kinds.ts`](src/data/read-kinds.ts), one hue per kind.
+- **Filter and tab links** ([`src/components/ReadsBrowseStrip.astro`](src/components/ReadsBrowseStrip.astro), shelf and project lane tabs): the shared `.filter` class, same sharp treatment with a 44px target.
 
-When adding a new badge type, **copy the pattern from `projectTagConfig` or `kindBadgeConfig`** (border width/fractions, bg opacity, dark mode) instead of introducing `rounded`, soft fills, or ad-hoc Tailwind.
+When adding a new badge type, **copy the colors from `projectTagConfig` or `kindBadgeConfig`** (border width/fractions, bg opacity, dark mode) instead of introducing `rounded`, soft fills, or ad-hoc Tailwind.
+
+## UI: shared page styles
+
+Spacing, type and motion live in [`src/styles/global.css`](src/styles/global.css). Reuse these before adding utilities to a page:
+
+- **Tokens:** `--space-section`, `--space-row`, `--space-row-spacious`, `--motion-color`, `--motion-transform`, `--press-scale`.
+- **Page:** `.page`, `.page-section`, `.page-title`, `.page-intro`, `.section-title`, `.columns`. Inner pages start with [`src/components/Header.astro`](src/components/Header.astro).
+- **Entries:** `.entry`, `.entry-title`, `.entry-description`, `.entry-meta`, `.project-row`, `.reading-row`, `.link-row`.
+- **Links and controls:** `.text-link`, `.button` (through `Button.astro`), `.filter`, `.disclosure`. Links that open a new tab use `newTab` on `NavLink` or `Button`.
+- **Motion:** feedback only (color, button press, chevrons, arrows). No entrance, scroll or page-change animation.
 
 ## Content collections
 

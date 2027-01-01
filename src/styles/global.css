@@ -544,71 +544,20 @@
         }
     }
 }
-@media (prefers-reduced-motion: no-preference) {
-    @keyframes vt-in {
-        from {
-            opacity: 0;
-        }
-    }
-    @keyframes vt-out {
-        to {
-            opacity: 0;
-        }
-    }
-    ::view-transition-group(*) {
-        animation-duration: 200ms;
-        animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-    }
-    ::view-transition-new(*) {
-        animation: none;
-        mix-blend-mode: normal;
-    }
-    ::view-transition-old(*) {
-        display: none;
-        animation: none;
-    }
-    ::view-transition-old(root),
-    ::view-transition-old(*):only-child {
-        display: block;
-        animation: 140ms ease-out both vt-out;
-    }
-    ::view-transition-new(root),
-    ::view-transition-new(*):only-child {
-        animation: 160ms ease-out both vt-in;
-    }
-    @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-        @keyframes draw-rule {
-            from {
-                transform: scaleX(0);
-            }
-            to {
-                transform: scaleX(1);
-            }
-        }
-        .project-detail::before {
-            content: '';
-            position: fixed;
-            inset: 0 0 auto;
-            height: 2px;
-            z-index: 3;
-            background: rgb(var(--color-accent));
-            transform-origin: left;
-            animation: draw-rule linear both;
-            animation-timeline: scroll(root);
-        }
-    }
+/* Page changes are immediate. ClientRouter still uses view transitions, so switch off the browser's default fade. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation: none;
+}
+::view-transition-old(*) {
+    display: none;
 }
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
-    *::after,
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
+    *::after {
         animation: none !important;
         transition: none !important;
-    }
-    ::view-transition-old(*) {
-        display: none;
     }
 }
