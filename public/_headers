@@ -1,0 +1,25 @@
+# Cloudflare Pages response headers. Every matching rule applies, and repeated headers are joined
+# with a comma, so a rule that sets its own Cache-Control first removes the earlier one with "!".
+
+# Pages: reused for five minutes, then refreshed in the background. A prefetched page opens without another request.
+/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# Files that keep their name when they change.
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Files whose address changes with their content. Last, so they win over the rules above.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/stack-icons.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/cms/projects/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

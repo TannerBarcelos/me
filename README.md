@@ -60,6 +60,10 @@ Cloudflare Pages also honors a `NODE_VERSION` environment variable. If you set o
 
 `/reads/` and `/reads/<slug>/` are pages that redirect in the browser, because their target depends on the query string or on the read.
 
+### Cache headers
+
+[`public/_headers`](public/_headers) sets how long browsers keep each file. Pages are reused for five minutes, so a change can take that long to reach someone who just visited. Files whose address changes with their content are kept for a year. To test the rules locally, run `npm run build`, then `npx wrangler pages dev`.
+
 ### Manual deploy (optional)
 
 You can also deploy from your machine:
