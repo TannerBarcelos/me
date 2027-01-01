@@ -2,6 +2,7 @@
 import type { GetStaticPathsOptions, Page } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Header from '../../../../components/Header.astro';
 import Pagination from '../../../../components/Pagination.astro';
 import ProjectPreview from '../../../../components/ProjectPreview.astro';
 import ProjectsLanePanel from '../../../../components/ProjectsLanePanel.astro';
@@ -28,12 +29,7 @@ const lane = parseProjectLaneFromParam(Astro.params.lane);
 
 <BaseLayout title="Projects" description="A selection of things I've built" showHeader={false}>
     <div class="page">
-        <p class="eyebrow">
-            projects
-        </p>
-        <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main mb-7 sm:mb-9">
-            Things I've built
-        </h1>
+        <Header title="Projects" />
 
         <ProjectsLaneToggle currentLane={lane} count={count}>
             <ProjectsLanePanel lane={lane}>

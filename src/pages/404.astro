@@ -1,17 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Header from '../components/Header.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you were looking for doesn't exist." showHeader={false}>
     <article class="page">
-        <header class="mb-8 sm:mb-10">
-            <p class="eyebrow">
-                404
-            </p>
-            <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">Page not found</h1>
-        </header>
-        <p class="text-main/85 leading-relaxed mb-10">There's nothing at this address. It may have moved, or the link may be mistyped.</p>
-        <Button href="/">Back to home</Button>
+        <Header title="Page not found">
+            <p slot="nav" class="eyebrow">404</p>
+            <p slot="intro">There's nothing at this address. It may have moved, or the link may be mistyped.</p>
+            <div class="mt-4 sm:mt-6">
+                <Button href="/">Back to home</Button>
+            </div>
+        </Header>
     </article>
 </BaseLayout>

@@ -1,5 +1,5 @@
 ---
-title: About
+title: About me
 seo:
   description: Senior software engineer at Visa building AI products, self-serve web apps, and native Apple apps.
 about:

@@ -8,15 +8,12 @@ type Props = ButtonProps | AnchorProps;
 
 const { href, class: className, variant = 'primary', ...rest } = Astro.props;
 
-const base =
-    'inline-flex items-center justify-center font-mono text-sm min-h-11 px-5 py-2 border';
 const variants = {
-    primary:
-        '[background:rgb(var(--color-text-main))] [color:rgb(var(--color-bg-main))] [border-color:rgb(var(--color-text-main))] hover:[background:rgb(var(--color-accent))]',
-    ghost: 'border-main text-main hover:border-accent hover:bg-muted'
+    primary: 'button-primary',
+    ghost: 'button-ghost'
 };
 
-const buttonClasses = `${base} ${variants[variant as keyof typeof variants] ?? variants.primary}`;
+const buttonClasses = `button ${variants[variant as keyof typeof variants] ?? variants.primary}`;
 ---
 
 {

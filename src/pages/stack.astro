@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
 import SimpleIcon from '../components/SimpleIcon.astro';
 import {
     software,
@@ -39,19 +40,14 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
 
 <BaseLayout title={title} {description} showHeader={false}>
     <article class="page">
-        <header class="mb-7 sm:mb-9">
-            <p class="eyebrow">
-                stack / tools / rankings
-            </p>
-            <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">{title}</h1>
-            <p class="mt-5 max-w-[43.2em] text-sm text-muted leading-relaxed">
-                <span class="font-mono text-main">Disclaimer.</span>{' '}
-                Rankings here are my personal opinions, not universal truth or a benchmark table. I still review every change that goes to
-                production. Models speed up exploration, but they do not replace ownership.
-            </p>
-        </header>
+        <Header title={title}>
+            <Fragment slot="intro">
+                Rankings here are my personal opinions, not universal truth or a benchmark table. I still review every change that goes to production.
+                Models speed up exploration, but they do not replace ownership.
+            </Fragment>
+        </Header>
 
-        <section class="mb-12">
+        <section class="page-section">
             <div class="section-title"><h2>Models</h2></div>
             <ol>
                 {modelRankings.map(item => (
@@ -82,7 +78,7 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
             </ol>
         </section>
 
-        <section class="mb-12">
+        <section class="page-section">
             <div class="section-title"><h2>ADE</h2></div>
             <div class="py-5 border-b border-main grid gap-3 md:grid-cols-[30%_1fr] md:gap-7">
                 <div>
@@ -143,7 +139,7 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
             </div>
         </section>
 
-        <section class="mb-12">
+        <section class="page-section">
             <div class="section-title"><h2>Personal agents</h2></div>
             <ol>
                 {personalAgentRankings.map(item => (
@@ -174,7 +170,7 @@ function tagClasses(tone: RankItem['tags'][number]['tone']) {
             </ol>
         </section>
 
-        <section>
+        <section class="page-section">
             <div class="section-title"><h2>Tech stack</h2></div>
             {software.map(block => (
                 <section class="grid md:grid-cols-[30%_1fr] gap-4 md:gap-7 py-6 border-b border-main">

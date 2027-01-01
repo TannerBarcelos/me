@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
 import { READ_SHELVES, readShelfTabLabel, type ReadShelf } from '../../../data/read-shelves';
 import { loadReadsBrowseData } from '../../../utils/reads-browse';
 import { readsShelfPath, withReadsBrowseQuery } from '../../../utils/reads-links';
@@ -11,7 +12,7 @@ export function getStaticPaths() {
 const shelf = Astro.params.shelf as ReadShelf;
 const { topics } = await loadReadsBrowseData({ shelf });
 const shelfLabel = readShelfTabLabel[shelf];
-const pageTitle = `Topics · ${shelfLabel}`;
+const pageTitle = `${shelfLabel} topics`;
 ---
 
 <BaseLayout
@@ -20,22 +21,11 @@ const pageTitle = `Topics · ${shelfLabel}`;
     showHeader={false}
 >
     <div class="page">
-        <a
-            href={readsShelfPath(shelf)}
-            class="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-main min-h-11 mb-4"
-        >
-            ← Bookshelf
-        </a>
-        <p class="eyebrow">
-            topics / {shelf}
-        </p>
-        <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main mb-3">{pageTitle}</h1>
-        <p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl mb-12">
-            Only tags that appear on your <span class="text-main">{shelfLabel}</span> shelf — nothing pulled in from the
-            other tab.
-        </p>
+        <Header title={pageTitle}>
+            <a slot="nav" class="text-link" href={readsShelfPath(shelf)}>← Bookshelf</a>
+        </Header>
 
-        <ul class="divide-y divide-main/10 border-t border-main/10">
+        <ul class="page-section divide-y divide-main/10 border-t border-main/10">
             {
                 topics.map((t) => (
                     <li>

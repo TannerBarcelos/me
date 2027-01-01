@@ -1,4 +1,23 @@
 ---
-// Header is now minimal — used for inner pages with a page title
-// The site identity lives in Nav.astro
+/** Shared heading for every inner page. The homepage uses `Hero.astro`. */
+type Props = { title: string };
+
+const { title } = Astro.props;
 ---
+
+<header>
+    {/* Above the title: a back link, or the error code on the 404 page. */}
+    <slot name="nav" />
+    <h1 class="page-title">{title}</h1>
+    {/* Dates, badges. */}
+    <slot name="meta" />
+    {
+        Astro.slots.has('intro') && (
+            <div class="page-intro">
+                <slot name="intro" />
+            </div>
+        )
+    }
+    {/* Anything that belongs to the heading but is neither: links, technologies, facts. */}
+    <slot />
+</header>

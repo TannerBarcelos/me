@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
 import BookshelfShelfPanel from '../../../components/BookshelfShelfPanel.astro';
 import BookshelfShelfToggle from '../../../components/BookshelfShelfToggle.astro';
 import ReadPreview from '../../../components/ReadPreview.astro';
@@ -25,12 +26,7 @@ const reads = (await getCollection('reads'))
     showHeader={false}
 >
     <div class="page">
-        <p class="eyebrow">
-            bookshelf
-        </p>
-        <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main mb-6 sm:mb-8">
-            What I'm reading
-        </h1>
+        <Header title="Bookshelf" />
 
         <BookshelfShelfToggle pathname={Astro.url.pathname}>
             <BookshelfShelfPanel shelf={shelf}>

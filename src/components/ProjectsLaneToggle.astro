@@ -10,7 +10,7 @@ const { currentLane, count } = Astro.props;
 ---
 
 <div class="projects-lane-toggle">
-    <nav class="mb-8" aria-label="Project lanes">
+    <nav class="mt-6 mb-8" aria-label="Project lanes">
         <div class="flex flex-wrap gap-2">
             <a class="filter" href="/projects/" aria-current={!currentLane ? 'page' : undefined}>All Projects ({count})</a>
             {

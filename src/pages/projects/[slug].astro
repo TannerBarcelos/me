@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import { activeProjects, sortItemsByDateDesc } from '../../utils/data-utils';
 import { projectBadges } from '../../data/project-tags';
@@ -29,36 +30,21 @@ type Props = {
 const { project, prevProject, nextProject } = Astro.props;
 const { title, description, seo, publishDate, github, liveUrl, technologies } = project.data;
 const { Content } = await render(project);
-const year = publishDate.getFullYear();
-
-const tagBadges = projectBadges(project.data);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description ?? description} image={seo?.image} pageType="article" showHeader={false}>
     <article class="page project-detail" style={`--title: project-${project.id}`}>
-        <header class="mb-7 sm:mb-9">
-            <p class="eyebrow">
-                {year}
-            </p>
-            <div class="flex items-start gap-4 flex-wrap mb-4">
-                <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-tight">
-                    {title}
-                </h1>
-                <div class="flex flex-wrap items-center gap-1.5 self-start mt-1.5 sm:mt-2.5">
-                    {
-                        tagBadges.map((t) => (
-                            <span class:list={['font-mono text-xs px-1.5 py-0.5 leading-tight', t.classes]}>
-                                {t.label}
-                            </span>
-                        ))
-                    }
-                </div>
+        <Header title={title}>
+            <a slot="nav" class="text-link" href="/projects/">← Projects</a>
+            <div slot="meta" class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getFullYear()}</span>
+                {projectBadges(project.data).map((tag) => <span class:list={['badge', tag.classes]}>{tag.label}</span>)}
             </div>
-            {description && <p class="mt-2 text-lg text-muted leading-relaxed max-w-xl">{description}</p>}
+            {description && <p slot="intro">{description}</p>}
             <ProjectMeta liveUrl={liveUrl} github={github} title={title} technologies={technologies} class="mt-4" />
-        </header>
+        </Header>
 
-        <div class="page-prose prose prose-dante sm:prose-lg">
+        <div class="page-section page-prose prose prose-dante sm:prose-lg">
             <Content />
         </div>
     </article>

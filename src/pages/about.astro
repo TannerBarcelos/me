@@ -2,6 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
 import Button from '../components/Button.astro';
 import siteConfig from '../data/site-config';
 import { projectBadges } from '../data/project-tags';
@@ -58,16 +59,10 @@ const inlineLink =
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} showHeader={false}>
     <article class="about page space-y-14 sm:space-y-16">
         {/* ── Intro ── */}
-        <header>
-            <p class="eyebrow">{title.toLowerCase()}</p>
-            <h1 class="font-sans text-3xl sm:text-5xl font-medium tracking-tight text-main leading-[1.12] max-w-3xl">
-                {about.headline}
-            </h1>
-            <div
-                class="prose prose-dante max-w-2xl mt-8 sm:mt-10 [&_p]:text-[1.05rem] sm:[&_p]:text-lg [&_p]:leading-[1.8] [&_p]:text-main/85"
-            >
+        <Header title={title}>
+            <Fragment slot="intro">
                 {about.intro.map((p) => <Fragment set:html={md(p)} />)}
-            </div>
+            </Fragment>
 
             {
                 about.facts.length > 0 && (
@@ -81,7 +76,7 @@ const inlineLink =
                     </dl>
                 )
             }
-        </header>
+        </Header>
 
         {/* ── Metrics ── */}
         {
