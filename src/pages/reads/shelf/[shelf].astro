@@ -7,36 +7,90 @@ import BookshelfShelfToggle from '../../../components/BookshelfShelfToggle.astro
 import ReadPreview from '../../../components/ReadPreview.astro';
 import ReadsBrowseStrip from '../../../components/ReadsBrowseStrip.astro';
 import { READ_SHELVES, type ReadShelf } from '../../../data/read-shelves';
-import { sortLeisureReads, sortReadsByAddedDesc } from '../../../utils/data-utils';
+import { sortReadsByAddedDesc } from '../../../utils/data-utils';
 import { kindsFromReads, topicsFromReads } from '../../../utils/reads-browse';
+import { readsShelfPath } from '../../../utils/reads-links';
 
 export function getStaticPaths() {
     return READ_SHELVES.map((shelf) => ({ params: { shelf } }));
 }
 
 const shelf = Astro.params.shelf as ReadShelf;
-const reads = (await getCollection('reads'))
-    .filter(read => read.data.shelf === shelf)
-    .sort(shelf === 'leisure' ? sortLeisureReads : sortReadsByAddedDesc);
+const isLeisure = shelf === 'leisure';
+const leisureDest = readsShelfPath('leisure');
+const reads = isLeisure
+    ? []
+    : (await getCollection('reads'))
+          .filter((read) => read.data.shelf === 'technical')
+          .sort(sortReadsByAddedDesc);
 ---
 
-<BaseLayout
-    title="Bookshelf"
-    description="Technical references and leisure reading in one place."
->
-    <div class="page">
-        <Header title="Bookshelf" />
+{
+    isLeisure ? (
+        <Fragment>
+            <Fragment set:html={'<!doctype html>'} />
+            <html lang="en">
+                <head>
+                    <meta charset="utf-8" />
+                    <meta name="robots" content="noindex" />
+                    <meta http-equiv="refresh" content={`0;url=${leisureDest}`} />
+                    <link rel="canonical" href={Astro.site ? new URL(leisureDest, Astro.site).href : leisureDest} />
+                    <title>Books</title>
+                    <script is:inline define:vars={{ dest: leisureDest }}>
+                        (function () {
+                            try {
+                                var u = new URL(window.location.href);
+                                var target = dest;
+                                var t = u.searchParams.get('topic');
+                                if (t && t.trim()) {
+                                    var q = new URLSearchParams();
+                                    q.set('topic', t.trim());
+                                    target += '?' + q.toString();
+                                }
+                                if (window.location.pathname + window.location.search + window.location.hash !== target) {
+                                    window.location.replace(target);
+                                }
+                            } catch (e) {}
+                        })();
+                    </script>
+                </head>
+                <body>
+                    <p><a href={leisureDest}>Continue to personal books</a></p>
+                </body>
+            </html>
+        </Fragment>
+    ) : (
+        <BaseLayout
+            title="Bookshelf"
+            description="Technical books, papers, and essays on software engineering, distributed systems, and AI."
+        >
+            <div class="page">
+                <Header title="Bookshelf">
+                    <p slot="intro">
+                        Technical books, papers, and essays. Looking for fiction and personal reading? See{' '}
+                        <a href="/life/books/">personal books</a>.
+                    </p>
+                </Header>
 
-        <BookshelfShelfToggle pathname={Astro.url.pathname}>
-            <BookshelfShelfPanel shelf={shelf}>
-                <ReadsBrowseStrip pathname={Astro.url.pathname} presentKinds={kindsFromReads(reads)} topics={topicsFromReads(reads)}
-                    active={{ type: 'all' }} shelf={shelf} />
-                <div data-bookshelf-read-list>
-                    {reads.length ? reads.map(read => <ReadPreview read={read} />) : (
-                        <p class="entry-description">Nothing on the {shelf} shelf yet.</p>
-                    )}
-                </div>
-            </BookshelfShelfPanel>
-        </BookshelfShelfToggle>
-    </div>
-</BaseLayout>
+                <BookshelfShelfToggle pathname={Astro.url.pathname} defaultShelf="technical">
+                    <BookshelfShelfPanel shelf="technical">
+                        <ReadsBrowseStrip
+                            pathname={Astro.url.pathname}
+                            presentKinds={kindsFromReads(reads)}
+                            topics={topicsFromReads(reads)}
+                            active={{ type: 'all' }}
+                            shelf="technical"
+                        />
+                        <div data-bookshelf-read-list>
+                            {reads.length ? (
+                                reads.map((read) => <ReadPreview read={read} />)
+                            ) : (
+                                <p class="entry-description">Nothing on the technical shelf yet.</p>
+                            )}
+                        </div>
+                    </BookshelfShelfPanel>
+                </BookshelfShelfToggle>
+            </div>
+        </BaseLayout>
+    )
+}

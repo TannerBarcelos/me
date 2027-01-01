@@ -4,6 +4,7 @@ authors:
   - Matt Dinniman
 kind: book
 shelf: leisure
+medium: kindle
 url: 'https://www.goodreads.com/book/show/56778075-dungeon-crawler-carl'
 source: 'Kindle / Royal Road'
 publicationYear: 2021

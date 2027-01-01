@@ -4,6 +4,17 @@ authors:
   - Larry McMurtry
 kind: book
 shelf: leisure
+medium: print
+cover:
+  src: '/books/lonesome-dove.webp'
+  aspect: 0.6562
+  tone: light
+  board: '#ebe7da'
+  accent: '#b99335'
+  thickness: 0.185
+  publisherLines:
+    - 'SIMON &'
+    - 'SCHUSTER'
 url: 'https://www.goodreads.com/book/show/256008-lonesome-dove'
 source: 'Simon & Schuster'
 publicationYear: 1985

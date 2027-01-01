@@ -100,7 +100,7 @@
         },
         {
             "name": "list_reads",
-            "description": "Lists books, articles, and papers on Tanner's bookshelf with authors, format, topics, reading progress, and his short take on each. Use for reading recommendations, what he is reading now, or what he has read on a topic.",
+            "description": "Lists books, articles, and papers across Tanner's technical bookshelf and personal books shelf with authors, format, medium, topics, reading progress, and his short take. Use for reading recommendations, what he is reading now, or what he has read on a topic.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -111,7 +111,7 @@
                     "shelf": {
                         "type": "string",
                         "enum": ["technical", "leisure"],
-                        "description": "technical = engineering and AI reading; leisure = fiction and general nonfiction."
+                        "description": "technical = engineering and AI bookshelf; leisure = personal books (fiction, history, general nonfiction)."
                     },
                     "kind": {
                         "type": "string",
@@ -157,19 +157,61 @@
             }
         },
         {
+            "name": "get_life",
+            "description": "Returns Tanner's personal \"Life\" side: right-now snapshot, coffee setup/recipes/roasters/cafes, camping trips and kit, health and workout journey, and podcasts/listening rotation. Use for questions about hobbies, coffee, camping, fitness, or podcasts. Personal books are also in list_reads with shelf 'leisure'.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "topic": {
+                        "type": "string",
+                        "enum": ["now", "coffee", "camping", "health", "listening"],
+                        "description": "Life section to read. Omit for an overview with the right-now snapshot and section summaries."
+                    },
+                    "query": {
+                        "type": "string",
+                        "description": "Whole-word search across coffee gear, recipes, beans, cafes, camping trips, health phases, and podcasts."
+                    },
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Results page for long lists or search results, starting at 1."
+                    }
+                }
+            },
+            "annotations": {
+                "readOnlyHint": true
+            }
+        },
+        {
             "name": "open_page",
-            "description": "Navigates the browser to a page on Tanner's site so the user can see it. Use when the user asks to show, open, or go to a page, a specific project, or the shelf a book is on, rather than just asking a question about it.",
+            "description": "Navigates the browser to a page on Tanner's site (Work or Life) so the user can see it. Use when the user asks to show, open, or go to a page, a specific project, or the shelf a book is on, rather than just asking a question about it.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "page": {
                         "type": "string",
-                        "enum": ["home", "projects", "project", "bookshelf", "read", "about", "stack", "contact"],
-                        "description": "Destination. project opens one project's page; read opens the bookshelf holding that book. Both need item."
+                        "enum": [
+                            "home",
+                            "work",
+                            "life",
+                            "projects",
+                            "project",
+                            "bookshelf",
+                            "books",
+                            "read",
+                            "coffee",
+                            "camping",
+                            "health",
+                            "listening",
+                            "about",
+                            "stack",
+                            "contact"
+                        ],
+                        "description": "Destination page. project opens one project; read opens the shelf holding that read. Both need item."
                     },
                     "item": {
                         "type": "string",
-                        "description": "For project or read: the project or book name or slug as the user said it. For bookshelf: 'technical' or 'leisure'."
+                        "description": "For project or read: name or slug as the user said it. For bookshelf: 'technical' or 'leisure'."
                     }
                 },
                 "required": ["page"]

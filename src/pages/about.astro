@@ -44,7 +44,9 @@ const building = activeProjects(projects)
     .sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99) || a.data.title.localeCompare(b.data.title));
 
 const reads = await getCollection('reads');
-const readingNow = reads.filter((r) => r.data.readingNow).sort(sortReadsReadingNow);
+const readingNow = reads
+    .filter((r) => r.data.shelf === 'technical' && r.data.readingNow)
+    .sort(sortReadsReadingNow);
 
 const resume = siteConfig.footerNavLinks.find((l) => l.text === 'Resume');
 const linkedin = siteConfig.socialLinks.find((l) => l.text === 'LinkedIn');

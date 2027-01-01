@@ -5,7 +5,7 @@ import type { BrowseActive, TopicBrowseItem } from '../utils/reads-browse';
 import { normalizeReadsPathname, readsPathShelf, readsShelfPath, withReadsBrowseQuery } from '../utils/reads-links';
 
 type Props = {
-    /** Current page path (e.g. `Astro.url.pathname`) — format/topic links preserve `?kind=` / `?shelf=` on this path. */
+    /** Current page path (e.g. `Astro.url.pathname`) — format/topic links preserve `?kind=` on this path. */
     pathname: string;
     /** Kinds that exist in the reads on this shelf (or filtered list); use `kindsFromReads(...)`. */
     presentKinds: ReadKind[];
@@ -13,17 +13,20 @@ type Props = {
     active: BrowseActive;
     /** Topics shown before linking to the full topic index. An active topic outside this limit is shown too. */
     topicLimit?: number;
-    /** Scope links so the correct shelf tab stays selected after navigation. */
+    /** Scope links so reset/clear targets stay on the right shelf route. */
     shelf?: ReadShelf;
     /** Current `?kind=` from the request URL (when set, topic links preserve it). */
     urlKind?: ReadKind;
-    /** Current `?shelf=` from the request URL — used when clearing topic from `/reads/topic/…` pages. */
+    /** Legacy optional shelf override for clearing topic filters. */
     urlShelf?: ReadShelf;
 };
 
 const { pathname, presentKinds, topics, active, topicLimit = 6, shelf, urlKind, urlShelf } = Astro.props;
 const path = normalizeReadsPathname(pathname);
-const onShelfPath = readsPathShelf(path) !== undefined;
+const pathShelf = readsPathShelf(path);
+const onShelfPath = pathShelf !== undefined;
+const effectiveShelf = shelf ?? pathShelf ?? urlShelf ?? DEFAULT_READ_SHELF;
+const hasTopicsIndex = effectiveShelf === 'technical';
 const activeTopic = active.type === 'topic' ? topics.find((t) => t.slug === active.slug) : undefined;
 
 function topicActive(slug: string): boolean {
@@ -40,13 +43,9 @@ function topicChipHref(t: TopicBrowseItem): string {
         return withReadsBrowseQuery(path, { ...kindInQuery, topic: t.slug });
     }
     if (topicActive(t.slug)) {
-        const sh = urlShelf ?? DEFAULT_READ_SHELF;
-        return withReadsBrowseQuery(readsShelfPath(sh), kindInQuery);
+        return withReadsBrowseQuery(readsShelfPath(effectiveShelf), kindInQuery);
     }
-    return withReadsBrowseQuery(`/reads/topic/${t.slug}/`, {
-        ...(shelf !== undefined ? { shelf } : {}),
-        ...kindInQuery
-    });
+    return withReadsBrowseQuery(`/reads/topic/${t.slug}/`, kindInQuery);
 }
 
 function topicChipTitle(t: TopicBrowseItem): string {
@@ -62,10 +61,10 @@ function topicChipTitle(t: TopicBrowseItem): string {
             <div>
                 <p class="mb-2 text-sm/6 text-muted">Format</p>
                 <div class="flex flex-wrap gap-2">
-                    <a href={withReadsBrowseQuery(path, { shelf })} data-kind-tab="" class="filter" aria-current={urlKind ? undefined : 'page'}>All</a>
+                    <a href={withReadsBrowseQuery(path, {})} data-kind-tab="" class="filter" aria-current={urlKind ? undefined : 'page'}>All</a>
                     {
                         presentKinds.map((k: ReadKind) => (
-                            <a href={withReadsBrowseQuery(path, { shelf, kind: k })} data-kind-tab={k} class="filter">
+                            <a href={withReadsBrowseQuery(path, { kind: k })} data-kind-tab={k} class="filter">
                                 {k}
                             </a>
                         ))
@@ -82,8 +81,8 @@ function topicChipTitle(t: TopicBrowseItem): string {
                                     href={topicChipHref(t)}
                                     data-topic-slug={t.slug}
                                     data-topic-label={t.label}
-                                    data-topic-extra={i >= topicLimit ? '' : undefined}
-                                    hidden={i >= topicLimit && !topicActive(t.slug)}
+                                    data-topic-extra={hasTopicsIndex && i >= topicLimit ? '' : undefined}
+                                    hidden={hasTopicsIndex && i >= topicLimit && !topicActive(t.slug)}
                                     class="filter"
                                     aria-current={topicActive(t.slug) ? 'page' : undefined}
                                     title={topicChipTitle(t)}
@@ -92,9 +91,11 @@ function topicChipTitle(t: TopicBrowseItem): string {
                                 </a>
                             ))}
                         </div>
-                        <a href={shelf !== undefined ? `/reads/topics/${shelf}/` : '/reads/topics/'} data-topics-index-link="" class="text-link mt-2">
-                            View all topics
-                        </a>
+                        {hasTopicsIndex && (
+                            <a href="/reads/topics/" data-topics-index-link="" class="text-link mt-2">
+                                View all topics
+                            </a>
+                        )}
                     </div>
                 )
             }
@@ -102,6 +103,6 @@ function topicChipTitle(t: TopicBrowseItem): string {
     </details>
     <p class="flex flex-wrap items-center gap-x-4 text-sm text-muted" hidden={!activeTopic} data-active-filters>
         <span>Showing: <span class="text-main" data-active-filter-labels>{activeTopic?.label}</span></span>
-        <a class="text-link" href={readsShelfPath(shelf ?? DEFAULT_READ_SHELF)}>Clear filters</a>
+        <a class="text-link" href={readsShelfPath(effectiveShelf)}>Clear filters</a>
     </p>
 </div>

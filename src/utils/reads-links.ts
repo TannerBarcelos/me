@@ -10,12 +10,13 @@ export function normalizeReadsPathname(pathname: string): string {
 }
 
 export function readsShelfPath(shelf: ReadShelf): string {
-    return `/reads/shelf/${shelf}/`;
+    return shelf === 'leisure' ? '/life/books/' : `/reads/shelf/${shelf}/`;
 }
 
-/** When pathname is `/reads/shelf/<shelf>/`, returns that shelf (for query-free URLs). */
+/** When pathname is `/reads/shelf/technical/` or `/life/books/`, returns that shelf (for query-free URLs). */
 export function readsPathShelf(pathname: string): ReadShelf | undefined {
     const base = pathname.replace(/\/+$/, '') || '/';
+    if (base === '/life/books') return 'leisure';
     const m = base.match(/^\/reads\/shelf\/(technical|leisure)$/);
     return m ? (m[1] as ReadShelf) : undefined;
 }

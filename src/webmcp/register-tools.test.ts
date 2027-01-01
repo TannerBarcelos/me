@@ -96,6 +96,7 @@ const fixture: SiteData = {
             authors: ['Martin Kleppmann'],
             kind: 'book',
             shelf: 'technical',
+            medium: null,
             progress: null,
             readingNow: true,
             readingNowOrder: 1,
@@ -114,6 +115,7 @@ const fixture: SiteData = {
             authors: ['Annie Jacobsen'],
             kind: 'book',
             shelf: 'leisure',
+            medium: 'audiobook',
             progress: 'finished',
             readingNow: false,
             readingNowOrder: null,
@@ -122,9 +124,28 @@ const fixture: SiteData = {
             topics: ['History'],
             description: 'Detailed, plain, and sourced like a briefing.',
             notes: '',
-            url: '/reads/shelf/leisure/',
+            url: '/life/books/',
             externalUrl: null,
             added: '2026-01-01'
+        },
+        {
+            slug: 'lonesome-dove',
+            title: 'Lonesome Dove',
+            authors: ['Larry McMurtry'],
+            kind: 'book',
+            shelf: 'leisure',
+            medium: 'print',
+            progress: 'finished',
+            readingNow: false,
+            readingNowOrder: null,
+            year: 1985,
+            source: null,
+            topics: ['Fiction'],
+            description: 'Western epic about Gus and Call driving cattle north.',
+            notes: '',
+            url: '/life/books/',
+            externalUrl: null,
+            added: '2025-12-01'
         }
     ],
     stack: {
@@ -133,6 +154,136 @@ const fixture: SiteData = {
         modelMentions: [],
         harnesses: [{ rank: '01', name: 'Harness A', tags: ['cli'], summary: 'Default.', pros: ['p'], cons: ['c'] }],
         harnessMentions: []
+    },
+    life: {
+        now: {
+            updated: 'April 2026',
+            headline: 'Dialing in washed Ethiopians, prepping spring camp loops, and training steadily.',
+            intro: 'The personal half of the site: what I brew, where I camp, how I train, and what is in my ears.',
+            snapshot: [
+                { label: 'In the hopper', value: 'Washed Ethiopia Guji from Sey' },
+                { label: 'Training', value: 'Four strength sessions plus zone-2 incline walks' },
+                { label: 'Next camp', value: 'Big Sur coastal loop in May' },
+                { label: 'Reading', value: 'Lonesome Dove in print' }
+            ]
+        },
+        coffee: {
+            intro: 'Home espresso bar and morning filter rituals.',
+            facts: [
+                { label: 'Daily driver', value: '18g in / 38g out flat white' },
+                { label: 'Water', value: 'Third Wave Water light roast profile' }
+            ],
+            gear: [
+                {
+                    name: 'La Marzocco Linea Micra',
+                    category: 'espresso',
+                    role: 'Home espresso machine',
+                    summary: 'Fast heat-up and rock-solid thermal stability for morning milk drinks.'
+                },
+                {
+                    name: 'Niche Zero',
+                    category: 'grinder',
+                    role: 'Single-dose conical grinder',
+                    summary: 'Low retention and repeatable dial-in across medium and light roasts.'
+                }
+            ],
+            recipes: [
+                {
+                    name: 'Daily Espresso',
+                    method: 'espresso',
+                    specs: '18g in · 38g out · 29s · 93°C',
+                    summary: 'Sweet syrupy baseline shot that cuts cleanly through steamed oat or whole milk.'
+                }
+            ],
+            beans: [
+                {
+                    roaster: 'Sey Coffee',
+                    coffee: 'Guji Uraga',
+                    origin: 'Ethiopia',
+                    process: 'washed',
+                    status: 'in-rotation',
+                    tastingNotes: ['bergamot', 'mango', 'white peach'],
+                    summary: 'Crisp floral filter coffee with bright stone-fruit sweetness.'
+                }
+            ],
+            cafes: [
+                {
+                    name: 'Sightglass Coffee',
+                    location: 'San Francisco, CA',
+                    order: 'Cortado and a bag of washed single-origin'
+                }
+            ]
+        },
+        camping: {
+            intro: 'Slow weekends under redwoods, coastal bluffs, and Sierra granite.',
+            facts: [
+                { label: 'Style', value: 'Car camping with a tight modular bin kit' },
+                { label: 'Home range', value: 'Northern California coast and Sierra' }
+            ],
+            trips: [
+                {
+                    campground: 'Kirk Creek Campground',
+                    region: 'Big Sur, CA',
+                    dates: 'May 2025',
+                    status: 'favorite',
+                    site: 'Site 09',
+                    summary: 'Ocean bluff overlook with unobstructed sunset views and trail access.'
+                },
+                {
+                    campground: 'Upper Pines',
+                    region: 'Yosemite Valley, CA',
+                    dates: 'Oct 2025',
+                    status: 'would-go-back',
+                    site: null,
+                    summary: 'Crisp autumn mornings under Half Dome with quiet valley trails.'
+                }
+            ],
+            rituals: [{ title: 'Camp AeroPress', body: 'Hand-ground washed coffee before anyone else in the loop wakes up.' }],
+            kit: [{ title: 'Kitchen bin', body: 'Two-burner stove, cast-iron skillet, and dedicated pour-over kettle.' }]
+        },
+        health: {
+            intro: 'Long-term strength, sustainable cardio, and consistent sleep.',
+            facts: [
+                { label: 'Cadence', value: '4 lifts + daily steps' },
+                { label: 'Focus', value: 'Consistency over hero workouts' }
+            ],
+            journey: [
+                {
+                    phase: 'Base Rebuild',
+                    period: '2024 – Present',
+                    focus: 'Compound strength and aerobic base without burnout.',
+                    highlights: ['Locked in 4x/week upper-lower split', 'Consistent 10k daily steps']
+                }
+            ],
+            routine: [{ title: 'Upper / Lower Split', body: 'Four 50-minute strength sessions a week built around big compounds.' }],
+            principles: [{ title: 'Show up on low-energy days', body: 'A 30-minute floor beats skipping the week.' }]
+        },
+        listening: {
+            intro: 'Podcasts for commutes, audiobooks for long drives, and albums on repeat.',
+            podcasts: [
+                {
+                    title: 'Hardcore History',
+                    host: 'Dan Carlin',
+                    queue: 'history',
+                    cadence: 'Long-form series',
+                    summary: 'Deep historical narratives built for road trips to the trailhead.'
+                },
+                {
+                    title: 'Latent Space',
+                    host: 'swyx & Alessio',
+                    queue: 'tech',
+                    cadence: 'Weekly',
+                    summary: 'Practical engineering conversations on models, evaluations, and agent loops.'
+                }
+            ],
+            rotation: [
+                {
+                    title: 'In Rainbows',
+                    artist: 'Radiohead',
+                    note: 'Zero-skip album for late evening coding and highway drives.'
+                }
+            ]
+        }
     }
 };
 
@@ -417,11 +568,226 @@ describe('get_experience and list_reads', () => {
         expect(await call('get_experience', { company: 'visa', page: 2 })).toMatchObject({ code: 'PAGE_OUT_OF_RANGE' });
     });
 
-    it('treats "reading now" as reading and does not substring-match short words', async () => {
+    it('treats "reading now" as reading, includes medium when set, and does not substring-match short words', async () => {
         const { call } = await setup();
-        expect((await call('list_reads', { progress: 'reading' })).reads.map((r: Result) => r.title)).toEqual(['Designing Data-Intensive Applications']);
+        const reading = await call('list_reads', { progress: 'reading' });
+        expect(reading.reads.map((r: Result) => r.title)).toEqual(['Designing Data-Intensive Applications']);
+        expect(reading.reads[0].medium).toBeUndefined();
+        const leisure = await call('list_reads', { shelf: 'leisure' });
+        expect(leisure.reads.map((r: Result) => [r.title, r.medium])).toEqual([
+            ['Nuclear War: A Scenario', 'audiobook'],
+            ['Lonesome Dove', 'print']
+        ]);
         // "ai" only appears inside words ("detailed", "plain"); there is no AI read in the fixture.
         expect((await call('list_reads', { query: 'ai' })).code).toBe('NO_RESULTS');
+    });
+});
+
+describe('get_life', () => {
+    it('returns an overview with the right-now snapshot and section counts when called with no args', async () => {
+        const { call } = await setup();
+        const res = await call('get_life');
+        expect(res).toMatchObject({
+            url: '/life/',
+            updated: 'April 2026',
+            headline: fixture.life.now.headline,
+            snapshot: expect.objectContaining({ 'In the hopper': 'Washed Ethiopia Guji from Sey' }),
+            sections: {
+                coffee: expect.stringContaining('2 gear'),
+                camping: expect.stringContaining('2 trips'),
+                health: expect.stringContaining('1 journey phases'),
+                listening: expect.stringContaining('1 audiobooks'),
+                books: expect.stringContaining('2 personal books')
+            }
+        });
+        expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('returns the right-now snapshot for topic "now"', async () => {
+        const { call } = await setup();
+        const res = await call('get_life', { topic: 'now' });
+        expect(res).toMatchObject({
+            topic: 'now',
+            url: '/life/',
+            updated: 'April 2026',
+            headline: fixture.life.now.headline,
+            intro: fixture.life.now.intro,
+            snapshot: expect.objectContaining({ 'Next camp': 'Big Sur coastal loop in May' })
+        });
+        expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('paginates coffee gear, recipes, beans, and cafes while keeping facts on page 1 only', async () => {
+        const { call } = await setup();
+        const p1 = await call('get_life', { topic: 'coffee' });
+        expect(p1).toMatchObject({
+            topic: 'coffee',
+            url: '/life/coffee/',
+            facts: { 'Daily driver': '18g in / 38g out flat white', Water: 'Third Wave Water light roast profile' },
+            page: 1,
+            page_size: 3,
+            total_count: 5,
+            total_pages: 2,
+            has_more: true
+        });
+        expect(p1.items.map((i: Result) => i.type)).toEqual(['gear', 'gear', 'recipe']);
+        expect(JSON.stringify(p1).length).toBeLessThanOrEqual(1500);
+
+        const p2 = await call('get_life', { topic: 'coffee', page: 2 });
+        expect(p2.facts).toBeUndefined();
+        expect(p2.intro).toBeUndefined();
+        expect(p2.items.map((i: Result) => i.type)).toEqual(['bean', 'cafe']);
+        expect(p2).toMatchObject({ page: 2, total_pages: 2, has_more: false });
+        expect(JSON.stringify(p2).length).toBeLessThanOrEqual(1500);
+
+        expect(await call('get_life', { topic: 'coffee', page: 3 })).toMatchObject({ code: 'PAGE_OUT_OF_RANGE', total_pages: 2 });
+    });
+
+    it('returns camping facts, trips (with optional site), rituals, and kit across pages', async () => {
+        const { call } = await setup();
+        const p1 = await call('get_life', { topic: 'camping' });
+        expect(p1).toMatchObject({ topic: 'camping', url: '/life/camping/', total_count: 4, total_pages: 2, has_more: true });
+        expect(p1.facts).toHaveProperty('Style');
+        expect(p1.items[0]).toMatchObject({ type: 'trip', campground: 'Kirk Creek Campground', site: 'Site 09' });
+        expect(p1.items[1]).toMatchObject({ type: 'trip', campground: 'Upper Pines' });
+        expect(p1.items[1].site).toBeUndefined();
+
+        const p2 = await call('get_life', { topic: 'camping', page: 2 });
+        expect(p2.items.map((i: Result) => i.type)).toEqual(['kit']);
+    });
+
+    it('returns health facts, journey phases, routine, and principles', async () => {
+        const { call } = await setup();
+        const res = await call('get_life', { topic: 'health' });
+        expect(res).toMatchObject({ topic: 'health', url: '/life/health/', total_count: 3, total_pages: 1, has_more: false });
+        expect(res.facts).toHaveProperty('Cadence');
+        expect(res.items.map((i: Result) => i.type)).toEqual(['journey', 'routine', 'principle']);
+        expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('combines podcasts, leisure audiobooks only, and music rotation for topic "listening"', async () => {
+        const { call } = await setup();
+        const p1 = await call('get_life', { topic: 'listening' });
+        const p2 = await call('get_life', { topic: 'listening', page: 2 });
+        const all = [...p1.items, ...p2.items];
+        expect(all.map((i: Result) => [i.type, i.title])).toEqual([
+            ['podcast', 'Hardcore History'],
+            ['podcast', 'Latent Space'],
+            ['audiobook', 'Nuclear War: A Scenario'],
+            ['music', 'In Rainbows']
+        ]);
+        expect(JSON.stringify(p1).length).toBeLessThanOrEqual(1500);
+        expect(JSON.stringify(p2).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('supports whole-word query search across Life without substring false positives', async () => {
+        const { call } = await setup();
+        const espresso = await call('get_life', { query: 'espresso' });
+        expect(espresso.matches.map((m: Result) => m.name)).toEqual(['La Marzocco Linea Micra', 'Daily Espresso']);
+        expect(espresso.match).toBeUndefined();
+
+        const scoped = await call('get_life', { topic: 'camping', query: 'yosemite' });
+        expect(scoped.matches.map((m: Result) => m.campground)).toEqual(['Upper Pines']);
+
+        // Whole-word guard: "go" must not match "mango" in coffee tasting notes; "ai" must not match "trail", "daily", or "rainbows".
+        expect(await call('get_life', { topic: 'coffee', query: 'go' })).toMatchObject({
+            code: 'NO_RESULTS',
+            retryable: false,
+            topics: ['now', 'coffee', 'camping', 'health', 'listening']
+        });
+        expect(await call('get_life', { query: 'ai' })).toMatchObject({
+            code: 'NO_RESULTS',
+            retryable: false,
+            topics: ['now', 'coffee', 'camping', 'health', 'listening']
+        });
+    });
+
+    it('keeps every topic and overview within 1,500 characters even with long prose', async () => {
+        const longText = 'Lorem ipsum dolor sit amet '.repeat(20);
+        const bloated: SiteData = {
+            ...fixture,
+            life: {
+                now: {
+                    updated: 'April 2026',
+                    headline: longText,
+                    intro: longText,
+                    snapshot: Array.from({ length: 8 }, (_, i) => ({ label: `Snapshot label ${i} extra`, value: longText }))
+                },
+                coffee: {
+                    intro: longText,
+                    facts: Array.from({ length: 6 }, (_, i) => ({ label: `Coffee fact ${i} extra`, value: longText })),
+                    gear: Array.from({ length: 4 }, (_, i) => ({ name: `Gear ${i} ${longText}`, category: 'daily-driver', role: longText, summary: longText })),
+                    recipes: Array.from({ length: 3 }, (_, i) => ({ name: `Recipe ${i} ${longText}`, method: 'pour-over', specs: longText, summary: longText })),
+                    beans: Array.from({ length: 4 }, (_, i) => ({
+                        roaster: `Roaster ${i} ${longText}`,
+                        coffee: `Coffee ${i} ${longText}`,
+                        origin: `Origin ${i} ${longText}`,
+                        process: 'anaerobic',
+                        status: 'in-rotation',
+                        tastingNotes: ['bergamot blossom', 'candied tangerine', 'wild honey', 'jasmine'],
+                        summary: longText
+                    })),
+                    cafes: Array.from({ length: 3 }, (_, i) => ({ name: `Cafe ${i} ${longText}`, location: longText, order: longText }))
+                },
+                camping: {
+                    intro: longText,
+                    facts: Array.from({ length: 6 }, (_, i) => ({ label: `Camp fact ${i} extra`, value: longText })),
+                    trips: Array.from({ length: 4 }, (_, i) => ({
+                        campground: `Campground ${i} ${longText}`,
+                        region: longText,
+                        dates: longText,
+                        status: 'would-go-back',
+                        site: `Site ${i} ${longText}`,
+                        summary: longText
+                    })),
+                    rituals: [{ title: longText, body: longText }],
+                    kit: [{ title: longText, body: longText }]
+                },
+                health: {
+                    intro: longText,
+                    facts: Array.from({ length: 6 }, (_, i) => ({ label: `Health fact ${i} extra`, value: longText })),
+                    journey: Array.from({ length: 4 }, (_, i) => ({
+                        phase: `Phase ${i} ${longText}`,
+                        period: longText,
+                        focus: longText,
+                        highlights: [longText, longText, longText]
+                    })),
+                    routine: [{ title: longText, body: longText }],
+                    principles: [{ title: longText, body: longText }]
+                },
+                listening: {
+                    intro: longText,
+                    podcasts: Array.from({ length: 4 }, (_, i) => ({
+                        title: `Podcast ${i} ${longText}`,
+                        host: longText,
+                        queue: 'storytelling',
+                        cadence: longText,
+                        summary: longText
+                    })),
+                    rotation: Array.from({ length: 4 }, (_, i) => ({ title: `Album ${i} ${longText}`, artist: longText, note: longText }))
+                }
+            }
+        };
+        const { call } = await setup(async () => jsonResponse(bloated));
+        expect(JSON.stringify(await call('get_life')).length).toBeLessThanOrEqual(1500);
+        for (const topic of ['now', 'coffee', 'camping', 'health', 'listening']) {
+            for (let page = 1; page <= 10; page++) {
+                const res = await call('get_life', { topic, page });
+                expect(res.error, `${topic} p${page}`).toBeUndefined();
+                expect(JSON.stringify(res).length, `${topic} p${page}`).toBeLessThanOrEqual(1500);
+                if (!res.has_more) break;
+            }
+        }
+        expect(JSON.stringify(await call('get_life', { query: 'lorem' })).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('rejects unknown topics with valid topic options', async () => {
+        const { call } = await setup();
+        expect(await call('get_life', { topic: 'travel' })).toMatchObject({
+            code: 'INVALID_TOPIC',
+            retryable: false,
+            topics: ['now', 'coffee', 'camping', 'health', 'listening']
+        });
     });
 });
 
@@ -432,11 +798,46 @@ describe('open_page', () => {
         expect(navigate).toHaveBeenCalledWith('/projects/relay/');
     });
 
+    it('navigates to Work and Life static routes', async () => {
+        const { call } = await setup();
+        const routes: [string, string][] = [
+            ['work', '/work/'],
+            ['life', '/life/'],
+            ['coffee', '/life/coffee/'],
+            ['camping', '/life/camping/'],
+            ['health', '/life/health/'],
+            ['books', '/life/books/'],
+            ['listening', '/life/listening/']
+        ];
+        for (const [page, expectedUrl] of routes) {
+            expect(await call('open_page', { page })).toMatchObject({ status: 'navigated', url: expectedUrl });
+            expect(navigate).toHaveBeenLastCalledWith(expectedUrl);
+        }
+    });
+
+    it('routes bookshelf leisure/personal/life/books queries to /life/books/ and technical otherwise', async () => {
+        const { call } = await setup();
+        for (const item of ['leisure', 'personal', 'life', 'books']) {
+            expect(await call('open_page', { page: 'bookshelf', item })).toMatchObject({ status: 'navigated', url: '/life/books/' });
+        }
+        expect(await call('open_page', { page: 'bookshelf', item: 'technical' })).toMatchObject({
+            status: 'navigated',
+            url: '/reads/shelf/technical/'
+        });
+        expect(await call('open_page', { page: 'bookshelf' })).toMatchObject({
+            status: 'navigated',
+            url: '/reads/shelf/technical/'
+        });
+    });
+
     it('opens the shelf for a read and hands back the external link instead of leaving the site', async () => {
         const { call } = await setup();
         expect(await call('open_page', { page: 'read', item: 'kleppmann' })).toMatchObject({
             url: '/reads/shelf/technical/',
             external_link: 'https://example.com/ddia'
+        });
+        expect(await call('open_page', { page: 'read', item: 'nuclear war' })).toMatchObject({
+            url: '/life/books/'
         });
     });
 
@@ -495,7 +896,15 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         ['get_tech_stack', { category: 'ai_models', page: 2 }],
         ['get_tech_stack', { category: 'coding_harnesses' }],
         ['get_tech_stack', { category: 'coding_harnesses', page: 2 }],
-        ['get_tech_stack', { category: 'personal_agents' }]
+        ['get_tech_stack', { category: 'personal_agents' }],
+        ['get_life', {}],
+        ['get_life', { topic: 'now' }],
+        ['get_life', { topic: 'coffee' }],
+        ['get_life', { topic: 'coffee', page: 2 }],
+        ['get_life', { topic: 'camping' }],
+        ['get_life', { topic: 'health' }],
+        ['get_life', { topic: 'listening' }],
+        ['get_life', { query: 'espresso' }]
     ];
 
     it.each(cases)('%s %j stays within 1,500 characters', async (name, args) => {
@@ -503,6 +912,19 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         const { call } = await setup(async () => jsonResponse(data));
         const res = await call(name, args);
         expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
+    });
+
+    it('every page of every real life topic stays within budget', async () => {
+        const data = JSON.parse(readFileSync(BUILT_DATA, 'utf8')) as SiteData;
+        const { call } = await setup(async () => jsonResponse(data));
+        for (const topic of ['now', 'coffee', 'camping', 'health', 'listening']) {
+            for (let page = 1; page <= 20; page++) {
+                const res = await call('get_life', { topic, page });
+                expect(res.error, `life ${topic} page ${page}`).toBeUndefined();
+                expect(JSON.stringify(res).length, `life ${topic} page ${page}`).toBeLessThanOrEqual(1500);
+                if (!res.has_more) break;
+            }
+        }
     });
 
     it('every section of every real project stays within budget when paged', async () => {

@@ -1,13 +1,21 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import BaseHead, { type Props } from '../components/BaseHead.astro';
+import BaseHead, { type Props as BaseHeadProps } from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import ResumeDialog from '../components/ResumeDialog.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import WebMcp from '../webmcp/WebMcp.astro';
+import { type SiteSection } from '../data/site-config';
 import serif from '../fonts/site-serif.woff2?url';
 import sans from '../fonts/site-sans.woff2?url';
 import mono from '../fonts/site-mono.woff2?url';
+
+export type Props = BaseHeadProps & {
+    section?: SiteSection;
+};
+
+const { section = Astro.url.pathname.startsWith('/life') ? 'life' : 'work', ...headProps } = Astro.props;
 
 /** Single content column width site-wide — keeps nav, main, and footer aligned on every route. */
 const contentMaxWidthClass = 'max-w-[62rem]';
@@ -16,44 +24,21 @@ const contentMaxWidthClass = 'max-w-[62rem]';
 <!doctype html>
 <html lang="en" class="antialiased break-words">
     <head>
-        <BaseHead {...Astro.props} />
+        <BaseHead {...headProps} />
         <link rel="preload" as="font" href={serif} type="font/woff2" crossorigin />
         <link rel="preload" as="font" href={sans} type="font/woff2" crossorigin />
         <link rel="preload" as="font" href={mono} type="font/woff2" crossorigin />
-        <meta name="theme-color" content="#f6f5f0" />
-        <script is:inline>
-            (() => {
-                if (document.documentElement.dataset.theme) return;
-                const system = matchMedia('(prefers-color-scheme: dark)');
-                function apply(doc, theme) {
-                    const dark = theme ? theme === 'dark' : system.matches;
-                    doc.documentElement.classList.toggle('dark', dark);
-                    doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
-                    doc.querySelector('meta[name="theme-color"]').content = dark ? '#0d0d0b' : '#f6f5f0';
-                }
-                let choice;
-                try { choice = localStorage.theme; } catch {}
-                apply(document, choice);
-                document.addEventListener('astro:before-swap', e => apply(e.newDocument, choice));
-                system.addEventListener('change', () => apply(document, choice));
-                document.addEventListener('click', e => {
-                    if (!e.target.closest('.theme-toggle-trigger')) return;
-                    choice = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-                    apply(document, choice);
-                    try { localStorage.theme = choice; } catch {}
-                });
-            })();
-        </script>
+        <ThemeScript />
         <ClientRouter fallback="swap" />
     </head>
     <body class="bg-main text-main min-h-screen flex flex-col">
         <div class="flex flex-col min-h-screen px-6 md:px-10">
             <a class="skip" href="#main">Skip to content</a>
-            <Nav contentMaxWidthClass={contentMaxWidthClass} />
+            <Nav section={section} contentMaxWidthClass={contentMaxWidthClass} />
             <main id="main" tabindex="-1" class:list={['grow w-full mx-auto mt-0', contentMaxWidthClass]}>
                 <slot />
             </main>
-            <Footer contentMaxWidthClass={contentMaxWidthClass} />
+            <Footer section={section} contentMaxWidthClass={contentMaxWidthClass} />
         </div>
         <ResumeDialog />
         <WebMcp />

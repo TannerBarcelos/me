@@ -6,7 +6,7 @@ about:
   headline: I build AI products, self-serve web apps, and native Apple apps.
   intro:
     - I’m Tanner, a senior software engineer on Visa’s AI Studio team. I’ve built web products at Visa and Scalable Commerce, from the first Figma sketches to the APIs behind them.
-    - Outside work, I build native Apple apps and tools for AI coding agents. I also keep track of the technical books and fiction I read on my [bookshelf](/reads/shelf/technical/).
+    - Outside work, I build native Apple apps and tools for AI coding agents. I keep my technical reading on my [bookshelf](/reads/shelf/technical/), and track fiction, coffee, camping, and training on the [life side](/life/).
   facts:
     - label: Role
       value: Senior Software Engineer

@@ -1,0 +1,13 @@
+---
+/** The 3D landing module on its own: Astro compiles a script in a <template> only when it comes from a component. */
+---
+
+<script>
+    import { mountTwoThemesLanding, unmountTwoThemesLanding } from '../landing/scene';
+
+    window.__mountTwoThemesLanding = mountTwoThemesLanding;
+    import.meta.hot?.dispose(() => {
+        unmountTwoThemesLanding();
+    });
+    mountTwoThemesLanding();
+</script>

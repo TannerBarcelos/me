@@ -1,18 +1,38 @@
 ---
 import NavLink from './NavLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import siteConfig from '../data/site-config';
-type Props = { contentMaxWidthClass: string };
+import siteConfig, { type SiteSection } from '../data/site-config';
+
+type Props = { contentMaxWidthClass: string; section?: SiteSection };
+
+const { contentMaxWidthClass, section = 'work' } = Astro.props;
+const navLinks = section === 'life' ? siteConfig.lifeHeaderNavLinks : siteConfig.headerNavLinks;
+const pathNorm = Astro.url.pathname.replace(/\/$/, '') || '/';
+const workCurrent = section === 'work' ? (pathNorm === '/work' ? 'page' : 'true') : undefined;
+const lifeCurrent = section === 'life' ? (pathNorm === '/life' ? 'page' : 'true') : undefined;
 ---
-<nav aria-label="Main" class:list={['site-nav w-full mx-auto flex flex-wrap items-center border-b border-main py-3 md:py-4', Astro.props.contentMaxWidthClass]}>
-    <a href="/" class="mr-auto flex items-center min-h-11 font-mono text-sm tracking-tight" aria-label="Tanner Barcelos, home">
-        <span class="text-accent">~/</span>tannerbarcelos
-    </a>
+<nav aria-label="Main" class:list={['site-nav w-full mx-auto flex flex-wrap items-center border-b border-main py-3 md:py-4', contentMaxWidthClass]}>
+    <div class="mr-auto flex items-center">
+        <a href="/" class="flex items-center min-h-11 font-mono text-sm tracking-tight" aria-label="Tanner Barcelos, home">
+            <span class="text-accent">~/</span>tannerbarcelos
+        </a>
+        <div class="hidden md:flex items-center" role="group" aria-label="Site section">
+            <span class="px-1.5 font-mono text-sm text-muted select-none" aria-hidden="true">/</span>
+            <a href="/work/" class="mode-link" aria-current={workCurrent}>Work</a>
+            <a href="/life/" class="mode-link" aria-current={lifeCurrent}>Life</a>
+        </div>
+    </div>
     <button type="button" class="menu-toggle md:hidden h-11 w-11" aria-label="Open menu" aria-expanded="false" aria-controls="menu-items">
         <span aria-hidden="true"></span>
     </button>
     <ul id="menu-items" class="menu grid grid-cols-2 order-last w-full md:flex md:items-center md:w-auto md:order-none">
-        {siteConfig.headerNavLinks.map(link => (
+        <li class="col-span-2 border-b border-main mb-1 pb-2 md:hidden">
+            <div class="grid grid-cols-2 border border-main" role="group" aria-label="Site section">
+                <a href="/work/" class="mode-link mode-link-mobile" aria-current={workCurrent}>Work</a>
+                <a href="/life/" class="mode-link mode-link-mobile border-l border-main" aria-current={lifeCurrent}>Life</a>
+            </div>
+        </li>
+        {navLinks.map(link => (
             <li><NavLink class="nav-link" href={link.href} newTab={link.newTab}>{link.text}</NavLink></li>
         ))}
     </ul>
@@ -21,9 +41,19 @@ type Props = { contentMaxWidthClass: string };
 
 <style is:global>
     .site-nav { @apply relative z-10; }
+    .mode-link { @apply inline-flex min-h-11 min-w-11 items-center justify-center px-2 font-mono text-sm text-muted; }
+    .mode-link:is(:hover, [aria-current]) { @apply text-main; }
+    .mode-link[aria-current] { text-decoration: underline 2px rgb(var(--color-accent)); text-underline-offset: 0.5rem; }
+    .mode-link-mobile { @apply w-full; }
+    .mode-link-mobile[aria-current] { @apply bg-muted; }
     .nav-link { @apply flex min-h-11 min-w-11 items-center gap-1 py-2 text-sm text-muted md:justify-center md:px-2 lg:px-3; }
     .nav-link:is(:hover, [aria-current]) { @apply text-main; }
     .nav-link[aria-current] { text-decoration: underline 2px rgb(var(--color-accent)); text-underline-offset: 0.5rem; }
+    @media (prefers-reduced-motion: no-preference) {
+        .mode-link {
+            transition: color var(--motion-color), background-color var(--motion-color);
+        }
+    }
     .menu-toggle span::before, .menu-toggle span::after {
         content: '';
         @apply mx-auto block h-0.5 w-5 bg-current;

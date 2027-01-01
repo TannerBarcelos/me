@@ -1,12 +1,12 @@
 ---
-import { DEFAULT_READ_SHELF, READ_SHELVES, readShelfTabLabel, type ReadShelf } from '../data/read-shelves';
+import { DEFAULT_READ_SHELF, type ReadShelf } from '../data/read-shelves';
 import { syncBookshelf } from '../utils/bookshelf-sync';
-import { normalizeReadsPathname, readsPathShelf, readsShelfPath, withReadsShelfQuery } from '../utils/reads-links';
+import { normalizeReadsPathname, readsPathShelf } from '../utils/reads-links';
 
 type Props = {
-    /** Current page path, e.g. `Astro.url.pathname` — used for `?shelf=` tab links. */
+    /** Current page path, e.g. `Astro.url.pathname`. */
     pathname: string;
-    /** Shelf shown without a valid `?shelf=`. Ignored on `/reads/shelf/<shelf>/`, where the path decides. */
+    /** Shelf shown without a path-scoped shelf. Ignored on `/reads/shelf/<shelf>/` and `/life/books/`, where the path decides. */
     defaultShelf?: ReadShelf;
 };
 
@@ -16,23 +16,7 @@ const pathShelf = readsPathShelf(path);
 const currentShelf = pathShelf ?? defaultShelf;
 ---
 
-<div data-bookshelf-root data-default-shelf={currentShelf} data-shelf-page={pathShelf ? '' : undefined}>
-    <nav class="mt-6 mb-2" aria-label="Shelf">
-        <div class="flex flex-wrap gap-2">
-            {
-                READ_SHELVES.map((shelfId: ReadShelf) => (
-                    <a
-                        href={pathShelf ? readsShelfPath(shelfId) : withReadsShelfQuery(path, shelfId)}
-                        data-shelf-tab={shelfId}
-                        aria-current={currentShelf === shelfId ? 'page' : undefined}
-                        class="filter"
-                    >
-                        {readShelfTabLabel[shelfId]}
-                    </a>
-                ))
-            }
-        </div>
-    </nav>
+<div data-bookshelf-root data-default-shelf={currentShelf} data-shelf-page={pathShelf ? '' : undefined} class="mt-6">
     <slot />
     <p class="entry-description" hidden data-no-results>No reads match these filters.</p>
 </div>

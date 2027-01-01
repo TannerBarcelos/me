@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { healthData } from '../../data/life/health';
+---
+
+<BaseLayout
+    title="Health & training"
+    description="Sustainable strength training, Zone 2 running, weekly rhythm, and the habits that actually stuck."
+    section="life"
+>
+    <article class="page">
+        <Header title="Health & training">
+            <p slot="intro">{healthData.intro}</p>
+            <dl class="facts mt-8 border-t border-main">
+                {
+                    healthData.facts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main">{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>The journey</h2>
+            </div>
+            <ol class="experience">
+                {
+                    healthData.journey.map((item) => (
+                        <li>
+                            <div class="sm:flex sm:justify-between sm:gap-6">
+                                <div>
+                                    <h3 class="entry-title">{item.phase}</h3>
+                                    <p class="entry-meta">{item.focus}</p>
+                                </div>
+                                <p class="entry-meta shrink-0 sm:text-right">{item.period}</p>
+                            </div>
+                            {item.highlights.length > 0 && (
+                                <ul class="entry-description list-disc space-y-2 pl-5">
+                                    {item.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </li>
+                    ))
+                }
+            </ol>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Weekly rhythm</h2>
+            </div>
+            <div class="columns">
+                {
+                    healthData.routine.map((block) => (
+                        <div>
+                            <h3 class="entry-title">{block.title}</h3>
+                            <p class="entry-description">{block.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>What stuck</h2>
+            </div>
+            <div class="columns">
+                {
+                    healthData.principles.map((principle) => (
+                        <div>
+                            <h3 class="entry-title">{principle.title}</h3>
+                            <p class="entry-description">{principle.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+    </article>
+</BaseLayout>

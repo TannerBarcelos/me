@@ -4,6 +4,7 @@ authors:
   - Annie Jacobsen
 kind: book
 shelf: leisure
+medium: audiobook
 url: 'https://www.goodreads.com/book/show/182733784-nuclear-war'
 source: 'Audible / Dutton'
 publicationYear: 2024

@@ -2,12 +2,14 @@
 /**
  * `/reads/` is a stub: static hosting serves one HTML for all query variants, so the real
  * redirect runs in the inline script and preserves `?shelf=`, `?kind=`, and `?topic=`.
+ * Legacy `?shelf=leisure` URLs redirect to `/life/books/`; everything else redirects to `/reads/shelf/technical/`.
  */
 import { READ_KINDS } from '../../data/read-kinds';
 import { DEFAULT_READ_SHELF } from '../../data/read-shelves';
 import { readsShelfPath, withReadsBrowseQuery } from '../../utils/reads-links';
 
-const fallbackHref = withReadsBrowseQuery(readsShelfPath(DEFAULT_READ_SHELF), {});
+const technicalHref = withReadsBrowseQuery(readsShelfPath(DEFAULT_READ_SHELF), {});
+const leisureHref = readsShelfPath('leisure');
 const kindListJson = JSON.stringify([...READ_KINDS]);
 ---
 
@@ -16,24 +18,24 @@ const kindListJson = JSON.stringify([...READ_KINDS]);
     <head>
         <meta charset="utf-8" />
         <meta name="robots" content="noindex" />
-        <meta http-equiv="refresh" content={`0;url=${fallbackHref}`} />
-        <link rel="canonical" href={Astro.site ? new URL(fallbackHref, Astro.site).href : fallbackHref} />
+        <meta http-equiv="refresh" content={`0;url=${technicalHref}`} />
+        <link rel="canonical" href={Astro.site ? new URL(technicalHref, Astro.site).href : technicalHref} />
         <title>Bookshelf</title>
         <script
             is:inline
-            define:vars={{ shelfDefault: DEFAULT_READ_SHELF, kindListJson }}
+            define:vars={{ technicalHref, leisureHref, kindListJson }}
         >
             (function () {
                 try {
                     var KINDS = JSON.parse(kindListJson);
                     var u = new URL(window.location.href);
-                    var rawShelf = u.searchParams.get('shelf');
-                    var s =
-                        rawShelf === 'leisure' || rawShelf === 'technical' ? rawShelf : shelfDefault;
-                    var dest = '/reads/shelf/' + s + '/';
+                    var isLeisure = u.searchParams.get('shelf') === 'leisure';
+                    var dest = isLeisure ? leisureHref : technicalHref;
                     var q = new URLSearchParams();
-                    var k = u.searchParams.get('kind');
-                    if (k && KINDS.indexOf(k) !== -1) q.set('kind', k);
+                    if (!isLeisure) {
+                        var k = u.searchParams.get('kind');
+                        if (k && KINDS.indexOf(k) !== -1) q.set('kind', k);
+                    }
                     var t = u.searchParams.get('topic');
                     if (t && t.trim()) q.set('topic', t.trim());
                     var qs = q.toString();
@@ -46,6 +48,6 @@ const kindListJson = JSON.stringify([...READ_KINDS]);
         </script>
     </head>
     <body>
-        <p><a href={fallbackHref}>Continue to bookshelf</a></p>
+        <p><a href={technicalHref}>Continue to bookshelf</a></p>
     </body>
 </html>
