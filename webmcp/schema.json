@@ -20,6 +20,11 @@
                     "company": {
                         "type": "string",
                         "description": "Company to show in full detail, as the user said it (e.g. 'Visa'). Omit for the whole career timeline."
+                    },
+                    "page": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "Highlights page when a company is named, starting at 1."
                     }
                 }
             },

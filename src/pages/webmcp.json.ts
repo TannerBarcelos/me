@@ -126,7 +126,13 @@ export const GET: APIRoute = async () => {
             principles: about.principles,
             links
         },
-        experience: about.experience.map((e) => ({ ...e, location: e.location ?? null })),
+        experience: about.experience.map((e) => ({
+            company: e.company,
+            role: e.role,
+            period: e.period,
+            location: e.location ?? null,
+            highlights: e.groups.length > 0 ? e.groups.flatMap((g) => g.highlights) : e.highlights
+        })),
         metrics: about.metrics,
         education: about.education ?? null,
         projects,

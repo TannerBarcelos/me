@@ -55,7 +55,17 @@ const aboutSchema = z.object({
                 role: z.string(),
                 period: z.string(),
                 location: z.string().optional(),
-                highlights: z.array(z.string()).default([])
+                highlights: z.array(z.string()).default([]),
+                /** Product or theme blocks under a role, matching the resume. */
+                groups: z
+                    .array(
+                        z.object({
+                            title: z.string(),
+                            detail: z.string().optional(),
+                            highlights: z.array(z.string()).default([])
+                        })
+                    )
+                    .default([])
             })
         )
         .default([]),

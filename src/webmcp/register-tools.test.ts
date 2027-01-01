@@ -414,6 +414,7 @@ describe('get_experience and list_reads', () => {
         const { call } = await setup();
         expect(await call('get_experience', { company: 'visa' })).toMatchObject({ company: 'Visa', highlights: ['a', 'b', 'c'] });
         expect(await call('get_experience', { company: 'Google' })).toMatchObject({ code: 'NOT_FOUND', companies: ['Visa', 'Scalable Commerce'] });
+        expect(await call('get_experience', { company: 'visa', page: 2 })).toMatchObject({ code: 'PAGE_OUT_OF_RANGE' });
     });
 
     it('treats "reading now" as reading and does not substring-match short words', async () => {
@@ -476,6 +477,9 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         ['get_profile', {}],
         ['get_experience', {}],
         ['get_experience', { company: 'Visa' }],
+        ['get_experience', { company: 'Visa', page: 2 }],
+        ['get_experience', { company: 'Visa', page: 3 }],
+        ['get_experience', { company: 'Scalable Commerce' }],
         ['list_projects', {}],
         ['list_projects', { page: 2 }],
         ['list_projects', { page: 3 }],

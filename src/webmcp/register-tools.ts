@@ -24,6 +24,7 @@ const SECTION_CHARS = 1000;
 const PROJECTS_PAGE_SIZE = 5;
 const READS_PAGE_SIZE = 3;
 const RANKINGS_PAGE_SIZE = 2;
+const EXPERIENCE_PAGE_SIZE = 3;
 
 // ── helpers ──────────────────────────────────────────────────────────────
 
@@ -220,9 +221,20 @@ async function getExperience(args: Args, signal: AbortSignal) {
                 suggestion: 'Tell the user and offer the companies listed, or omit company for the full timeline.'
             });
         }
+        const page = int(args.page, 1) ?? 1;
+        const { slice, meta } = paginate(job.highlights, page, EXPERIENCE_PAGE_SIZE);
+        if (slice.length === 0) {
+            return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
+        }
         return {
-            ...job,
-            ...(job === experience[0] ? { impact_metrics: metrics.map((m) => `${m.value}: ${m.label}`) } : {})
+            company: job.company,
+            role: job.role,
+            period: job.period,
+            location: job.location,
+            highlights: slice,
+            ...meta,
+            ...(job === experience[0] ? { impact_metrics: metrics.map((m) => `${m.value}: ${m.label}`) } : {}),
+            ...(meta.has_more ? { note: `Call again with company and page ${page + 1} for more highlights.` } : {})
         };
     }
 

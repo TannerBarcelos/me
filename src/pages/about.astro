@@ -155,13 +155,29 @@ const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
                                         {job.location && <p>{job.location}</p>}
                                     </div>
                                 </div>
-                                {job.highlights.length > 0 && (
-                                    <ul class="entry-description list-disc space-y-2 pl-5">
-                                        {job.highlights.map((h) => (
-                                            <li set:html={mdInline(h)} />
-                                        ))}
-                                    </ul>
-                                )}
+                                {job.groups.length > 0
+                                    ? job.groups.map((group) => (
+                                          <div class="mt-6">
+                                              <p class="text-sm/6 text-main">
+                                                  {group.title}
+                                                  {group.detail && <span class="text-muted"> · {group.detail}</span>}
+                                              </p>
+                                              {group.highlights.length > 0 && (
+                                                  <ul class="entry-description list-disc space-y-2 pl-5">
+                                                      {group.highlights.map((h) => (
+                                                          <li set:html={mdInline(h)} />
+                                                      ))}
+                                                  </ul>
+                                              )}
+                                          </div>
+                                      ))
+                                    : job.highlights.length > 0 && (
+                                          <ul class="entry-description list-disc space-y-2 pl-5">
+                                              {job.highlights.map((h) => (
+                                                  <li set:html={mdInline(h)} />
+                                              ))}
+                                          </ul>
+                                      )}
                             </li>
                         ))}
                         {about.education && (
