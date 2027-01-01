@@ -60,8 +60,7 @@ const siteConfig: SiteConfig = {
         },
         {
             text: 'Resume',
-            href: 'https://drive.google.com/file/d/1_boaCqTE2CgyBFrr7qtSEl6dvAHLKtaO/view?usp=sharing',
-            newTab: true
+            href: '/resume.pdf'
         }
     ],
     socialLinks: [

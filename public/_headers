@@ -18,6 +18,10 @@
 /*.webp
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/resume.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Content-Disposition: inline; filename="Tanner-Barcelos-Resume.pdf"
 
 # Files whose address changes with their content. Last, so they win over the rules above.
 /_astro/*

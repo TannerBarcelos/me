@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import BaseHead, { type Props } from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
+import ResumeDialog from '../components/ResumeDialog.astro';
 import WebMcp from '../webmcp/WebMcp.astro';
 import serif from '../fonts/site-serif.woff2?url';
 import sans from '../fonts/site-sans.woff2?url';
@@ -54,6 +55,7 @@ const contentMaxWidthClass = 'max-w-[62rem]';
             </main>
             <Footer contentMaxWidthClass={contentMaxWidthClass} />
         </div>
+        <ResumeDialog />
         <WebMcp />
         <script>
             // ClientRouter prefetches a page on hover, which a touch screen has no equivalent for. Start on touch, before the click.

@@ -10,7 +10,7 @@ const inlineCss = (page) => all(html(page), /<style[^>]*>([\s\S]*?)<\/style>/g).
 
 describe.skipIf(!existsSync(DIST))('page weight of the real built site (run `npm run build` first)', () => {
     it('keeps the CSS inlined into every page small', () => {
-        expect(inlineCss('').length).toBeLessThan(36_000);
+        expect(inlineCss('').length).toBeLessThan(38_000);
     });
 
     it('preloads only the small font files', () => {

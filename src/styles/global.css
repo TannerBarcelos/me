@@ -214,6 +214,36 @@
         @apply absolute -left-1 top-2 h-2 w-2 sm:top-2.5;
         background: rgb(var(--color-accent));
     }
+    .resume-dialog {
+        width: min(56rem, calc(100vw - 1.5rem));
+        height: min(90vh, 52rem);
+        max-width: none;
+        padding: 0;
+        border: 1px solid rgb(var(--color-border-main));
+        background: rgb(var(--color-bg-main));
+        color: rgb(var(--color-text-main));
+    }
+    .resume-dialog::backdrop {
+        background: rgb(0 0 0 / 0.55);
+    }
+    .resume-dialog header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid rgb(var(--color-border-main));
+    }
+    .resume-dialog iframe {
+        display: block;
+        width: 100%;
+        height: calc(100% - 3.75rem);
+        border: 0;
+        background: #fff;
+    }
+    html:has(.resume-dialog[open]) {
+        overflow: hidden;
+    }
     .disclosure > summary {
         @apply flex min-h-11 w-fit cursor-pointer select-none list-none items-center gap-2 text-sm text-main hover:text-accent;
     }

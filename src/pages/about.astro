@@ -137,7 +137,7 @@ const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
                     <div class="section-title">
                         <h2>Experience</h2>
                         {resume && (
-                            <NavLink href={resume.href} class="text-link" newTab>
+                            <NavLink href={resume.href} class="text-link">
                                 Full resume
                             </NavLink>
                         )}
@@ -255,7 +255,7 @@ const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
                 <Button href="/contact/">Contact</Button>
                 {
                     profileLinks.map((link) => (
-                        <NavLink href={link.href} class="text-link" newTab>
+                        <NavLink href={link.href} class="text-link" newTab={link.href.startsWith('http')}>
                             {link.text}
                         </NavLink>
                     ))
