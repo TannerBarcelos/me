@@ -103,8 +103,7 @@
         @apply flex items-center justify-between gap-3 min-h-12 pb-3 border-b;
         border-color: rgb(var(--color-text-muted));
     }
-    .section-title h2,
-    .about h2 {
+    .section-title h2 {
         @apply text-xl sm:text-2xl font-medium tracking-tight text-main;
     }
     .text-link {
@@ -181,9 +180,34 @@
     a.read-preview:is(:hover, :focus-visible) .entry-title {
         @apply text-accent underline underline-offset-4 decoration-1;
     }
-    .stack-entry {
+    .entry {
         @apply border-b border-main;
         padding-block: var(--space-row-spacious);
+    }
+    /* Open two-column layout: no boxes or rules between items. */
+    .columns {
+        @apply grid gap-x-12 gap-y-8 pt-6 md:grid-cols-2;
+    }
+    /* Two columns on a phone, one when the text is enlarged, four from md. */
+    .facts {
+        @apply grid gap-x-6 gap-y-4 pt-6;
+        grid-template-columns: repeat(auto-fit, minmax(max(theme('spacing.28'), 40%), 1fr));
+    }
+    @screen md {
+        .facts {
+            @apply grid-cols-4;
+        }
+    }
+    .experience {
+        @apply mt-6 border-l border-main;
+    }
+    .experience > li {
+        @apply relative pb-10 pl-6 last:pb-0 sm:pl-8;
+    }
+    .experience > li::before {
+        content: '';
+        @apply absolute -left-1 top-2 h-2 w-2 sm:top-2.5;
+        background: rgb(var(--color-accent));
     }
     .disclosure > summary {
         @apply flex min-h-11 w-fit cursor-pointer select-none list-none items-center gap-2 text-sm text-main hover:text-accent;
@@ -232,6 +256,9 @@
     .projects-lane-toggle .filter {
         @apply px-4 text-sm;
     }
+    .page-prose {
+        @apply text-pretty;
+    }
     .page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
         @apply max-w-prose;
     }
@@ -240,6 +267,10 @@
     }
     .page-prose :is(h2, h3):not(:first-child) {
         @apply mt-10;
+    }
+    /* A link on its own under a heading, such as a contact method, gets a 44px target without moving the line. */
+    .page-prose h2 + p > a:only-child {
+        @apply py-3;
     }
     .page-prose li {
         @apply my-2;
@@ -554,27 +585,7 @@
                 transform: scaleX(1);
             }
         }
-        @keyframes timeline {
-            from {
-                transform: scaleY(0);
-            }
-            to {
-                transform: scaleY(1);
-            }
-        }
-        .experience::before {
-            content: '';
-            position: absolute;
-            left: -2px;
-            width: 2px;
-            inset-block: 0.5rem 0;
-            background: rgb(var(--color-accent));
-            transform-origin: top;
-            animation: timeline linear both;
-            animation-timeline: view();
-            animation-range: cover 15% cover 85%;
-        }
-        :is(.project-detail, .about)::before {
+        .project-detail::before {
             content: '';
             position: fixed;
             inset: 0 0 auto;

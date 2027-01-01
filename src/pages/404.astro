@@ -8,9 +8,10 @@ import Header from '../components/Header.astro';
     <article class="page">
         <Header title="Page not found">
             <p slot="nav" class="eyebrow">404</p>
-            <p slot="intro">There's nothing at this address. It may have moved, or the link may be mistyped.</p>
-            <div class="mt-4 sm:mt-6">
+            <p slot="intro">This page may have moved, or the address may be incorrect.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Button href="/">Back to home</Button>
+                <a class="text-link" href="/projects/">Browse projects</a>
             </div>
         </Header>
     </article>

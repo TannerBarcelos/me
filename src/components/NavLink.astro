@@ -47,7 +47,13 @@ const current = isActive ? (pathNorm === hrefNorm ? 'page' : 'location') : undef
     rel={newTab ? 'noopener noreferrer' : undefined}
     {...props}
 >
-    <slot />
-    {newTab && <span aria-hidden="true">↗</span>}
-    {newTab && <span class="sr-only">(opens in new tab)</span>}
+    {
+        newTab ? (
+            <span>
+                <slot />&nbsp;<span aria-hidden="true">↗</span> <span class="sr-only">(opens in new tab)</span>
+            </span>
+        ) : (
+            <slot />
+        )
+    }
 </a>

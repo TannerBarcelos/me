@@ -4,9 +4,9 @@ import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Button from '../components/Button.astro';
+import NavLink from '../components/NavLink.astro';
 import siteConfig from '../data/site-config';
 import { projectBadges } from '../data/project-tags';
-import { readKindToBadge } from '../data/read-kinds';
 import { activeProjects, sortReadsReadingNow } from '../utils/data-utils';
 
 const page = await getEntry('pages', 'about');
@@ -49,16 +49,11 @@ const resume = siteConfig.footerNavLinks?.find((l) => l.text === 'Resume');
 const linkedin = siteConfig.socialLinks?.find((l) => l.text === 'LinkedIn');
 const github = siteConfig.socialLinks?.find((l) => l.text === 'GitHub');
 
-const sectionLabel = 'mb-5 sm:mb-6';
-const cellBorder = 'border-main';
-const badgeBase = 'font-mono text-xs px-1.5 py-0.5 leading-tight';
-const inlineLink =
-    'underline underline-offset-[5px] decoration-dashed decoration-accent/35 hover:decoration-solid hover:decoration-accent/65 ';
+const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
 ---
 
 <BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} showHeader={false}>
-    <article class="about page space-y-14 sm:space-y-16">
-        {/* ── Intro ── */}
+    <article class="page">
         <Header title={title}>
             <Fragment slot="intro">
                 {about.intro.map((p) => <Fragment set:html={md(p)} />)}
@@ -66,11 +61,11 @@ const inlineLink =
 
             {
                 about.facts.length > 0 && (
-                    <dl class:list={['mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 border-l border-t', cellBorder]}>
+                    <dl class="facts mt-8 border-t border-main">
                         {about.facts.map((fact) => (
-                            <div class:list={['border-r border-b px-4 py-3 sm:px-5 sm:py-4', cellBorder]}>
-                                <dt class="font-mono text-xs text-muted">{fact.label}</dt>
-                                <dd class="mt-1 text-sm sm:text-[0.95rem] text-main">{fact.value}</dd>
+                            <div>
+                                <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                                <dd class="text-main">{fact.value}</dd>
                             </div>
                         ))}
                     </dl>
@@ -78,77 +73,56 @@ const inlineLink =
             }
         </Header>
 
-        {/* ── Metrics ── */}
         {
             about.metrics.length > 0 && (
-                <section aria-labelledby="about-impact">
-                    <h2 id="about-impact" class={sectionLabel}>
-                        Impact at Visa
-                    </h2>
-                    <div class:list={['grid grid-cols-1 border-l border-t bg-muted/15 dark:bg-muted/10', about.metrics.length % 3 === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2', cellBorder]}>
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>Impact at Visa</h2>
+                    </div>
+                    <dl class="facts">
                         {about.metrics.map((m) => (
-                            <div class:list={['border-r border-b px-5 py-6 sm:px-7 sm:py-8', cellBorder]}>
-                                <p class="font-mono text-2xl sm:text-3xl tracking-tight text-main whitespace-nowrap">{m.value}</p>
-                                <p class="mt-2 text-sm leading-relaxed text-muted max-w-xs">{m.label}</p>
+                            <div>
+                                <dt class="text-sm/6 text-muted">{m.label}</dt>
+                                <dd class="entry-title">{m.value}</dd>
                             </div>
                         ))}
-                    </div>
+                    </dl>
                 </section>
             )
         }
 
-        {/* ── Focus areas ── */}
         {
             focus.length > 0 && (
-                <section aria-labelledby="about-focus">
-                    <h2 id="about-focus" class={sectionLabel}>
-                        What I work on
-                    </h2>
-                    <div class="space-y-8">
-                        {focus.map((f) => (
-                            <div class="max-w-[42em]">
-                                <div>
-                                    <h3 class="font-sans text-xl sm:text-2xl font-medium tracking-tight text-main">{f.title}</h3>
-                                    <p class="mt-3 text-[1.05rem] leading-[1.75] text-main/85 max-w-2xl" set:html={f.bodyHtml} />
-                                    {f.linked.length > 0 && (
-                                        <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                                            {f.linked.map((p) => (
-                                                <li class="flex items-center gap-2">
-                                                    <a href={`/projects/${p.id}/`} class:list={['inline-flex min-h-8 items-center font-mono text-xs text-main hover:text-accent', inlineLink]}>
-                                                        {p.data.title.replace(/\s*\(.*\)$/, '')}
-                                                    </a>
-                                                    {projectBadges(p.data)
-                                                        .slice(0, 1)
-                                                        .map((b) => (
-                                                            <span class:list={[badgeBase, b.classes]}>{b.label}</span>
-                                                        ))}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            </div>
-                        ))}
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>What I work on</h2>
                     </div>
+                    {focus.map((f) => (
+                        <div class="entry">
+                            <h3 class="entry-title">{f.title}</h3>
+                            <p class="entry-description" set:html={f.bodyHtml} />
+                            {f.linked.map((p) => (
+                                <a href={`/projects/${p.id}/`} class="text-link mt-1">
+                                    {p.data.title.replace(/\s*\(.*\)$/, '')}
+                                </a>
+                            ))}
+                        </div>
+                    ))}
                 </section>
             )
         }
 
-        {/* ── Principles ── */}
         {
             about.principles.length > 0 && (
-                <section aria-labelledby="about-principles">
-                    <h2 id="about-principles" class={sectionLabel}>
-                        How I work
-                    </h2>
-                    <div class:list={['grid sm:grid-cols-2 border-l border-t', cellBorder]}>
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>How I work</h2>
+                    </div>
+                    <div class="columns">
                         {about.principles.map((p) => (
-                            <div class:list={['border-r border-b px-5 py-6 sm:px-7 sm:py-7', cellBorder]}>
-                                <h3 class="font-sans text-lg font-medium tracking-tight text-main">{p.title}</h3>
-                                <p
-                                    class="mt-2 text-[0.95rem] leading-[1.7] text-main/80 [&_a]:underline [&_a]:underline-offset-[3px] [&_a]:decoration-dashed [&_a]:decoration-accent/35 hover:[&_a]:decoration-solid"
-                                    set:html={mdInline(p.body)}
-                                />
+                            <div>
+                                <h3 class="entry-title">{p.title}</h3>
+                                <p class="entry-description" set:html={mdInline(p.body)} />
                             </div>
                         ))}
                     </div>
@@ -156,59 +130,46 @@ const inlineLink =
             )
         }
 
-        {/* ── Experience ── */}
         {
             about.experience.length > 0 && (
-                <section aria-labelledby="about-experience">
-                    <div class="flex items-baseline justify-between mb-5 sm:mb-6">
-                        <h2 id="about-experience">
-                            Experience
-                        </h2>
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>Experience</h2>
                         {resume && (
-                            <a href={resume.href} target="_blank" rel="noopener" class:list={['inline-flex items-center min-h-11 font-mono text-xs text-muted hover:text-main', inlineLink]}>
-                                full resume →
-                            </a>
+                            <NavLink href={resume.href} class="text-link" newTab>
+                                Full resume
+                            </NavLink>
                         )}
                     </div>
-                    <ol class:list={['experience relative border-l-2', cellBorder]}>
+                    <ol class="experience">
                         {about.experience.map((job) => (
-                            <li class="relative pl-6 sm:pl-8 pb-10 last:pb-0">
-                                <span
-                                    class="absolute -left-[5px] top-2 h-2 w-2 [background:rgb(var(--color-accent))]"
-                                    aria-hidden="true"
-                                />
-                                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                                    <h3 class="font-sans text-xl font-medium tracking-tight text-main">
-                                        {job.company}
-                                        <span class="text-muted font-normal"> · {job.role}</span>
-                                    </h3>
-                                    <p class="font-mono text-xs text-muted shrink-0">{job.period}</p>
+                            <li>
+                                <div class="sm:flex sm:justify-between sm:gap-6">
+                                    <div>
+                                        <h3 class="entry-title">{job.company}</h3>
+                                        <p class="entry-meta">{job.role}</p>
+                                    </div>
+                                    <div class="entry-meta shrink-0 sm:text-right">
+                                        <p>{job.period}</p>
+                                        {job.location && <p>{job.location}</p>}
+                                    </div>
                                 </div>
-                                {job.location && <p class="mt-1 font-mono text-xs text-muted">{job.location}</p>}
                                 {job.highlights.length > 0 && (
-                                    <ul class="mt-4 space-y-2.5 max-w-2xl">
+                                    <ul class="entry-description list-disc space-y-2 pl-5">
                                         {job.highlights.map((h) => (
-                                            <li class="relative pl-5 text-[0.95rem] leading-[1.7] text-main/85">
-                                                <span class="absolute left-0 top-0 font-mono text-muted select-none" aria-hidden="true">
-                                                    –
-                                                </span>
-                                                <Fragment set:html={mdInline(h)} />
-                                            </li>
+                                            <li set:html={mdInline(h)} />
                                         ))}
                                     </ul>
                                 )}
                             </li>
                         ))}
                         {about.education && (
-                            <li class="relative pl-6 sm:pl-8 pt-10">
-                                <span class:list={['absolute -left-[5px] top-12 h-2 w-2 border-2 bg-main', cellBorder]} aria-hidden="true" />
-                                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                                    <h3 class="font-sans text-lg font-medium tracking-tight text-main">
-                                        {about.education.school}
-                                        <span class="text-muted font-normal"> · {about.education.degree}</span>
-                                    </h3>
-                                    <p class="font-mono text-xs text-muted shrink-0">{about.education.year}</p>
+                            <li class="sm:flex sm:justify-between sm:gap-6">
+                                <div>
+                                    <h3 class="entry-title">{about.education.school}</h3>
+                                    <p class="entry-meta">{about.education.degree}</p>
                                 </div>
+                                <p class="entry-meta shrink-0">{about.education.year}</p>
                             </li>
                         )}
                     </ol>
@@ -216,27 +177,26 @@ const inlineLink =
             )
         }
 
-        {/* ── Currently ── */}
         {
             (building.length > 0 || readingNow.length > 0) && (
-                <section aria-labelledby="about-currently">
-                    <h2 id="about-currently" class={sectionLabel}>
-                        Currently
-                    </h2>
-                    <div class:list={['grid border-l border-t', building.length && readingNow.length && 'sm:grid-cols-2', cellBorder]}>
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>Currently</h2>
+                    </div>
+                    <div class="columns">
                         {building.length > 0 && (
-                            <div class:list={['border-r border-b px-5 py-6 sm:px-7', cellBorder]}>
-                                <p class="font-mono text-xs text-muted mb-4">Building</p>
-                                <ul class="space-y-3">
+                            <div>
+                                <h3 class="entry-title">Building</h3>
+                                <ul class="mt-2">
                                     {building.map((p) => (
-                                        <li class="flex items-center justify-between gap-3">
-                                            <a href={`/projects/${p.id}/`} class:list={['inline-flex items-center min-h-8 text-[0.95rem] text-main', inlineLink]}>
+                                        <li class="flex items-center gap-2">
+                                            <a href={`/projects/${p.id}/`} class="text-link">
                                                 {p.data.title}
                                             </a>
                                             {projectBadges(p.data)
                                                 .slice(0, 1)
                                                 .map((b) => (
-                                                    <span class:list={[badgeBase, 'shrink-0', b.classes]}>{b.label}</span>
+                                                    <span class:list={['badge', b.classes]}>{b.label}</span>
                                                 ))}
                                         </li>
                                     ))}
@@ -244,17 +204,18 @@ const inlineLink =
                             </div>
                         )}
                         {readingNow.length > 0 && (
-                            <div class:list={['border-r border-b px-5 py-6 sm:px-7', cellBorder]}>
-                                <p class="font-mono text-xs text-muted mb-4">Reading</p>
-                                <ul class="space-y-3">
-                                    {readingNow.map((r) => (
-                                        <li class="flex items-center justify-between gap-3">
-                                            <a href={`/reads/${r.slug}/`} class:list={['inline-flex items-center min-h-8 text-[0.95rem] text-main', inlineLink]}>
-                                                {r.data.title}
-                                            </a>
-                                            <span class:list={[badgeBase, 'shrink-0', readKindToBadge(r.data.kind).classes]}>
-                                                {readKindToBadge(r.data.kind).label}
-                                            </span>
+                            <div>
+                                <h3 class="entry-title">Reading</h3>
+                                <ul class="mt-2">
+                                    {readingNow.map(({ data }) => (
+                                        <li class="flex min-h-11 items-center text-sm">
+                                            {data.url ? (
+                                                <NavLink href={data.url} class="text-link" newTab>
+                                                    {data.title}
+                                                </NavLink>
+                                            ) : (
+                                                data.title
+                                            )}
                                         </li>
                                     ))}
                                 </ul>
@@ -265,19 +226,23 @@ const inlineLink =
             )
         }
 
-        {/* ── Links ── */}
-        <section aria-labelledby="about-elsewhere">
-            <h2 id="about-elsewhere" class={sectionLabel}>
-                Get in touch
-            </h2>
-            <p class="text-[1.05rem] leading-[1.75] text-main/85 max-w-2xl mb-8">
-                I like talking about AI products, frontend engineering, developer tools, and native Apple apps. Reach out if you are working on any of them.
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Get in touch</h2>
+            </div>
+            <p class="entry-description mt-6">
+                I like talking about AI products, frontend engineering, developer tools and native Apple apps. If you’re working on any of them, I’d love to
+                hear from you.
             </p>
-            <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 [&>*]:w-full [&>*]:sm:w-auto">
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <Button href="/contact/">Contact</Button>
-                {resume && <Button href={resume.href} target="_blank" variant="ghost">Resume</Button>}
-                {github && <Button href={github.href} target="_blank" variant="ghost">GitHub</Button>}
-                {linkedin && <Button href={linkedin.href} target="_blank" variant="ghost">LinkedIn</Button>}
+                {
+                    profileLinks.map((link) => (
+                        <NavLink href={link.href} class="text-link" newTab>
+                            {link.text}
+                        </NavLink>
+                    ))
+                }
             </div>
         </section>
     </article>
