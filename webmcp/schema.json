@@ -158,7 +158,7 @@
         },
         {
             "name": "get_life",
-            "description": "Returns Tanner's personal \"Life\" side: right-now snapshot, coffee setup/recipes/roasters/cafes, camping trips and kit, health and workout journey, and podcasts/listening rotation. Use for questions about hobbies, coffee, camping, fitness, or podcasts. Personal books are also in list_reads with shelf 'leisure'.",
+            "description": "Returns Tanner's personal \"Life\" side: right-now snapshot, coffee setup/recipes/roasters/cafes, camping trips and kit, health journey, home gym gear, and public training stats, plus podcasts, YouTube favorites, audiobooks, and work podcasts. Use for hobbies, coffee, camping, fitness, or listening. Personal books are also in list_reads with shelf 'leisure'.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -169,7 +169,7 @@
                     },
                     "query": {
                         "type": "string",
-                        "description": "Whole-word search across coffee gear, recipes, beans, cafes, camping trips, health phases, and podcasts."
+                        "description": "Whole-word search across coffee, camping, health, home gym gear, podcasts, YouTube favorites, audiobooks, and work podcasts."
                     },
                     "page": {
                         "type": "integer",

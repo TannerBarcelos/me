@@ -19,6 +19,7 @@ import { coffeeData } from '../data/life/coffee';
 import { campingData } from '../data/life/camping';
 import { healthData } from '../data/life/health';
 import { listeningData } from '../data/life/listening';
+import { loadPublicTrainingStats } from '../loaders/workouts';
 import type { ContentSection, ProjectRecord, ReadRecord, SiteData } from '../webmcp/site-data';
 import { activeProjects, archivedProjects, sortFeaturedProjects, sortReadsByAddedDesc } from '../utils/data-utils';
 import { readsShelfPath } from '../utils/reads-links';
@@ -60,6 +61,8 @@ function toSections(body: string): ContentSection[] {
 export const GET: APIRoute = async () => {
     const about = (await getEntry('pages', 'about'))?.data.about;
     if (!about) throw new Error('pages/about.md must define an `about` block');
+
+    const trainingStats = await loadPublicTrainingStats();
 
     const contact = await getEntry('pages', 'contact');
     const email = contact?.body.match(/mailto:([^)\s]+)/)?.[1];
@@ -212,6 +215,23 @@ export const GET: APIRoute = async () => {
             health: {
                 intro: cleanMarkdown(healthData.intro),
                 facts: healthData.facts.map((f) => ({ label: f.label, value: f.value })),
+                // Strictly sanitized aggregate stats only (omit raw 84-day grid and never expose PRs/exercises/routes).
+                stats: {
+                    source: trainingStats.source,
+                    updatedAt: trainingStats.updatedAt,
+                    weeklyVolumeLbs: trainingStats.weeklyVolumeLbs,
+                    weeklySets: trainingStats.weeklySets,
+                    weeklySessions: trainingStats.weeklySessions,
+                    milesThisYear: trainingStats.milesThisYear,
+                    workoutStreakDays: trainingStats.workoutStreakDays,
+                    workoutStreakWeeks: trainingStats.workoutStreakWeeks
+                },
+                gym: healthData.gym.map((g) => ({
+                    name: g.name,
+                    category: g.category,
+                    role: g.role,
+                    summary: cleanMarkdown(g.summary)
+                })),
                 journey: healthData.journey.map((j) => ({
                     phase: j.phase,
                     period: j.period,
@@ -230,10 +250,17 @@ export const GET: APIRoute = async () => {
                     cadence: p.cadence,
                     summary: cleanMarkdown(p.summary)
                 })),
-                rotation: listeningData.rotation.map((r) => ({
-                    title: r.title,
-                    artist: r.artist,
-                    note: cleanMarkdown(r.note)
+                youtube: listeningData.youtube.map((y) => ({
+                    title: y.title,
+                    topic: y.topic,
+                    summary: cleanMarkdown(y.summary)
+                })),
+                workPodcasts: listeningData.workPodcasts.map((p) => ({
+                    title: p.title,
+                    host: p.host,
+                    queue: p.queue,
+                    cadence: p.cadence,
+                    summary: cleanMarkdown(p.summary)
                 }))
             }
         }

@@ -1,6 +1,7 @@
 /**
  * Sharp-corner badge styles for the Personal ("Life") sub-site.
  * Strictly mirrors `project-tags.ts` and `read-kinds.ts`: border + low-opacity tint + dark: pairs, zero border-radius.
+ * Every utility string reuses an existing palette entry from `project-tags.ts` or `read-kinds.ts` so inline CSS stays lean.
  */
 
 export type BadgeSpec = { label: string; classes: string };
@@ -46,13 +47,14 @@ export const coffeeGearBadge: Record<CoffeeGearCategory, BadgeSpec> = {
     'daily-driver': { label: 'daily driver', classes: indigo }
 };
 
-export const COFFEE_PROCESS_IDS = ['washed', 'natural', 'honey', 'anaerobic'] as const;
+export const COFFEE_PROCESS_IDS = ['blend', 'washed', 'natural', 'honey', 'anaerobic'] as const;
 export type CoffeeProcess = (typeof COFFEE_PROCESS_IDS)[number];
 
 export const coffeeProcessBadge: Record<CoffeeProcess, BadgeSpec> = {
+    blend: { label: 'blend', classes: amber },
     washed: { label: 'washed', classes: sky },
     natural: { label: 'natural', classes: orange },
-    honey: { label: 'honey', classes: amber },
+    honey: { label: 'honey', classes: stone },
     anaerobic: { label: 'anaerobic', classes: violet }
 };
 
@@ -74,13 +76,36 @@ export const campTripStatusBadge: Record<CampTripStatus, BadgeSpec> = {
     planned: { label: 'planned', classes: zinc }
 };
 
-export const LISTENING_QUEUE_IDS = ['tech', 'history', 'health', 'coffee', 'storytelling'] as const;
+export const HOME_GYM_CATEGORY_IDS = ['strength', 'cardio', 'accessories'] as const;
+export type HomeGymCategory = (typeof HOME_GYM_CATEGORY_IDS)[number];
+
+export const homeGymBadge: Record<HomeGymCategory, BadgeSpec> = {
+    strength: { label: 'strength', classes: amber },
+    cardio: { label: 'cardio', classes: emerald },
+    accessories: { label: 'accessories', classes: zinc }
+};
+
+export const LISTENING_QUEUE_IDS = [
+    'interviews',
+    'mystery',
+    'tech',
+    'history',
+    'health',
+    'coffee',
+    'sports',
+    'cooking',
+    'storytelling'
+] as const;
 export type ListeningQueueId = (typeof LISTENING_QUEUE_IDS)[number];
 
 export const listeningQueueBadge: Record<ListeningQueueId, BadgeSpec> = {
-    tech: { label: 'tech & ai', classes: indigo },
+    interviews: { label: 'interviews', classes: sky },
+    mystery: { label: 'mystery', classes: violet },
+    tech: { label: 'tech', classes: indigo },
     history: { label: 'history', classes: amber },
-    health: { label: 'health', classes: emerald },
+    health: { label: 'health & gym', classes: emerald },
     coffee: { label: 'coffee', classes: orange },
+    sports: { label: 'sports', classes: cyan },
+    cooking: { label: 'bbq & food', classes: amber },
     storytelling: { label: 'stories', classes: sky }
 };

@@ -7,6 +7,7 @@ import type {
     CoffeeBeanStatus,
     CoffeeGearCategory,
     CoffeeProcess,
+    HomeGymCategory,
     ListeningQueueId
 } from '../life-tags';
 
@@ -86,6 +87,14 @@ export type CampingData = {
     kit: CampHabitItem[];
 };
 
+export type HomeGymItem = {
+    name: string;
+    category: HomeGymCategory;
+    role: string;
+    summary: string;
+    notes: string[];
+};
+
 export type HealthPhase = {
     phase: string;
     period: string;
@@ -101,9 +110,36 @@ export type HealthBlock = {
 export type HealthData = {
     intro: string;
     facts: FactItem[];
+    gym: HomeGymItem[];
     journey: HealthPhase[];
     routine: HealthBlock[];
     principles: HealthBlock[];
+};
+
+export type ActivityDayKind = 'rest' | 'strength' | 'cardio' | 'both';
+
+export type ActivityDay = {
+    /** ISO calendar date YYYY-MM-DD. */
+    date: string;
+    kind: ActivityDayKind;
+};
+
+/**
+ * Strictly sanitized public workout stats built from Hevy + Strava (or local fallback when unset).
+ * Privacy rule: NEVER include PRs, exercise weights/names, workout titles, GPS coordinates, or route polylines.
+ */
+export type PublicTrainingStats = {
+    source: 'live' | 'fallback';
+    sources: { hevy: boolean; strava: boolean };
+    updatedAt: string;
+    weeklyVolumeLbs: number;
+    weeklySets: number;
+    weeklySessions: number;
+    milesThisYear: number;
+    workoutStreakDays: number;
+    workoutStreakWeeks: number;
+    /** Last 12 weeks (84 days), oldest to newest. */
+    days: ActivityDay[];
 };
 
 export type PodcastEntry = {
@@ -115,15 +151,16 @@ export type PodcastEntry = {
     url?: string;
 };
 
-export type RotationRecord = {
+export type YouTubeChannelEntry = {
     title: string;
-    artist: string;
-    note: string;
+    topic: ListeningQueueId;
+    summary: string;
     url?: string;
 };
 
 export type ListeningData = {
     intro: string;
     podcasts: PodcastEntry[];
-    rotation: RotationRecord[];
+    youtube: YouTubeChannelEntry[];
+    workPodcasts: PodcastEntry[];
 };

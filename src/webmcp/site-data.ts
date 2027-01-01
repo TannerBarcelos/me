@@ -96,6 +96,17 @@ export type LifeData = {
     health: {
         intro: string;
         facts: { label: string; value: string }[];
+        stats: {
+            source: 'live' | 'fallback';
+            updatedAt: string;
+            weeklyVolumeLbs: number;
+            weeklySets: number;
+            weeklySessions: number;
+            milesThisYear: number;
+            workoutStreakDays: number;
+            workoutStreakWeeks: number;
+        };
+        gym: { name: string; category: string; role: string; summary: string }[];
         journey: { phase: string; period: string; focus: string; highlights: string[] }[];
         routine: { title: string; body: string }[];
         principles: { title: string; body: string }[];
@@ -103,7 +114,8 @@ export type LifeData = {
     listening: {
         intro: string;
         podcasts: { title: string; host: string; queue: string; cadence: string; summary: string }[];
-        rotation: { title: string; artist: string; note: string }[];
+        youtube: { title: string; topic: string; summary: string }[];
+        workPodcasts: { title: string; host: string; queue: string; cadence: string; summary: string }[];
     };
 };
 

@@ -1,12 +1,82 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
 import Header from '../../components/Header.astro';
 import { healthData } from '../../data/life/health';
+import { homeGymBadge } from '../../data/life-tags';
+import type { ActivityDayKind } from '../../data/life/types';
+import { loadPublicTrainingStats } from '../../loaders/workouts';
+import { syncLifeHealth } from '../../utils/life-health-sync';
+
+const stats = await loadPublicTrainingStats();
+const activeDays = stats.days.filter((day) => day.kind !== 'rest').length;
+
+const sourceStatus =
+    stats.source === 'fallback'
+        ? 'Sample snapshot · connects to Hevy & Strava'
+        : stats.sources.hevy && stats.sources.strava
+          ? 'Hevy + Strava'
+          : stats.sources.hevy
+            ? 'Hevy'
+            : 'Strava';
+
+const dayKindLabel: Record<ActivityDayKind, string> = {
+    rest: 'Rest',
+    strength: 'Lifting',
+    cardio: 'Cardio',
+    both: 'Lifting & cardio'
+};
+
+const shortDateFormatter = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC'
+});
+
+const formatShortDate = (isoDate: string) => shortDateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
+const firstDay = stats.days[0]?.date;
+const lastDay = stats.days[stats.days.length - 1]?.date;
+const dateRangeLabel = firstDay && lastDay ? `${formatShortDate(firstDay)} – ${formatShortDate(lastDay)}` : 'Last 12 weeks';
+
+const trainingFacts = [
+    {
+        label: 'Weekly volume',
+        value: `${stats.weeklyVolumeLbs.toLocaleString('en-US')} lb · ${stats.weeklySets} ${stats.weeklySets === 1 ? 'set' : 'sets'}`
+    },
+    {
+        label: 'Miles this year',
+        value: `${stats.milesThisYear.toFixed(1)} mi`
+    },
+    {
+        label: 'Workout streak',
+        value: `${stats.workoutStreakDays} ${stats.workoutStreakDays === 1 ? 'day' : 'days'} · ${stats.workoutStreakWeeks} ${stats.workoutStreakWeeks === 1 ? 'wk' : 'wks'}`
+    },
+    {
+        label: 'Active days (12w)',
+        value: `${activeDays} / ${stats.days.length}`
+    }
+];
+
+const viewTabs = [
+    { id: 'combined', label: 'Combined', href: '/life/health/' },
+    { id: 'strength', label: 'Lifting', href: '/life/health/?view=strength' },
+    { id: 'cardio', label: 'Cardio', href: '/life/health/?view=cardio' }
+];
+
+const legendItems: { kind: ActivityDayKind; label: string }[] = [
+    { kind: 'rest', label: 'Rest' },
+    { kind: 'strength', label: 'Lifting' },
+    { kind: 'cardio', label: 'Cardio' },
+    { kind: 'both', label: 'Both' }
+];
+
+const gymItems = healthData.gym ?? [];
+const gridAriaLabel = `12-week training activity grid (${dateRangeLabel}): ${activeDays} of ${stats.days.length} active days`;
 ---
 
 <BaseLayout
     title="Health & training"
-    description="Sustainable strength training, Zone 2 running, weekly rhythm, and the habits that actually stuck."
+    description="Garage gym setup, 12-week public training log from Hevy and Strava, progression timeline, and weekly rhythm."
     section="life"
 >
     <article class="page">
@@ -23,6 +93,105 @@ import { healthData } from '../../data/life/health';
                 }
             </dl>
         </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Training log</h2>
+                <p class="shrink-0 text-right font-mono text-xs text-muted">{sourceStatus}</p>
+            </div>
+
+            <dl class="facts">
+                {
+                    trainingFacts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main tabular-nums">{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <div class="mt-6" data-health-activity-root data-activity-view="combined">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <nav aria-label="Activity view">
+                        <div class="flex flex-wrap gap-2">
+                            {
+                                viewTabs.map((tab) => (
+                                    <a
+                                        href={tab.href}
+                                        data-activity-view-tab={tab.id}
+                                        aria-current={tab.id === 'combined' ? 'page' : undefined}
+                                        class="filter px-4 text-sm"
+                                    >
+                                        {tab.label}
+                                    </a>
+                                ))
+                            }
+                        </div>
+                    </nav>
+                    <p class="font-mono text-xs text-muted tabular-nums" data-activity-view-summary>
+                        {activeDays} / {stats.days.length} active days
+                    </p>
+                </div>
+
+                <div class="health-grid-wrap mt-4">
+                    <div class="health-grid" role="img" aria-label={gridAriaLabel}>
+                        {
+                            stats.days.map((day) => (
+                                <span
+                                    class="health-cell"
+                                    data-day-kind={day.kind}
+                                    title={`${day.date} · ${dayKindLabel[day.kind]}`}
+                                />
+                            ))
+                        }
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-muted">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            {
+                                legendItems.map((item) => (
+                                    <span class="health-legend-item">
+                                        <span class="health-swatch shrink-0" data-legend-kind={item.kind} aria-hidden="true" />
+                                        <span>{item.label}</span>
+                                    </span>
+                                ))
+                            }
+                        </div>
+                        <span class="tabular-nums">{dateRangeLabel}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {
+            gymItems.length > 0 && (
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>Home gym</h2>
+                    </div>
+                    {gymItems.map((item) => (
+                        <article class="entry">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">{item.name}</h3>
+                                <Badge {...homeGymBadge[item.category]} />
+                            </div>
+                            <p class="entry-meta">{item.role}</p>
+                            <p class="entry-description">{item.summary}</p>
+                            {item.notes.length > 0 && (
+                                <details class="disclosure mt-2">
+                                    <summary>Details</summary>
+                                    <ul class="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm/6 text-muted">
+                                        {item.notes.map((note) => (
+                                            <li>{note}</li>
+                                        ))}
+                                    </ul>
+                                </details>
+                            )}
+                        </article>
+                    ))}
+                </section>
+            )
+        }
 
         <section class="page-section">
             <div class="section-title">
@@ -84,4 +253,74 @@ import { healthData } from '../../data/life/health';
             </div>
         </section>
     </article>
+
+    {/* Runs while the page is parsed so deep links highlight the chosen view before first paint. */}
+    <script is:inline set:html={`(${syncLifeHealth})(document, new URL(location.href));`} />
+    <script>
+        import { syncLifeHealth } from '../../utils/life-health-sync';
+        document.addEventListener('astro:before-swap', (event) => syncLifeHealth(event.newDocument, event.to));
+    </script>
 </BaseLayout>
+
+<style>
+    .health-grid-wrap {
+        max-width: 24rem;
+    }
+
+    .health-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: repeat(7, 1fr);
+        gap: 4px;
+    }
+
+    .health-cell {
+        display: block;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgb(var(--color-border-main) / 0.8);
+        background: rgb(var(--color-bg-muted) / 0.55);
+    }
+
+    .health-swatch {
+        display: block;
+        width: 0.625rem;
+        height: 0.625rem;
+        border: 1px solid rgb(var(--color-border-main) / 0.8);
+        background: rgb(var(--color-bg-muted) / 0.55);
+    }
+
+    .health-cell[data-day-kind='strength'],
+    .health-swatch[data-legend-kind='strength'] {
+        border-color: rgb(var(--color-accent) / 0.68);
+        background: rgb(var(--color-accent) / 0.34);
+    }
+
+    .health-cell[data-day-kind='cardio'],
+    .health-swatch[data-legend-kind='cardio'] {
+        border-color: rgb(var(--color-text-muted) / 0.72);
+        background: rgb(var(--color-text-muted) / 0.36);
+    }
+
+    .health-cell[data-day-kind='both'],
+    .health-swatch[data-legend-kind='both'] {
+        border-color: rgb(var(--color-accent));
+        background: rgb(var(--color-accent));
+    }
+
+    .health-cell[data-dimmed='true'] {
+        opacity: 0.18;
+    }
+
+    .health-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .health-cell {
+            transition: opacity var(--motion-color);
+        }
+    }
+</style>

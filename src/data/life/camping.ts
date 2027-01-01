@@ -5,114 +5,124 @@ import type { CampingData } from './types';
  * Add new trips to the top of `trips` with `status: 'favorite' | 'would-go-back' | 'planned'`.
  */
 export const campingData: CampingData = {
-    intro: 'Most weekends we get away, we hitch up the travel trailer and head for the coast or the Sierra. Long stretches of two-lane highway and zero cell signal are the whole point.',
+    intro: 'When we want a weekend out of town, we hitch the 2021 Forest River No Boundaries NB19.8 to the Tahoe and head for Bay Area parks, redwoods, or the coast. Cooking outdoors, making camp coffee, and sitting by the fire with little or no cell service is the whole point.',
     facts: [
-        { label: 'Setup', value: 'Towable travel trailer' },
-        { label: 'Home base', value: 'San Jose, CA' },
-        { label: 'Go-to radius', value: '2–4 hours — coast & Sierra' },
-        { label: 'Connectivity', value: 'Offline first' }
+        { label: 'Trailer', value: '2021 Forest River No Boundaries NB19.8, Rogue River Edition' },
+        { label: 'Tow vehicle', value: '2017 Chevy Tahoe LT 5.3L V8' },
+        { label: 'Key upgrade', value: 'Weight-distribution hitch' },
+        { label: 'Never without', value: 'Camp coffee, fire pit & outdoor cook kit' }
     ],
     trips: [
         {
-            campground: 'Pfeiffer Big Sur State Park',
-            region: 'Big Sur Coast, CA',
+            campground: 'Del Valle Regional Park',
+            region: 'Livermore, CA',
+            dates: 'Oct 2026',
+            status: 'favorite',
+            site: 'Sites 080–081',
+            summary:
+                'Returned to Del Valle for a fall weekend across sites 080–081 — an easy tow from San Jose with quiet hills, lake views, and crisp October nights.',
+            notes: [
+                'First trip back after our Sep 2025 stay at Site 034 — and an ideal shakedown run right after picking up the 2021 NB19.8 in October 2026.',
+                'Short tow from home makes it easy to pull in before dark and settle straight into camp.',
+                'Cool autumn evenings are ideal for the fire pit and cooking dinner outside on the two-burner stove.'
+            ]
+        },
+        {
+            campground: 'Harbor Village RV Park',
+            region: 'Half Moon Bay, CA',
+            dates: 'Jul 2026',
+            status: 'would-go-back',
+            summary:
+                'Coastal summer getaway right next to Pillar Point Harbor — cool ocean air when the South Bay heats up, with easy access to the harbor and coastal trail.',
+            notes: [
+                'Pack layers even in July once the marine fog settles over Half Moon Bay.',
+                'Bringing bikes on the 4-bike hitch rack makes getting around the harbor and coastal path effortless.'
+            ]
+        },
+        {
+            campground: 'Cotillion Gardens RV Park',
+            region: 'Felton, CA',
+            dates: 'Apr 2026',
+            status: 'would-go-back',
+            site: 'Site T4',
+            summary: 'Tucked under Santa Cruz Mountains redwoods in Felton, minutes from Henry Cowell and a quick trip over Highway 17 from San Jose.',
+            notes: [
+                'Tall redwood shade keeps the site cool and quiet throughout the weekend.',
+                'Weight-distribution hitch earns its keep climbing and descending Highway 17 into the redwoods.'
+            ]
+        },
+        {
+            campground: 'Uvas Canyon County Park',
+            region: 'Morgan Hill, CA',
+            dates: 'Apr 2026',
+            status: 'would-go-back',
+            site: 'Site 18',
+            summary: 'Spring creekside weekend close to home in the eastern Santa Cruz Mountains, with waterfall trails starting right from camp.',
+            notes: [
+                'April is prime time for the canyon trails while the creeks and waterfalls are running.',
+                'Cell service drops out heading up the canyon — keep bookings and setup checklists offline before turning off the main road.'
+            ]
+        },
+        {
+            campground: 'Casa de Fruta RV Park',
+            region: 'Hollister, CA',
             dates: 'Oct 2025',
-            status: 'favorite',
-            site: 'Loop C · Site 118',
-            summary: 'Redwoods along the Big Sur River, crisp 45°F mornings, and complete quiet once day-trippers leave Highway 1.',
-            notes: [
-                'Zero cell signal inside the park — download maps, booking confirmations, and trailer checklists before leaving Carmel.',
-                'Approach turns near the lower loops are tight with low branches; take them slow with a spotter.',
-                'Wood smoke settles into the canyon at dusk, and the river trail starts a five-minute walk from camp.'
-            ]
-        },
-        {
-            campground: 'Sunset State Beach',
-            region: 'Monterey Bay, CA',
-            dates: 'Aug 2025',
             status: 'would-go-back',
-            site: 'Dunes Loop · Site 42',
-            summary: 'Easy 75-minute tow from San Jose with wide back-in pads, dune trails straight to the surf, and reliable marine fog.',
+            summary:
+                'Easy early-fall weekend off Pacheco Pass — straightforward drive, full hookups, and low-stress setup.',
             notes: [
-                'Afternoon wind picks up around 2 p.m. — pull the awning in before heading down to the beach.',
-                'Pack sweatshirts and a beanie even in August once the fog rolls back over the dunes.',
-                'The dump station line builds quickly after 9:30 a.m. on Sunday; pack up early if heading straight home.'
+                'Simple route and level pads make it an easy weekend trip when you just want to get outside.',
+                'Good spot to dial in the outdoor kitchen flow and camp pour-over routine.'
             ]
         },
         {
-            campground: 'Pinecrest Campground',
-            region: 'Stanislaus National Forest, CA',
-            dates: 'Jul 2025',
-            status: 'favorite',
-            site: 'Loop B · Site 64',
-            summary: 'High-country pines at 5,600 feet, clear granite water, and the four-mile trail around Pinecrest Lake before the crowd wakes up.',
-            notes: [
-                'Summer weekends book out within seconds six months ahead on Recreation.gov.',
-                'Heavy pine shade keeps the trailer cool all afternoon without needing shore power or A/C.',
-                'Strict bear-box discipline — nothing scented stays out on the picnic table overnight.'
-            ]
-        },
-        {
-            campground: 'Pinnacles Campground',
-            region: 'Pinnacles National Park, CA',
-            dates: 'Apr 2025',
+            campground: 'Del Valle Regional Park',
+            region: 'Livermore, CA',
+            dates: 'Sep 2025',
             status: 'would-go-back',
-            site: 'Loop D · Site 91',
-            summary: 'Spring wildflowers, talus caves, and wide-open desert skies less than two hours south of San Jose.',
+            site: 'Site 034',
+            summary:
+                'Late-summer weekend in the East Bay hills — close enough to San Jose for an easy Friday evening arrival and a full weekend outside.',
             notes: [
-                'Best visited in spring or late fall — summer valley heat clears 100°F by early afternoon.',
-                'Pack headlamps with fresh batteries for Bear Gulch Cave and start the High Peaks loop early.',
-                'Raccoons and coyotes make rounds through the loop right after dark; stow cooler latches and trash.'
-            ]
-        },
-        {
-            campground: 'Kirk Creek Campground',
-            region: 'Southern Big Sur, CA',
-            dates: 'Fall 2026',
-            status: 'planned',
-            site: 'Ocean bluff target',
-            summary: 'Cliffside sites perched straight above the Pacific on Highway 1 — high on the list once reservations and coastal road status line up.',
-            notes: [
-                'Dry camping only with no hookups; top off fresh water and empty tanks before turning onto Highway 1.',
-                'Length limits are strict on bluff pads — verify exact pad length and turn radius before booking.',
-                'Exposed coastal wind means stove windscreens and extra layers are mandatory.'
+                'Easy drive from the South Bay with quiet evenings and trails around the reservoir.',
+                'Good enough stay that Del Valle became a repeat favorite the next fall.'
             ]
         }
     ],
     rituals: [
         {
-            title: 'Arrival checklist',
-            body: 'Chock the wheels before touching the hitch, level side-to-side first, feel the tires and hubs for heat, then connect power and water in the same order every trip.'
+            title: 'Hitch & wheel-chock arrival',
+            body: 'Wheel chocks go down before touching the weight-distribution hitch, followed by leveling and hookups in the same order every trip — the offline checklist habit that led directly to building RoamReady.'
         },
         {
             title: 'Morning camp coffee',
-            body: 'Boil kettle water on the stove while the fog clears, hand-grind 16g on the Comandante, and press an AeroPress before looking at the day’s trail map.'
+            body: 'Boil water on the Coleman two-burner in the Sea to Summit Frontier 1.1L kettle, hand-grind beans from the AirScape canister with the COLETTI Crag, and pour a Vandroop V60 while camp is still quiet.'
         },
         {
-            title: 'Evening wind-down',
-            body: 'Cook something simple in cast iron, clear food away before dusk, walk the campground loop once lanterns come on, and read a few chapters in print without a phone.'
+            title: 'Cooking outdoors',
+            body: 'Set up the Mountain Summit Gear roll-top table outside with the Coleman Triton stove and Stanley Wildfare Go cook set so breakfast and dinner stay in the open air.'
         },
         {
-            title: 'Teardown & walk-around',
-            body: 'Work the teardown list line by line: latches, roof vents, stabilizers, chocks, breakaway cable, brake lights, and one slow walk around the whole rig before rolling out.'
+            title: 'Fire pit evenings',
+            body: 'Phones stay put away after dusk — a good fire pit, cool night air, and an unhurried teardown walk-around the next morning.'
         }
     ],
     kit: [
         {
-            title: 'Leveling & hitch gear',
-            body: 'Wheel chocks, curved leveling blocks, tongue jack pad, torque wrench for lug checks, and a headlamp that never leaves the front pass-through bin.'
+            title: 'Hitch, chocks & bikes',
+            body: 'Weight-distribution hitch for steady towing behind the 2017 Chevy Tahoe LT 5.3L V8, heavy-duty wheel chocks, and a 4-bike hitch rack for campground loops and coastal paths.'
         },
         {
-            title: 'Offline manuals & docs',
-            body: 'Printed registration, insurance, and trailer manual backed up on the phone so fuse maps and water-heater steps are always reachable with zero signal.'
+            title: 'Outdoor kitchen',
+            body: 'Coleman Triton 2-burner stove, Mountain Summit Gear roll-top table, and Stanley Wildfare Go cook set — everything needed to cook outdoors without crowding the trailer.'
         },
         {
-            title: 'Camp kitchen',
-            body: '10-inch cast iron skillet, stovetop kettle, AeroPress, Comandante hand grinder, one sharp chef’s knife, and biodegradable soap that rinses fast on limited tank water.'
+            title: 'Camp coffee kit',
+            body: 'Vandroop collapsible dripper, COLETTI Crag hand grinder, Sea to Summit Frontier 1.1L kettle, and an AirScape canister to keep whole beans fresh all weekend.'
         },
         {
-            title: 'Power, water & spares',
-            body: 'Surge protector with polarity check, 30-to-15-amp dogbone adapter, 50-foot drinking-water hose with inline carbon filter, extra fuses, and a basic socket set.'
+            title: 'Fire pit & offline docs',
+            body: 'Fire pit essentials, camp chairs, hookup basics, and offline manuals, bookings, and setup checklists saved on-device in RoamReady.'
         }
     ]
 };

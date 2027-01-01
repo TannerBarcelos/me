@@ -8,7 +8,6 @@ import siteConfig from '../../data/site-config';
 import { lifeNow } from '../../data/life/now';
 import { coffeeData } from '../../data/life/coffee';
 import { campingData } from '../../data/life/camping';
-import { healthData } from '../../data/life/health';
 import { listeningData } from '../../data/life/listening';
 import { coffeeBeanStatusBadge, coffeeProcessBadge } from '../../data/life-tags';
 import { sortLeisureReads } from '../../utils/data-utils';
@@ -21,9 +20,8 @@ const readingNow = reads
 const beansInRotation = coffeeData.beans.filter((b) => b.status === 'in-rotation');
 const baselineRecipe = coffeeData.recipes[0];
 const lastTrip = campingData.trips.find((t) => t.status !== 'planned') ?? campingData.trips[0];
-const rotationPreview = listeningData.podcasts
-    .slice(0, 2)
-    .map((p) => p.title)
+const listeningPreview = [listeningData.podcasts[0]?.title, listeningData.podcasts.find((p) => p.queue === 'tech')?.title]
+    .filter(Boolean)
     .join(', ');
 ---
 
@@ -59,7 +57,7 @@ const rotationPreview = listeningData.podcasts
             <h2>Right now</h2>
             <span class="font-mono text-xs text-muted">Updated {lifeNow.updated}</span>
         </div>
-        <dl class="facts">
+        <dl class="columns">
             {
                 lifeNow.snapshot.map((fact) => (
                     <div>
@@ -121,19 +119,19 @@ const rotationPreview = listeningData.podcasts
         <a class="link-row" href="/life/camping/">
             <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Camping</span>
             <span class="shrink-0 text-right font-mono text-xs text-muted">
-                Travel trailer{lastTrip ? ` · Last out: ${lastTrip.campground}` : ''}
+                2021 NB19.8{lastTrip ? ` · Last out: ${lastTrip.campground}` : ''}
             </span>
         </a>
         <a class="link-row" href="/life/health/">
             <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Health &amp; training</span>
             <span class="shrink-0 text-right font-mono text-xs text-muted">
-                {healthData.facts[0]?.value} · {healthData.facts[1]?.value}
+                PPL 4x/week · Garage gym
             </span>
         </a>
         <a class="link-row" href="/life/listening/">
-            <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Podcasts &amp; listening</span>
+            <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Listening &amp; watching</span>
             <span class="shrink-0 text-right font-mono text-xs text-muted">
-                {rotationPreview} &amp; audiobooks
+                {listeningPreview} &amp; YouTube
             </span>
         </a>
     </section>

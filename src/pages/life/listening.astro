@@ -14,12 +14,12 @@ const audiobooks = (await getCollection('reads'))
 ---
 
 <BaseLayout
-    title="Listening"
-    description="Podcast queues in rotation, current audiobooks, and albums that stay on repeat."
+    title="Listening & watching"
+    description="Podcasts in rotation, favorite YouTube channels, audiobooks, and engineering shows."
     section="life"
 >
     <article class="page">
-        <Header title="Listening">
+        <Header title="Listening & watching">
             <Fragment slot="intro">
                 <p>{listeningData.intro}</p>
                 <p>
@@ -31,7 +31,7 @@ const audiobooks = (await getCollection('reads'))
 
         <section class="page-section">
             <div class="section-title">
-                <h2>Podcasts in rotation</h2>
+                <h2>Podcasts</h2>
             </div>
             {
                 listeningData.podcasts.map((podcast) => (
@@ -67,6 +67,40 @@ const audiobooks = (await getCollection('reads'))
 
         <section class="page-section">
             <div class="section-title">
+                <h2>YouTube favorites</h2>
+            </div>
+            {
+                listeningData.youtube.map((channel) => (
+                    <article class="reading-row compact">
+                        <div class="min-w-0">
+                            <h3 class="entry-title">
+                                {channel.url ? (
+                                    <a
+                                        href={channel.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                    >
+                                        {channel.title}{' '}
+                                        <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                        <span class="sr-only">(opens in new tab)</span>
+                                    </a>
+                                ) : (
+                                    channel.title
+                                )}
+                            </h3>
+                            <p class="entry-meta">{channel.summary}</p>
+                        </div>
+                        <div class="reading-foot">
+                            <Badge {...listeningQueueBadge[channel.topic]} />
+                        </div>
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
                 <h2>Audiobooks</h2>
                 <a class="text-link" href="/life/books/">All books</a>
             </div>
@@ -81,31 +115,37 @@ const audiobooks = (await getCollection('reads'))
 
         <section class="page-section">
             <div class="section-title">
-                <h2>Albums &amp; playlists on repeat</h2>
+                <h2>Work &amp; engineering podcasts</h2>
             </div>
             {
-                listeningData.rotation.map((record) =>
-                    record.url ? (
-                        <a class="link-row" href={record.url} target="_blank" rel="noopener noreferrer">
-                            <div class="min-w-0">
-                                <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">{record.title}</span>
-                                <span class="entry-meta block">{record.note}</span>
+                listeningData.workPodcasts.map((podcast) => (
+                    <article class="entry">
+                        <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">
+                                    {podcast.url ? (
+                                        <a
+                                            href={podcast.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                        >
+                                            {podcast.title}{' '}
+                                            <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                            <span class="sr-only">(opens in new tab)</span>
+                                        </a>
+                                    ) : (
+                                        podcast.title
+                                    )}
+                                </h3>
+                                <Badge {...listeningQueueBadge[podcast.queue]} />
                             </div>
-                            <span class="shrink-0 text-right font-mono text-xs text-muted">
-                                {record.artist} <span aria-hidden="true">↗</span>
-                                <span class="sr-only">(opens in new tab)</span>
-                            </span>
-                        </a>
-                    ) : (
-                        <div class="link-row">
-                            <div class="min-w-0">
-                                <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">{record.title}</span>
-                                <span class="entry-meta block">{record.note}</span>
-                            </div>
-                            <span class="shrink-0 text-right font-mono text-xs text-muted">{record.artist}</span>
+                            <p class="entry-meta shrink-0 font-mono text-xs sm:mt-0 sm:text-right">{podcast.cadence}</p>
                         </div>
-                    )
-                )
+                        <p class="entry-meta">{podcast.host}</p>
+                        <p class="entry-description">{podcast.summary}</p>
+                    </article>
+                ))
             }
         </section>
     </article>

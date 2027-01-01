@@ -570,25 +570,36 @@ function buildLifeEntries(data: SiteData): LifeEntry[] {
             item: { type: 'kit', title: clip(k.title, 45), body: clip(k.body, 145) },
             searchText: `camping kit gear ${k.title} ${k.body}`
         })),
+        ...(life.health.gym ?? []).map((g) => ({
+            topic: 'health' as const,
+            item: {
+                type: 'gym',
+                name: clip(g.name, 42),
+                category: g.category,
+                role: clip(g.role, 32),
+                summary: clip(g.summary, 90)
+            },
+            searchText: `health fitness workout home gym gear ${g.name} ${g.category} ${g.role} ${g.summary}`
+        })),
         ...life.health.journey.map((j) => ({
             topic: 'health' as const,
             item: {
                 type: 'journey',
-                phase: clip(j.phase, 36),
-                period: clip(j.period, 22),
-                focus: clip(j.focus, 65),
-                highlights: j.highlights.slice(0, 2).map((h) => clip(h, 44))
+                phase: clip(j.phase, 34),
+                period: clip(j.period, 18),
+                focus: clip(j.focus, 50),
+                highlights: j.highlights.slice(0, 2).map((h) => clip(h, 36))
             },
             searchText: `health fitness workout journey ${j.phase} ${j.period} ${j.focus} ${j.highlights.join(' ')}`
         })),
         ...life.health.routine.map((r) => ({
             topic: 'health' as const,
-            item: { type: 'routine', title: clip(r.title, 45), body: clip(r.body, 145) },
+            item: { type: 'routine', title: clip(r.title, 42), body: clip(r.body, 130) },
             searchText: `health fitness workout routine ${r.title} ${r.body}`
         })),
         ...life.health.principles.map((p) => ({
             topic: 'health' as const,
-            item: { type: 'principle', title: clip(p.title, 45), body: clip(p.body, 145) },
+            item: { type: 'principle', title: clip(p.title, 42), body: clip(p.body, 130) },
             searchText: `health fitness principle ${p.title} ${p.body}`
         })),
         ...life.listening.podcasts.map((p) => ({
@@ -603,6 +614,16 @@ function buildLifeEntries(data: SiteData): LifeEntry[] {
             },
             searchText: `listening podcast ${p.title} ${p.host} ${p.queue} ${p.cadence} ${p.summary}`
         })),
+        ...(life.listening.youtube ?? []).map((y) => ({
+            topic: 'listening' as const,
+            item: {
+                type: 'youtube',
+                title: clip(y.title, 45),
+                category: y.topic,
+                summary: clip(y.summary, 110)
+            },
+            searchText: `listening youtube channel ${y.title} ${y.topic} ${y.summary}`
+        })),
         ...audiobooks.map((r) => ({
             topic: 'listening' as const,
             item: {
@@ -614,23 +635,49 @@ function buildLifeEntries(data: SiteData): LifeEntry[] {
             },
             searchText: `listening audiobook ${r.title} ${r.authors.join(' ')} ${r.topics.join(' ')} ${r.description} ${r.notes}`
         })),
-        ...life.listening.rotation.map((m) => ({
+        ...(life.listening.workPodcasts ?? []).map((p) => ({
             topic: 'listening' as const,
             item: {
-                type: 'music',
-                title: clip(m.title, 45),
-                artist: clip(m.artist, 35),
-                note: clip(m.note, 110)
+                type: 'work_podcast',
+                title: clip(p.title, 45),
+                host: clip(p.host, 30),
+                queue: p.queue,
+                cadence: clip(p.cadence, 24),
+                summary: clip(p.summary, 90)
             },
-            searchText: `listening music rotation ${m.title} ${m.artist} ${m.note}`
+            searchText: `listening work podcast ${p.title} ${p.host} ${p.queue} ${p.cadence} ${p.summary}`
         }))
     ];
 }
 
-function compactFacts(facts: { label: string; value: string }[]) {
+function compactFacts(facts: { label: string; value: string }[], tight = false) {
     const picked = facts.slice(0, 5);
-    const maxVal = picked.length <= 3 ? 55 : picked.length === 4 ? 44 : 34;
-    return Object.fromEntries(picked.map((f) => [clip(f.label, 18), clip(f.value, maxVal)]));
+    const maxLabel = tight ? 16 : 18;
+    const maxVal = tight
+        ? picked.length <= 3
+            ? 40
+            : picked.length === 4
+              ? 32
+              : 24
+        : picked.length <= 3
+          ? 55
+          : picked.length === 4
+            ? 44
+            : 34;
+    return Object.fromEntries(picked.map((f) => [clip(f.label, maxLabel), clip(f.value, maxVal)]));
+}
+
+function compactTrainingStats(s: SiteData['life']['health']['stats']) {
+    return {
+        source: s.source,
+        updated_at: clip(s.updatedAt, 24),
+        weekly_volume_lbs: s.weeklyVolumeLbs,
+        weekly_sets: s.weeklySets,
+        weekly_sessions: s.weeklySessions,
+        miles_this_year: s.milesThisYear,
+        workout_streak_days: s.workoutStreakDays,
+        workout_streak_weeks: s.workoutStreakWeeks
+    };
 }
 
 async function getLife(args: Args, signal: AbortSignal) {
@@ -674,6 +721,9 @@ async function getLife(args: Args, signal: AbortSignal) {
     if (!topic) {
         const audiobooks = reads.filter((r) => r.shelf === 'leisure' && r.medium === 'audiobook').length;
         const personalBooks = reads.filter((r) => r.shelf === 'leisure').length;
+        const gymCount = (life.health.gym ?? []).length;
+        const youtubeCount = (life.listening.youtube ?? []).length;
+        const workPodcastCount = (life.listening.workPodcasts ?? []).length;
         const snap = life.now.snapshot.slice(0, 6);
         const snapValMax = snap.length <= 4 ? 95 : snap.length === 5 ? 76 : 62;
         return {
@@ -685,8 +735,8 @@ async function getLife(args: Args, signal: AbortSignal) {
             sections: {
                 coffee: `${life.coffee.gear.length} gear, ${life.coffee.recipes.length} recipes, ${life.coffee.beans.length} beans, ${life.coffee.cafes.length} cafes`,
                 camping: `${life.camping.trips.length} trips, ${life.camping.rituals.length} rituals, ${life.camping.kit.length} kit`,
-                health: `${life.health.journey.length} journey phases, ${life.health.routine.length} routine, ${life.health.principles.length} principles`,
-                listening: `${life.listening.podcasts.length} podcasts, ${audiobooks} audiobooks, ${life.listening.rotation.length} music`,
+                health: `${gymCount} gym, ${life.health.journey.length} journey phases, ${life.health.routine.length} routine, ${life.health.principles.length} principles, training stats`,
+                listening: `${life.listening.podcasts.length} podcasts, ${youtubeCount} youtube, ${audiobooks} audiobooks, ${workPodcastCount} work podcasts`,
                 books: `${personalBooks} personal books (use list_reads with shelf "leisure")`
             },
             note: 'Call get_life with topic (now, coffee, camping, health, listening) or query.'
@@ -721,13 +771,15 @@ async function getLife(args: Args, signal: AbortSignal) {
         return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
     }
     const info = sectionMeta[topic];
+    const hasStats = topic === 'health' && Boolean(life.health.stats);
     return {
         topic,
         url: info.url,
         ...(page === 1
             ? {
-                  intro: clip(info.intro, 120),
-                  ...(info.facts?.length ? { facts: compactFacts(info.facts) } : {})
+                  intro: clip(info.intro, hasStats ? 95 : 120),
+                  ...(info.facts?.length ? { facts: compactFacts(info.facts, hasStats) } : {}),
+                  ...(hasStats ? { stats: compactTrainingStats(life.health.stats) } : {})
               }
             : {}),
         items: slice.map((e) => e.item),

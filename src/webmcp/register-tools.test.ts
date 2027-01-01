@@ -247,6 +247,30 @@ const fixture: SiteData = {
                 { label: 'Cadence', value: '4 lifts + daily steps' },
                 { label: 'Focus', value: 'Consistency over hero workouts' }
             ],
+            stats: {
+                source: 'live',
+                updatedAt: '2026-04-17',
+                weeklyVolumeLbs: 42800,
+                weeklySets: 58,
+                weeklySessions: 5,
+                milesThisYear: 164.5,
+                workoutStreakDays: 12,
+                workoutStreakWeeks: 9
+            },
+            gym: [
+                {
+                    name: 'REP PR-4000 Power Rack',
+                    category: 'strength',
+                    role: 'Home gym centerpiece',
+                    summary: 'Compact four-post rack that anchors squat, bench, and pull-up sessions.'
+                },
+                {
+                    name: 'Concept2 RowErg',
+                    category: 'cardio',
+                    role: 'Indoor conditioning',
+                    summary: 'Low-impact Zone 2 intervals when weather or schedule keeps runs indoors.'
+                }
+            ],
             journey: [
                 {
                     phase: 'Base Rebuild',
@@ -259,7 +283,7 @@ const fixture: SiteData = {
             principles: [{ title: 'Show up on low-energy days', body: 'A 30-minute floor beats skipping the week.' }]
         },
         listening: {
-            intro: 'Podcasts for commutes, audiobooks for long drives, and albums on repeat.',
+            intro: 'Podcasts for commutes, YouTube deep dives, audiobooks for drives, and work podcasts.',
             podcasts: [
                 {
                     title: 'Hardcore History',
@@ -267,20 +291,22 @@ const fixture: SiteData = {
                     queue: 'history',
                     cadence: 'Long-form series',
                     summary: 'Deep historical narratives built for road trips to the trailhead.'
-                },
+                }
+            ],
+            youtube: [
+                {
+                    title: 'James Hoffmann',
+                    topic: 'coffee',
+                    summary: 'Espresso experiments, grinder reviews, and thoughtful tasting breakdowns.'
+                }
+            ],
+            workPodcasts: [
                 {
                     title: 'Latent Space',
                     host: 'swyx & Alessio',
                     queue: 'tech',
                     cadence: 'Weekly',
                     summary: 'Practical engineering conversations on models, evaluations, and agent loops.'
-                }
-            ],
-            rotation: [
-                {
-                    title: 'In Rainbows',
-                    artist: 'Radiohead',
-                    note: 'Zero-skip album for late evening coding and highway drives.'
                 }
             ]
         }
@@ -595,8 +621,8 @@ describe('get_life', () => {
             sections: {
                 coffee: expect.stringContaining('2 gear'),
                 camping: expect.stringContaining('2 trips'),
-                health: expect.stringContaining('1 journey phases'),
-                listening: expect.stringContaining('1 audiobooks'),
+                health: expect.stringMatching(/2 gym.*1 journey phases.*training stats/),
+                listening: expect.stringMatching(/1 podcasts.*1 youtube.*1 audiobooks.*1 work podcasts/),
                 books: expect.stringContaining('2 personal books')
             }
         });
@@ -656,40 +682,98 @@ describe('get_life', () => {
         expect(p2.items.map((i: Result) => i.type)).toEqual(['kit']);
     });
 
-    it('returns health facts, journey phases, routine, and principles', async () => {
+    it('returns sanitized training stats on page 1 alongside gym, journey, routine, and principles for topic "health"', async () => {
         const { call } = await setup();
-        const res = await call('get_life', { topic: 'health' });
-        expect(res).toMatchObject({ topic: 'health', url: '/life/health/', total_count: 3, total_pages: 1, has_more: false });
-        expect(res.facts).toHaveProperty('Cadence');
-        expect(res.items.map((i: Result) => i.type)).toEqual(['journey', 'routine', 'principle']);
-        expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
+        const p1 = await call('get_life', { topic: 'health' });
+        expect(p1).toMatchObject({
+            topic: 'health',
+            url: '/life/health/',
+            stats: {
+                source: 'live',
+                updated_at: '2026-04-17',
+                weekly_volume_lbs: 42800,
+                weekly_sets: 58,
+                weekly_sessions: 5,
+                miles_this_year: 164.5,
+                workout_streak_days: 12,
+                workout_streak_weeks: 9
+            },
+            page: 1,
+            page_size: 3,
+            total_count: 5,
+            total_pages: 2,
+            has_more: true
+        });
+        expect(Object.keys(p1.stats).sort()).toEqual([
+            'miles_this_year',
+            'source',
+            'updated_at',
+            'weekly_sessions',
+            'weekly_sets',
+            'weekly_volume_lbs',
+            'workout_streak_days',
+            'workout_streak_weeks'
+        ]);
+        expect(p1.facts).toHaveProperty('Cadence');
+        expect(p1.items.map((i: Result) => [i.type, i.name ?? i.phase])).toEqual([
+            ['gym', 'REP PR-4000 Power Rack'],
+            ['gym', 'Concept2 RowErg'],
+            ['journey', 'Base Rebuild']
+        ]);
+        expect(JSON.stringify(p1).length).toBeLessThanOrEqual(1500);
+
+        const p2 = await call('get_life', { topic: 'health', page: 2 });
+        expect(p2.stats).toBeUndefined();
+        expect(p2.facts).toBeUndefined();
+        expect(p2.intro).toBeUndefined();
+        expect(p2.items.map((i: Result) => i.type)).toEqual(['routine', 'principle']);
+        expect(p2).toMatchObject({ page: 2, total_pages: 2, has_more: false });
+        expect(JSON.stringify(p2).length).toBeLessThanOrEqual(1500);
     });
 
-    it('combines podcasts, leisure audiobooks only, and music rotation for topic "listening"', async () => {
+    it('combines podcasts, youtube, leisure audiobooks only, and work podcasts (at the end) for topic "listening"', async () => {
         const { call } = await setup();
         const p1 = await call('get_life', { topic: 'listening' });
         const p2 = await call('get_life', { topic: 'listening', page: 2 });
         const all = [...p1.items, ...p2.items];
         expect(all.map((i: Result) => [i.type, i.title])).toEqual([
             ['podcast', 'Hardcore History'],
-            ['podcast', 'Latent Space'],
+            ['youtube', 'James Hoffmann'],
             ['audiobook', 'Nuclear War: A Scenario'],
-            ['music', 'In Rainbows']
+            ['work_podcast', 'Latent Space']
         ]);
+        expect(p1.items[1]).toMatchObject({ type: 'youtube', title: 'James Hoffmann', category: 'coffee' });
         expect(JSON.stringify(p1).length).toBeLessThanOrEqual(1500);
         expect(JSON.stringify(p2).length).toBeLessThanOrEqual(1500);
     });
 
-    it('supports whole-word query search across Life without substring false positives', async () => {
+    it('supports whole-word query search across Life including gym, youtube, and work podcasts without substring false positives', async () => {
         const { call } = await setup();
         const espresso = await call('get_life', { query: 'espresso' });
-        expect(espresso.matches.map((m: Result) => m.name)).toEqual(['La Marzocco Linea Micra', 'Daily Espresso']);
+        expect(espresso.matches.map((m: Result) => m.name ?? m.title)).toEqual([
+            'La Marzocco Linea Micra',
+            'Daily Espresso',
+            'James Hoffmann'
+        ]);
         expect(espresso.match).toBeUndefined();
+
+        const gymMatch = await call('get_life', { query: 'rowerg' });
+        expect(gymMatch.matches).toEqual([expect.objectContaining({ topic: 'health', type: 'gym', name: 'Concept2 RowErg' })]);
+
+        const youtubeMatch = await call('get_life', { query: 'hoffmann' });
+        expect(youtubeMatch.matches).toEqual([
+            expect.objectContaining({ topic: 'listening', type: 'youtube', title: 'James Hoffmann', category: 'coffee' })
+        ]);
+
+        const workPodcastMatch = await call('get_life', { query: 'latent' });
+        expect(workPodcastMatch.matches).toEqual([
+            expect.objectContaining({ topic: 'listening', type: 'work_podcast', title: 'Latent Space' })
+        ]);
 
         const scoped = await call('get_life', { topic: 'camping', query: 'yosemite' });
         expect(scoped.matches.map((m: Result) => m.campground)).toEqual(['Upper Pines']);
 
-        // Whole-word guard: "go" must not match "mango" in coffee tasting notes; "ai" must not match "trail", "daily", or "rainbows".
+        // Whole-word guard: "go" must not match "mango" in coffee tasting notes; "ai" must not match "trail" or "daily".
         expect(await call('get_life', { topic: 'coffee', query: 'go' })).toMatchObject({
             code: 'NO_RESULTS',
             retryable: false,
@@ -746,6 +830,22 @@ describe('get_life', () => {
                 health: {
                     intro: longText,
                     facts: Array.from({ length: 6 }, (_, i) => ({ label: `Health fact ${i} extra`, value: longText })),
+                    stats: {
+                        source: 'fallback',
+                        updatedAt: '2026-04-17T22:33:56.123Z',
+                        weeklyVolumeLbs: 123456,
+                        weeklySets: 100,
+                        weeklySessions: 10,
+                        milesThisYear: 1234.5,
+                        workoutStreakDays: 365,
+                        workoutStreakWeeks: 52
+                    },
+                    gym: Array.from({ length: 4 }, (_, i) => ({
+                        name: `Gym ${i} ${longText}`,
+                        category: 'accessories',
+                        role: longText,
+                        summary: longText
+                    })),
                     journey: Array.from({ length: 4 }, (_, i) => ({
                         phase: `Phase ${i} ${longText}`,
                         period: longText,
@@ -764,7 +864,18 @@ describe('get_life', () => {
                         cadence: longText,
                         summary: longText
                     })),
-                    rotation: Array.from({ length: 4 }, (_, i) => ({ title: `Album ${i} ${longText}`, artist: longText, note: longText }))
+                    youtube: Array.from({ length: 4 }, (_, i) => ({
+                        title: `Channel ${i} ${longText}`,
+                        topic: 'storytelling',
+                        summary: longText
+                    })),
+                    workPodcasts: Array.from({ length: 4 }, (_, i) => ({
+                        title: `Work Podcast ${i} ${longText}`,
+                        host: longText,
+                        queue: 'storytelling',
+                        cadence: longText,
+                        summary: longText
+                    }))
                 }
             }
         };
@@ -779,6 +890,14 @@ describe('get_life', () => {
             }
         }
         expect(JSON.stringify(await call('get_life', { query: 'lorem' })).length).toBeLessThanOrEqual(1500);
+
+        // Even when gym is empty and 3 bloated journey items land on health page 1 alongside stats + facts, stay <= 1,500 chars.
+        const noGymHealth: SiteData = {
+            ...bloated,
+            life: { ...bloated.life, health: { ...bloated.life.health, gym: [] } }
+        };
+        const { call: callNoGym } = await setup(async () => jsonResponse(noGymHealth));
+        expect(JSON.stringify(await callNoGym('get_life', { topic: 'health', page: 1 })).length).toBeLessThanOrEqual(1500);
     });
 
     it('rejects unknown topics with valid topic options', async () => {
@@ -914,9 +1033,21 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         expect(JSON.stringify(res).length).toBeLessThanOrEqual(1500);
     });
 
-    it('every page of every real life topic stays within budget', async () => {
+    it('every page of every real life topic stays within budget and exposes only sanitized training stats', async () => {
         const data = JSON.parse(readFileSync(BUILT_DATA, 'utf8')) as SiteData;
         const { call } = await setup(async () => jsonResponse(data));
+        if (data.life.health.stats) {
+            expect(Object.keys(data.life.health.stats).sort()).toEqual([
+                'milesThisYear',
+                'source',
+                'updatedAt',
+                'weeklySessions',
+                'weeklySets',
+                'weeklyVolumeLbs',
+                'workoutStreakDays',
+                'workoutStreakWeeks'
+            ]);
+        }
         for (const topic of ['now', 'coffee', 'camping', 'health', 'listening']) {
             for (let page = 1; page <= 20; page++) {
                 const res = await call('get_life', { topic, page });

@@ -1,99 +1,135 @@
 import type { ListeningData } from './types';
 
 /**
- * Podcast queues and albums in steady rotation.
+ * Personal podcasts, favorite YouTube channels, and work-side engineering shows.
  * Audiobooks are pulled automatically on `/life/listening/` from `src/content/reads/` (`shelf: 'leisure'`, `medium: 'audiobook'`).
  */
 export const listeningData: ListeningData = {
-    intro: 'Podcasts and audiobooks fill morning walks, errands, and the drive down Highway 101 toward the coast. I keep separate mental queues depending on whether I want engineering depth, long-form history, or something lighter.',
+    intro: 'Podcasts, YouTube channels, and audiobooks fill morning walks, garage workouts, errands, and drives out of town. Most of my rotation is off-the-clock — long interviews, mysteries, storytelling, coffee, Bay Area sports, BBQ, and home gym builds — with a small engineering queue kept separate at the bottom.',
     podcasts: [
         {
-            title: 'Latent Space',
-            host: 'swyx & Alessio',
-            queue: 'tech',
+            title: 'Shawn Ryan Show',
+            host: 'Shawn Ryan',
+            queue: 'interviews',
+            cadence: 'Weekly · long-form',
+            summary: 'Long-form, unhurried interviews spanning military, intelligence, current events, and personal stories.',
+            url: 'https://shawnryanshow.com/'
+        },
+        {
+            title: 'The Joe Rogan Experience',
+            host: 'Joe Rogan',
+            queue: 'interviews',
+            cadence: 'Multiple / week',
+            summary: 'Wide-ranging long-form conversations across comedy, sports, science, and culture — easy company on long drives.',
+            url: 'https://www.joerogan.com/'
+        },
+        {
+            title: 'The Casual Criminalist',
+            host: 'Simon Whistler',
+            queue: 'mystery',
             cadence: 'Weekly',
-            summary: 'Practical conversations with AI engineers shipping models, evals, and agent harnesses in production.',
-            url: 'https://www.latent.space/podcast'
+            summary: 'Cold-read true crime stories delivered with dry commentary and thorough research.',
+            url: 'https://www.youtube.com/@TheCasualCriminalist'
         },
         {
-            title: 'Accidental Tech Podcast',
-            host: 'Marco Arment, Casey Liss & John Siracusa',
-            queue: 'tech',
+            title: 'Decoding the Unknown',
+            host: 'Simon Whistler',
+            queue: 'mystery',
             cadence: 'Weekly',
-            summary: 'Long-running weekly check-in on Apple platforms, Swift, hardware trade-offs, and software craft.',
-            url: 'https://atp.fm/'
+            summary: 'Deep dives into unsolved mysteries, strange historical events, and conspiracy lore through a skeptical lens.',
+            url: 'https://www.youtube.com/@decodingtheunknown2373'
         },
         {
-            title: 'Hardcore History',
-            host: 'Dan Carlin',
-            queue: 'history',
-            cadence: 'Occasional · 4+ hrs',
-            summary: 'Multi-hour narrative deep dives built for long towing drives through the Central Valley or up into the Sierra.',
-            url: 'https://www.dancarlin.com/hardcore-history-series/'
-        },
-        {
-            title: 'The Rest Is History',
-            host: 'Tom Holland & Dominic Sandbrook',
-            queue: 'history',
-            cadence: 'Twice weekly',
-            summary: 'Sharp, funny, well-researched history series that stay engaging in easy 45-minute episodes.',
-            url: 'https://therestishistory.com/'
-        },
-        {
-            title: 'Stronger By Science',
-            host: 'Greg Nuckols & Eric Trexler',
-            queue: 'health',
-            cadence: 'Biweekly',
-            summary: 'Evidence-based strength and nutrition breakdowns without supplement hype or fear-mongering.',
-            url: 'https://www.strongerbyscience.com/podcast/'
-        },
-        {
-            title: 'The Coffee Podcast',
-            host: 'Jesse Hartman',
-            queue: 'coffee',
-            cadence: 'Weekly',
-            summary: 'Thoughtful conversations with roasters, green buyers, and cafe owners on sourcing, water, and craft.',
-            url: 'https://thecoffeepodcast.org/'
-        },
-        {
-            title: '99% Invisible',
-            host: 'Roman Mars',
+            title: 'MrBallen Podcast',
+            host: 'John Allen (MrBallen)',
             queue: 'storytelling',
+            cadence: 'Twice weekly',
+            summary: 'Tightly told stories of the strange, dark, and mysterious that fly by on daily walks.',
+            url: 'https://ballenstudios.com/'
+        },
+        {
+            title: 'Primary Technology',
+            host: 'Stephen Robles & Jason Aten',
+            queue: 'tech',
             cadence: 'Weekly',
-            summary: 'Crisply produced stories about everyday design, architecture, and infrastructure hiding in plain sight.',
-            url: 'https://99percentinvisible.org/'
+            summary: 'Weekly check-in on Apple hardware, software, AI tools, and personal tech without getting bogged down.',
+            url: 'https://primarytech.fm/'
         }
     ],
-    rotation: [
+    youtube: [
         {
-            title: 'In Rainbows',
-            artist: 'Radiohead',
-            note: 'Late-evening focus record when writing specs or refactoring',
-            url: 'https://www.radiohead.com/'
+            title: 'Artisti Coffee Roasters',
+            topic: 'coffee',
+            summary: 'Practical espresso dial-in guides, grinder comparisons, and home bar workflow tips.',
+            url: 'https://www.youtube.com/@ArtistiCoffeeRoasters'
         },
         {
-            title: 'Live at Sydney Opera House',
-            artist: 'Khruangbin',
-            note: 'Unhurried weekend morning coffee music',
-            url: 'https://www.khruangbin.com/'
+            title: 'The Krueg Show',
+            topic: 'sports',
+            summary: 'Bay Area and 49ers sports talk, roster breakdowns, and game-week coverage.',
+            url: 'https://www.youtube.com/@TheKruegShow'
         },
         {
-            title: 'A Deeper Understanding',
-            artist: 'The War on Drugs',
-            note: 'Default highway-driving album heading down toward Big Sur',
-            url: 'https://www.thewarondrugs.net/'
+            title: 'Ridddle',
+            topic: 'mystery',
+            summary: 'Space, science, and strange-world explainers built around big what-if questions.',
+            url: 'https://www.youtube.com/@ridddlen'
         },
         {
-            title: 'Kind of Blue',
-            artist: 'Miles Davis',
-            note: 'Cooking dinner or dialing in a quiet Sunday pour-over',
-            url: 'https://www.milesdavis.com/'
+            title: 'The Mystorian',
+            topic: 'history',
+            summary: 'Story-driven historical deep dives and lesser-known chapters from the past.',
+            url: 'https://www.youtube.com/@the_mystorian'
         },
         {
-            title: 'Bon Iver, Bon Iver',
-            artist: 'Bon Iver',
-            note: 'Early camp mornings in the trees before the loop wakes up',
-            url: 'https://boniver.org/'
+            title: 'The Why Files',
+            topic: 'mystery',
+            summary: 'Long-form storytelling through mysteries, folklore, and unexplained claims — followed by what actually holds up.',
+            url: 'https://www.youtube.com/@TheWhyFiles'
+        },
+        {
+            title: 'Meat Church BBQ',
+            topic: 'cooking',
+            summary: 'Straightforward smoking and grilling recipes for weekend BBQ and cooking at home.',
+            url: 'https://www.youtube.com/@MeatChurchBBQ'
+        },
+        {
+            title: 'Garage Gym Reviews',
+            topic: 'health',
+            summary: 'Hands-on testing and honest reviews of home gym racks, benches, bikes, and attachments.',
+            url: 'https://www.youtube.com/@GarageGymReviews'
+        },
+        {
+            title: 'Nick Bare',
+            topic: 'health',
+            summary: 'Hybrid training vlogs mixing strength work, endurance running, and daily discipline.',
+            url: 'https://www.youtube.com/@nickbarefitness'
+        }
+    ],
+    workPodcasts: [
+        {
+            title: 'Syntax.fm',
+            host: 'Wes Bos, Scott Tolinski & CJ Reynolds',
+            queue: 'tech',
+            cadence: 'Twice weekly',
+            summary: 'Practical web development, TypeScript, CSS, and frontend tooling from builders still shipping every week.',
+            url: 'https://syntax.fm/'
+        },
+        {
+            title: 'The Pragmatic Engineer',
+            host: 'Gergely Orosz',
+            queue: 'tech',
+            cadence: 'Weekly',
+            summary: 'Engineering leadership, systems architecture, and how real product teams operate across startups and big tech.',
+            url: 'https://pragmaticpodcast.com/'
+        },
+        {
+            title: 'The Stack Overflow Podcast',
+            host: 'Stack Overflow',
+            queue: 'tech',
+            cadence: 'Weekly',
+            summary: 'Conversations with engineers and leaders across software architecture, developer tools, and AI.',
+            url: 'https://stackoverflow.blog/podcast/'
         }
     ]
 };

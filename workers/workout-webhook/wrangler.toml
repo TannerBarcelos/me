@@ -1,0 +1,17 @@
+name = "tannerbarcelos-workout-webhook"
+main = "src/index.ts"
+compatibility_date = "2026-12-05"
+
+[vars]
+DEBOUNCE_SECONDS = "120"
+
+# Configure secrets via `wrangler secret put <NAME>` (never commit real values):
+# - CLOUDFLARE_PAGES_DEPLOY_HOOK  (Pages → Settings → Builds & deployments → Deploy hooks)
+# - STRAVA_VERIFY_TOKEN           (random shared string passed to Strava subscription create)
+# - STRAVA_SUBSCRIPTION_ID        (optional; numeric ID returned after creating the Strava subscription)
+# - HEVY_WEBHOOK_SECRET           (Bearer token or raw secret configured in Hevy webhook settings)
+
+# Optional: bind a KV namespace for cross-POP debouncing instead of per-edge Cache API.
+# [[kv_namespaces]]
+# binding = "WEBHOOK_KV"
+# id = "<your-kv-namespace-id>"

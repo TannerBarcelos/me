@@ -1,245 +1,197 @@
 import type { CoffeeData } from './types';
 
 /**
- * Home espresso bar, dialed-in recipes, bean log, and standout cafes.
+ * Home coffee bar, dialed-in recipes, bean log, and favorite South Bay cafes.
  * Add or rotate bags in `beans` by switching `status` between 'in-rotation', 'favorite', and 'archive'.
  */
 export const coffeeData: CoffeeData = {
-    intro: 'Mornings start at the bar before I open a laptop. Most weekdays are a straight espresso or a cortado; weekends slow down for washed filter coffee, and trailer trips get an AeroPress that packs flat and needs no outlet.',
+    intro: 'Mornings start at the coffee bar before I open a laptop — usually a latte or cortado pulled on the Breville Barista Express and Niche Zero, or a Hario V60 pour-over when I want a full mug. I lean toward medium, chocolatey roasts at home and keep a manual pour-over kit packed for trailer trips.',
     facts: [
-        { label: 'Daily driver', value: 'Espresso & cortados' },
-        { label: 'Filter brew', value: 'Hario V60 02' },
-        { label: 'Roast lean', value: 'Light to medium, washed & honey' },
-        { label: 'Water', value: 'Filtered, remineralized for balance' }
+        { label: 'Daily driver', value: 'Latte, cortado & V60' },
+        { label: 'Machine & grinder', value: 'Breville Barista Express + Niche Zero' },
+        { label: 'Roast lean', value: 'Medium, chocolatey' },
+        { label: 'Camp brew', value: 'Vandroop V60 + COLETTI Crag' }
     ],
     gear: [
         {
-            name: 'Profitec Pro 600',
+            name: 'Breville Barista Express',
             category: 'espresso',
-            role: 'Dual-boiler espresso & steam',
-            summary: 'PID-controlled dual boiler that holds brew temperature steady and steams milk at the same time without temperature surfing.',
+            role: 'Espresso machine & steam wand',
+            summary:
+                'Dependable daily machine for morning lattes and cortados — handles brewing through a 54mm group head and milk steaming while the Niche Zero takes over all grinding.',
             notes: [
-                'Runs on a smart plug scheduled 20 minutes before my alarm so the group head is thoroughly warm by 6:30 a.m.',
-                'Set to 93°C for everyday espresso blends and bumped to 94°C when pulling lighter washed single origins.',
-                'Quick flush and wipe right after every shot keeps maintenance simple between backflushes.'
+                'Paired with a 54mm bottomless portafilter and puck screen to make shot diagnostics and group cleanup simple.',
+                'Steams milk in a Fellow Eddy pitcher for everyday cortados and lattes, followed by a quick steam-wand purge and wipe.',
+                'Warming the portafilter with a blank flush before pulling keeps brew temperature steady on the first shot of the day.'
             ]
         },
         {
-            name: 'DF64 Gen 2',
+            name: 'Niche Zero (white)',
             category: 'grinder',
-            role: '64mm flat-burr single-dose grinder',
-            summary: 'Low-retention flat-burr grinder that switches cleanly between morning espresso and weekend pour-over without wasting beans.',
+            role: 'Single-dose conical burr grinder',
+            summary:
+                'Low-retention single-dose conical burr grinder that brings out chocolatey body in medium roasts and moves cleanly between 54mm espresso and V60 filter.',
             notes: [
-                'One light mist of water (RDT) before grinding keeps static and clumping to almost zero.',
-                'Dials back to the exact espresso mark reliably after grinding coarse for V60 or AeroPress.',
-                'Flat burrs keep fruit clarity and acidity clean on washed East African and Central American coffees.'
+                'Conical burrs suit medium, chocolatey roasts well for milk drinks and balanced straight shots.',
+                'Single-dosed with a light RDT mist into the Subminimal Subscale cup so retention stays close to zero.',
+                'Stepless dial returns reliably to the espresso mark after switching coarse for morning pour-overs.'
             ]
         },
         {
-            name: 'Hario V60 02 (Ceramic)',
+            name: 'Normcore 54mm prep kit',
+            category: 'espresso',
+            role: 'Puck prep & extraction',
+            summary:
+                'Complete 54mm espresso workflow anchored by Normcore prep tools alongside Subminimal accessories, a compact timer scale, knock box, and Fellow Eddy pitcher.',
+            notes: [
+                'Normcore 54mm setup: 54mm bottomless portafilter, V4 spring-calibrated tamper, tamping station, dosing funnel, puck screen, RDT spray bottle, and barista brush.',
+                'Dosing & distribution: Subminimal Flick WDT tool and Subscale dosing cup, paired with a mini coffee scale with timer on the drip tray.',
+                'Cleanup & milk: IAOSEN knock box for spent pucks and a Fellow Eddy frothing pitcher for latte and cortado microfoam.'
+            ]
+        },
+        {
+            name: 'Hario V60 & Greater Goods Morning Bloom',
             category: 'pour-over',
-            role: 'Weekend single-cup filter',
-            summary: 'Simple, fast-draining cone dripper for slow mornings when a full mug beats a two-ounce shot.',
+            role: 'Filter coffee & gooseneck kettle',
+            summary:
+                'Simple manual pour-over setup for mornings when a full brewed cup sounds better than espresso — a Hario V60 dripper paired with a Greater Goods Morning Bloom Gooseneck Kettle (model 0449, a gift).',
             notes: [
-                'Always rinse the paper filter with hot tap or kettle water to preheat the ceramic walls.',
-                'Cafec Abaca filters drain more evenly than standard tabbed papers and rarely stall on dense Ethiopian coffees.'
+                'Greater Goods Morning Bloom Gooseneck Kettle (model 0449) was a gift and delivers a calm, controlled pour rate.',
+                'Pre-rinse the V60 paper filter thoroughly with hot water from the kettle to warm the dripper and rinse out paper taste.',
+                'Ground fresh on the Niche Zero at a medium-fine filter setting for an even extraction and sweet finish.'
             ]
         },
         {
-            name: 'Fellow Stagg EKG',
-            category: 'kettle',
-            role: 'Gooseneck electric kettle',
-            summary: 'Slow, predictable pour rate with hold mode so bloom and second-pour temperatures never drift.',
+            name: 'Shahoo farmhouse sideboard & quick-cup bar',
+            category: 'daily-driver',
+            role: 'Home coffee bar setup',
+            summary:
+                'Dedicated coffee bar built on a Shahoo farmhouse sideboard, with a Keurig on a Mind Reader drawer base for fast cups and Monin syrups stocked for flavored lattes.',
             notes: [
-                'Lives at 96°C for light-roast pour-overs and drops to 93°C for darker or natural-process bags.',
-                'Restricted spout keeps agitation low without having to baby the wrist.'
+                'Shahoo farmhouse sideboard holds the Barista Express, Niche Zero, kettle, and prep tools together with cabinet storage underneath.',
+                'Keurig set on a Mind Reader drawer base handles quick single cups when mornings are rushed or guests drop by.',
+                'Monin syrups on the bar: sugar-free vanilla and spiced brown sugar for easy flavored lattes.'
             ]
         },
         {
-            name: 'Acaia Lunar',
-            category: 'scale',
-            role: 'Espresso & pour-over scale',
-            summary: 'Water-resistant scale with auto-tare and auto-start timer that fits cleanly on the espresso drip tray.',
-            notes: [
-                'Auto-start on first drip keeps the morning workflow quiet — dose, pull, watch yield and time without touching extra buttons.',
-                'Doubles as the pour-over scale on weekends so one tool stays on the counter.'
-            ]
-        },
-        {
-            name: 'AeroPress + Comandante C40',
+            name: 'Camp coffee kit',
             category: 'camp',
-            role: 'Travel trailer & road-trip kit',
-            summary: 'Unbreakable manual setup that stays packed for coast and Sierra weekends where there is no shore power.',
+            role: 'Trailer & backcountry pour-over',
+            summary: 'Manual pour-over kit packed for trailer trips so mornings at camp start with freshly ground coffee without needing shore power.',
             notes: [
-                'Rinses clean with a splash from the kettle, which matters when conserving gray-tank water at dry campsites.',
-                'Comandante clicks stay repeatable trip to trip — 22 clicks is the reliable AeroPress baseline.'
+                'Vandroop collapsible dripper packs flat alongside a COLETTI Crag hand grinder in the camp kitchen bin.',
+                'Sea to Summit Frontier 1.1L kettle heats fast on the two-burner camp stove and stows cleanly.',
+                'Whole beans ride in an AirScape canister to keep oxygen out over multi-day trips.'
             ]
         }
     ],
     recipes: [
         {
-            name: 'Everyday espresso',
+            name: 'Daily latte & cortado baseline',
             method: 'espresso',
-            specs: '18g → 38g · 28s · 93°C',
-            summary: 'Balanced 1:2.1 baseline for medium-light blends and forgiving single origins, served straight or cut with warm milk.',
+            specs: '18g → 36g · ~28s · 54mm',
+            summary:
+                'Everyday 1:2 espresso baseline tuned for the Breville Barista Express 54mm basket, Niche Zero, and medium chocolatey roasts — finished as a cortado or latte, with optional Monin sugar-free vanilla or spiced brown sugar.',
             steps: [
-                'Weigh 18g whole beans, give one light RDT mist, and grind directly into the dosing cup.',
-                'Distribute with a WDT tool to break clumps, tap once on the mat, and tamp level to full compression.',
-                'Pull for 27–30 seconds targeting 38g out; grind finer if it runs sour and thin, coarser if the finish dries out.'
+                'Weigh 18g beans in the Subminimal Subscale dosing cup, give a light RDT mist, and single-dose through the Niche Zero.',
+                'Attach the Normcore dosing funnel, rake with the Subminimal Flick WDT, tamp level with the V4 spring-calibrated tamper, and top with the puck screen.',
+                'Pull on the Barista Express targeting ~36g out in 26–30 seconds using the mini timer scale.',
+                'Steam milk in the Fellow Eddy pitcher — compact microfoam for a cortado, or stretched further for a latte over optional Monin sugar-free vanilla or spiced brown sugar.'
             ]
         },
         {
-            name: 'Single-cup V60',
+            name: 'Hario V60 pour-over',
             method: 'pour-over',
-            specs: '15g → 250g · 2:45 · 96°C',
-            summary: 'Clean, high-clarity 1:16.7 cup built around a steady bloom and two calm concentric pours.',
+            specs: '15g → 250g · ~2:45 · 94°C',
+            summary:
+                'Balanced 1:16.7 single-cup V60 brewed with the Greater Goods Morning Bloom gooseneck kettle and Niche Zero, keeping medium-roast chocolate sweetness clean.',
             steps: [
-                'Rinse the filter thoroughly with hot water, add 15g medium-fine coffee, and make a shallow well in the center.',
-                'Pour 45g water to saturate the bed, give a gentle swirl, and let it bloom until 0:40.',
-                'Pour smoothly to 150g by 1:15, pause briefly, then finish to 250g by 1:45 with a small final swirl to level the bed.'
+                'Heat water to 94°C in the Greater Goods Morning Bloom kettle, rinse the V60 paper filter, and warm the mug.',
+                'Grind 15g medium-fine on the Niche Zero and settle the coffee bed level in the cone.',
+                'Bloom with ~45g water for 40 seconds, then make two steady concentric pours to 150g and 250g, finishing around 2:45.'
             ]
         },
         {
-            name: 'Afternoon iced cortado',
-            method: 'daily-driver',
-            specs: '18g → 36g · 27s · 90g milk',
-            summary: 'Warm San Jose afternoon staple: syrupy 1:2 shot cooled fast over one large ice cube and cold milk.',
-            steps: [
-                'Drop one large clear cube into a Gibraltar glass and pour 90g cold whole milk or barista oat milk.',
-                'Pull an 18g → 36g shot straight into a chilled pitcher so the espresso does not melt half the ice on contact.',
-                'Pour the shot over the milk, stir once, and drink before dilution catches up.'
-            ]
-        },
-        {
-            name: 'Camp AeroPress',
+            name: 'Camp pour-over',
             method: 'camp',
-            specs: '16g → 240g · 2:00 · 94°C',
-            summary: 'No-scale-required fallback for cold mornings in the trailer; clean body with almost zero cleanup.',
+            specs: '16g → 250g · Vandroop V60',
+            summary:
+                'Simple, reliable morning brew in the trailer using the Vandroop collapsible dripper, COLETTI Crag hand grinder, Sea to Summit Frontier 1.1L kettle, and beans from the AirScape canister.',
             steps: [
-                'Boil water on the camp stove, let it sit off the flame for 45 seconds, and grind 16g at 22 clicks on the Comandante.',
-                'Brew upright with one paper filter: pour 240g water, stir gently for five seconds, and insert the plunger slightly to hold the seal.',
-                'At 1:30, press slowly for 30 seconds directly into an insulated mug and pop the puck straight into the trash.'
+                'Boil water on the camp stove in the Sea to Summit Frontier 1.1L kettle and let it settle off the flame for 30–45 seconds.',
+                'Scoop whole beans from the AirScape canister and grind medium-fine with the COLETTI Crag hand grinder.',
+                'Rinse a filter in the Vandroop collapsible dripper, bloom briefly, and pour slowly in stages straight into an insulated mug.'
             ]
         }
     ],
     beans: [
         {
-            roaster: 'Chromatic Coffee',
-            coffee: 'Gamut Espresso',
-            origin: 'Colombia & Ethiopia blend',
-            process: 'washed',
+            roaster: 'Sightglass Coffee',
+            coffee: "Owl's Howl",
+            origin: 'Seasonal espresso blend',
+            process: 'blend',
             status: 'in-rotation',
-            tastingNotes: ['dark chocolate', 'candied orange', 'caramel'],
-            summary: 'San Jose local staple that pulls reliably every morning and holds its sweetness through milk without tasting roasty.',
-            url: 'https://www.chromaticcoffee.com/'
-        },
-        {
-            roaster: 'Sey Coffee',
-            coffee: 'Worka Sakaro',
-            origin: 'Gedeb, Ethiopia',
-            process: 'washed',
-            status: 'in-rotation',
-            tastingNotes: ['white peach', 'jasmine', 'bergamot'],
-            summary: 'Bright, tea-like weekend pour-over that rewards resting two full weeks off roast and pushing water temperature to 96°C.',
-            url: 'https://www.seycoffee.com/'
-        },
-        {
-            roaster: 'Verve Coffee Roasters',
-            coffee: 'Las Lajas Perla Negra',
-            origin: 'Central Valley, Costa Rica',
-            process: 'honey',
-            status: 'in-rotation',
-            tastingNotes: ['brown sugar', 'ripe plum', 'toasted almond'],
-            summary: 'Syrupy black-honey lot from just over Highway 17; works equally well as a sweet 1:2.2 espresso or an easy camp AeroPress.',
-            url: 'https://www.vervecoffee.com/'
-        },
-        {
-            roaster: 'Moonwake Coffee Roasters',
-            coffee: 'Volcan Azul',
-            origin: 'West Valley, Costa Rica',
-            process: 'honey',
-            status: 'favorite',
-            tastingNotes: ['apricot', 'honeycomb', 'black tea'],
-            summary: 'Standout San Jose roaster doing crisp, light-hand roasting; clean sweetness from the first sip down to room temperature.',
-            url: 'https://moonwakecoffeeroasters.com/'
-        },
-        {
-            roaster: 'Verve Coffee Roasters',
-            coffee: 'Sermon',
-            origin: 'Ethiopia & Colombia',
-            process: 'natural',
-            status: 'favorite',
-            tastingNotes: ['blueberry pie', 'cocoa', 'pecan'],
-            summary: 'My go-to bag whenever I want berry-forward natural espresso that still dials in cleanly without finicky channeling.',
-            url: 'https://www.vervecoffee.com/'
-        },
-        {
-            roaster: 'Cat & Cloud Coffee',
-            coffee: 'The Answer',
-            origin: 'Brazil, Ethiopia & Colombia',
-            process: 'natural',
-            status: 'favorite',
-            tastingNotes: ['milk chocolate', 'berry jam', 'hazelnut'],
-            summary: 'Approachable Santa Cruz blend that keeps guests happy in cortados and pulls thick, forgiving shots straight.',
-            url: 'https://catandcloud.com/'
-        },
-        {
-            roaster: 'Black & White Coffee Roasters',
-            coffee: 'El Paraíso Thermal Shock',
-            origin: 'Cauca, Colombia',
-            process: 'anaerobic',
-            status: 'archive',
-            tastingNotes: ['tropical punch', 'hibiscus', 'cinnamon'],
-            summary: 'Wild, aromatic change-of-pace bag for slow Sunday pour-overs — fun for half a pound, though washed lots always pull me back.',
-            url: 'https://www.blackwhiteroasters.com/'
+            tastingNotes: ['milk chocolate', 'caramel', 'balanced citrus'],
+            summary:
+                'Medium, chocolatey espresso blend on regular subscription — steady daily base for lattes and cortados on the Barista Express and Niche Zero.',
+            url: 'https://sightglasscoffee.com/'
         },
         {
             roaster: 'Sightglass Coffee',
-            coffee: "Owl's Howl",
-            origin: 'Guatemala & Ethiopia',
-            process: 'washed',
-            status: 'archive',
-            tastingNotes: ['bittersweet cocoa', 'toasted walnut', 'meyer lemon'],
-            summary: 'Classic Bay Area espresso profile with a crisp citrus snap; a solid reset whenever a bag of wild naturals wears out its welcome.',
+            coffee: 'Crown Point',
+            origin: 'Seasonal blend',
+            process: 'blend',
+            status: 'in-rotation',
+            tastingNotes: ['chocolate', 'caramel', 'smooth body'],
+            summary:
+                'Second Sightglass subscription blend kept in regular rotation — approachable medium profile that pulls cleanly in milk drinks and brews well as a V60.',
             url: 'https://sightglasscoffee.com/'
+        },
+        {
+            roaster: 'Big Mug Coffee Roasters',
+            coffee: 'The Classic',
+            origin: 'Santa Clara, CA',
+            process: 'blend',
+            status: 'favorite',
+            tastingNotes: ['chocolate', 'caramel', 'rich body'],
+            summary: 'Local Santa Clara favorite with a medium, chocolatey roast profile that pairs naturally with steamed milk.',
+            url: 'https://bigmugsc.com/'
+        },
+        {
+            roaster: 'Alma Coffee',
+            coffee: 'San Sebastián',
+            origin: 'Lempira, Honduras',
+            process: 'washed',
+            status: 'favorite',
+            tastingNotes: ['chocolate', 'brown sugar', 'clean finish'],
+            summary: 'Washed single origin from Lempira, Honduras with sweet chocolate notes and a clean finish across both espresso and pour-over.',
+            url: 'https://myalmacoffee.com/'
         }
     ],
     cafes: [
         {
+            name: 'Big Mug Coffee Roasters',
+            location: 'Santa Clara, CA',
+            order: 'Cortado, vanilla latte, or flat white',
+            url: 'https://bigmugsc.com/'
+        },
+        {
+            name: 'Voyager Craft Coffee',
+            location: 'Santa Clara / San Jose, CA',
+            order: 'Cortado, vanilla latte, or flat white',
+            url: 'https://www.voyagercraftcoffee.com/'
+        },
+        {
             name: 'Chromatic Coffee',
             location: 'San Jose, CA',
-            order: 'Cortado or single-origin espresso at the Lincoln Ave cafe',
+            order: 'Cortado, vanilla latte, or flat white',
             url: 'https://www.chromaticcoffee.com/'
         },
         {
-            name: 'Moonwake Coffee Roasters',
-            location: 'San Jose, CA',
-            order: 'Hand-poured washed or honey filter flight',
-            url: 'https://moonwakecoffeeroasters.com/'
-        },
-        {
             name: 'Academic Coffee',
-            location: 'Downtown San Jose, CA',
-            order: 'Double espresso or seasonal batch brew',
+            location: 'San Jose, CA',
+            order: 'Cortado, vanilla latte, or flat white',
             url: 'https://www.academiccoffee.com/'
-        },
-        {
-            name: 'Verve Coffee Roasters',
-            location: 'Santa Cruz, CA',
-            order: 'Gibraltar on the way to the coast over Highway 17',
-            url: 'https://www.vervecoffee.com/'
-        },
-        {
-            name: 'Cat & Cloud Coffee',
-            location: 'Santa Cruz, CA',
-            order: 'The Answer as a cortado before a beach walk',
-            url: 'https://catandcloud.com/'
-        },
-        {
-            name: 'Saint Frank Coffee',
-            location: 'San Francisco, CA',
-            order: 'Washed Central American pour-over on Polk Street',
-            url: 'https://www.saintfrankcoffee.com/'
         }
     ]
 };
