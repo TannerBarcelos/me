@@ -1,0 +1,20 @@
+---
+/**
+ * Registers the WebMCP tools in browsers that have the API. The module sits in a <template>, so other browsers
+ * never request it. The inline check imports it when needed.
+ */
+import RegisterTools from './RegisterTools.astro';
+---
+
+<template id="webmcp-tools"><RegisterTools /></template>
+<script is:inline>
+    // Runs once per document, including across ClientRouter swaps.
+    (() => {
+        const webmcp = window.toolManager ?? document.modelContext;
+        if (!webmcp) return;
+        const tools = document.getElementById('webmcp-tools').content.querySelector('script');
+        const registered = import(tools.getAttribute('src'));
+        // Called before the import finishes, so an agent waits for the tools instead of finding none.
+        webmcp.waitForToolsUntil?.(registered);
+    })();
+</script>

@@ -1,0 +1,11 @@
+---
+/** The registration module on its own: Astro compiles a script in a <template> only when it comes from a component. */
+---
+
+<script>
+    import { registerSiteTools } from './register-tools';
+
+    const controller = new AbortController();
+    import.meta.hot?.dispose(() => controller.abort());
+    await registerSiteTools(controller.signal);
+</script>
