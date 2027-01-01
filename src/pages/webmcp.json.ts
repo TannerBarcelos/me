@@ -214,15 +214,15 @@ export const GET: APIRoute = async () => {
             },
             health: {
                 intro: cleanMarkdown(healthData.intro),
+                stravaUrl: healthData.stravaUrl ?? null,
                 facts: healthData.facts.map((f) => ({ label: f.label, value: f.value })),
-                // Strictly sanitized aggregate stats only (omit raw 84-day grid and never expose PRs/exercises/routes).
+                // Strictly sanitized aggregate stats only (omit raw 84-day grid and never expose PRs/exercises/notes).
                 stats: {
                     source: trainingStats.source,
                     updatedAt: trainingStats.updatedAt,
                     weeklyVolumeLbs: trainingStats.weeklyVolumeLbs,
                     weeklySets: trainingStats.weeklySets,
                     weeklySessions: trainingStats.weeklySessions,
-                    milesThisYear: trainingStats.milesThisYear,
                     workoutStreakDays: trainingStats.workoutStreakDays,
                     workoutStreakWeeks: trainingStats.workoutStreakWeeks
                 },

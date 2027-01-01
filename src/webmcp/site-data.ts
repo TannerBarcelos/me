@@ -95,6 +95,7 @@ export type LifeData = {
     };
     health: {
         intro: string;
+        stravaUrl: string | null;
         facts: { label: string; value: string }[];
         stats: {
             source: 'live' | 'fallback';
@@ -102,7 +103,6 @@ export type LifeData = {
             weeklyVolumeLbs: number;
             weeklySets: number;
             weeklySessions: number;
-            milesThisYear: number;
             workoutStreakDays: number;
             workoutStreakWeeks: number;
         };

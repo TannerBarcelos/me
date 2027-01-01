@@ -2,9 +2,7 @@ import type { ActivityDay, ActivityDayKind, PublicTrainingStats } from '../data/
 
 export const DAY_KIND_LABEL: Record<ActivityDayKind, string> = {
     rest: 'Rest',
-    strength: 'Lifting',
-    cardio: 'Cardio',
-    both: 'Lifting & cardio'
+    strength: 'Lifting'
 };
 
 const shortDateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -20,8 +18,7 @@ function formatShortDate(isoDate: string): string {
 export type TrainingViewModel = {
     sourceStatus: string;
     volumeValue: string;
-    secondaryLabel: string;
-    secondaryValue: string;
+    sessionsValue: string;
     streakValue: string;
     activeValue: string;
     activeDays: number;
@@ -31,33 +28,21 @@ export type TrainingViewModel = {
 
 export function formatTrainingViewModel(stats: PublicTrainingStats): TrainingViewModel {
     const activeDays = stats.days.filter((day) => day.kind !== 'rest').length;
-    const sourceStatus =
-        stats.source === 'fallback'
-            ? 'Sample snapshot · connects to Hevy & Strava'
-            : stats.sources.hevy && stats.sources.strava
-              ? 'Hevy + Strava'
-              : stats.sources.hevy
-                ? 'Hevy'
-                : 'Strava';
+    const sourceStatus = stats.source === 'fallback' ? 'Sample snapshot · connects to Hevy' : 'Hevy';
 
     const firstDay = stats.days[0]?.date;
     const lastDay = stats.days[stats.days.length - 1]?.date;
     const dateRangeLabel = firstDay && lastDay ? `${formatShortDate(firstDay)} – ${formatShortDate(lastDay)}` : 'Last 12 weeks';
 
-    const hevyOnly = stats.sources.hevy && !stats.sources.strava;
-
     return {
         sourceStatus,
         volumeValue: `${stats.weeklyVolumeLbs.toLocaleString('en-US')} lb · ${stats.weeklySets} ${stats.weeklySets === 1 ? 'set' : 'sets'}`,
-        secondaryLabel: hevyOnly ? 'Sessions (7d)' : 'Miles this year',
-        secondaryValue: hevyOnly
-            ? `${stats.weeklySessions} ${stats.weeklySessions === 1 ? 'session' : 'sessions'}`
-            : `${stats.milesThisYear.toFixed(1)} mi`,
+        sessionsValue: `${stats.weeklySessions} ${stats.weeklySessions === 1 ? 'session' : 'sessions'}`,
         streakValue: `${stats.workoutStreakDays} ${stats.workoutStreakDays === 1 ? 'day' : 'days'} · ${stats.workoutStreakWeeks} ${stats.workoutStreakWeeks === 1 ? 'wk' : 'wks'}`,
         activeValue: `${activeDays} / ${stats.days.length}`,
         activeDays,
         dateRangeLabel,
-        gridAriaLabel: `12-week training activity grid (${dateRangeLabel}): ${activeDays} of ${stats.days.length} active days`
+        gridAriaLabel: `12-week lifting activity grid (${dateRangeLabel}): ${activeDays} of ${stats.days.length} lifting days`
     };
 }
 
@@ -69,15 +54,11 @@ export function isPublicTrainingStats(value: unknown): value is PublicTrainingSt
     if (!value || typeof value !== 'object') return false;
     const candidate = value as Record<string, unknown>;
     if (candidate.source !== 'live' && candidate.source !== 'fallback') return false;
-    if (!candidate.sources || typeof candidate.sources !== 'object') return false;
-    const sources = candidate.sources as Record<string, unknown>;
-    if (typeof sources.hevy !== 'boolean' || typeof sources.strava !== 'boolean') return false;
     if (
         typeof candidate.updatedAt !== 'string' ||
         typeof candidate.weeklyVolumeLbs !== 'number' ||
         typeof candidate.weeklySets !== 'number' ||
         typeof candidate.weeklySessions !== 'number' ||
-        typeof candidate.milesThisYear !== 'number' ||
         typeof candidate.workoutStreakDays !== 'number' ||
         typeof candidate.workoutStreakWeeks !== 'number' ||
         !Array.isArray(candidate.days)
@@ -88,10 +69,7 @@ export function isPublicTrainingStats(value: unknown): value is PublicTrainingSt
     return candidate.days.every((day) => {
         if (!day || typeof day !== 'object') return false;
         const item = day as Record<string, unknown>;
-        return (
-            typeof item.date === 'string' &&
-            (item.kind === 'rest' || item.kind === 'strength' || item.kind === 'cardio' || item.kind === 'both')
-        );
+        return typeof item.date === 'string' && (item.kind === 'rest' || item.kind === 'strength');
     });
 }
 
@@ -112,8 +90,7 @@ export function applyTrainingStats(doc: Document, stats: PublicTrainingStats): b
 
     setText('[data-health-source]', vm.sourceStatus);
     setText('[data-health-metric="volume"]', vm.volumeValue);
-    setText('[data-health-metric-label="secondary"]', vm.secondaryLabel);
-    setText('[data-health-metric="secondary"]', vm.secondaryValue);
+    setText('[data-health-metric="sessions"]', vm.sessionsValue);
     setText('[data-health-metric="streak"]', vm.streakValue);
     setText('[data-health-metric="active"]', vm.activeValue);
     setText('[data-health-range]', vm.dateRangeLabel);

@@ -109,6 +109,8 @@ export type HealthBlock = {
 
 export type HealthData = {
     intro: string;
+    /** Optional outbound link to Tanner's public Strava profile (no paid Strava API needed). */
+    stravaUrl?: string;
     facts: FactItem[];
     gym: HomeGymItem[];
     journey: HealthPhase[];
@@ -116,7 +118,7 @@ export type HealthData = {
     principles: HealthBlock[];
 };
 
-export type ActivityDayKind = 'rest' | 'strength' | 'cardio' | 'both';
+export type ActivityDayKind = 'rest' | 'strength';
 
 export type ActivityDay = {
     /** ISO calendar date YYYY-MM-DD. */
@@ -125,17 +127,15 @@ export type ActivityDay = {
 };
 
 /**
- * Strictly sanitized public workout stats built from Hevy + Strava (or local fallback when unset).
- * Privacy rule: NEVER include PRs, exercise weights/names, workout titles, GPS coordinates, or route polylines.
+ * Strictly sanitized public lifting stats built from Hevy Pro (or local fallback when unset).
+ * Privacy rule: NEVER include PRs, exercise weights/names, workout titles, or notes.
  */
 export type PublicTrainingStats = {
     source: 'live' | 'fallback';
-    sources: { hevy: boolean; strava: boolean };
     updatedAt: string;
     weeklyVolumeLbs: number;
     weeklySets: number;
     weeklySessions: number;
-    milesThisYear: number;
     workoutStreakDays: number;
     workoutStreakWeeks: number;
     /** Last 12 weeks (84 days), oldest to newest. */

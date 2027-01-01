@@ -37,14 +37,9 @@ The markdown files are the fallback only. They do not sync from Notion, so they 
 
 ## Workouts API (`/api/workouts`)
 
-`/life/health/` fetches live sanitized workout summaries from [`functions/api/workouts.ts`](functions/api/workouts.ts) (a Cloudflare Pages Function auto-deployed with the site, edge-cached for 15 minutes). Only weekly volume/sets/sessions, YTD miles (when Strava is connected), workout streak, and an 84-day `rest | strength | cardio | both` grid are returned — never PRs, workout names, exercise details, or GPS routes.
+`/life/health/` fetches live sanitized lifting summaries from [`functions/api/workouts.ts`](functions/api/workouts.ts) (a Cloudflare Pages Function auto-deployed with the site, edge-cached for 15 minutes). Only weekly volume/sets/sessions, workout streak, and an 84-day `rest | strength` grid are returned — never PRs, workout names, exercise details, or notes.
 
-Set secrets in **Cloudflare Pages → Settings → Variables and Secrets** (encrypted):
-
-- `HEVY_API_KEY` — works standalone for lifting volume, sets, sessions, streak, and heatmap.
-- `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET`, `STRAVA_REFRESH_TOKEN` — optional (all three together if connected).
-
-Without secrets, the page and `/api/workouts` fall back to a deterministic sample snapshot so local dev and CI need no credentials.
+Set `HEVY_API_KEY` (encrypted) in **Cloudflare Pages → Settings → Variables and Secrets** (Production and Preview). Without it, the page and `/api/workouts` fall back to a deterministic sample snapshot so local dev and CI need no credentials.
 
 ## Cloudflare Pages
 

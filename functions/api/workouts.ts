@@ -1,18 +1,15 @@
 /**
  * Cloudflare Pages Function serving `GET /api/workouts`.
  *
- * Calls Hevy Pro (and optionally Strava v3) server-side using secrets stored in
- * Cloudflare Pages → Settings → Variables and Secrets, strips every private field
- * via `loadPublicTrainingStats`, and edge-caches the sanitized summary for 15 minutes.
+ * Calls Hevy Pro server-side using `HEVY_API_KEY` stored in Cloudflare Pages →
+ * Settings → Variables and Secrets, strips every private field via
+ * `loadPublicTrainingStats`, and edge-caches the sanitized summary for 15 minutes.
  */
 import type { ActivityDay, PublicTrainingStats } from '../../src/data/life/types';
 import { loadPublicTrainingStats } from '../../src/loaders/workouts';
 
 export interface WorkoutsFunctionEnv {
     HEVY_API_KEY?: string;
-    STRAVA_CLIENT_ID?: string;
-    STRAVA_CLIENT_SECRET?: string;
-    STRAVA_REFRESH_TOKEN?: string;
 }
 
 interface EdgeCache {
@@ -29,7 +26,7 @@ export interface WorkoutsFunctionContext {
     cache?: EdgeCache | null;
 }
 
-const EDGE_CACHE_KEY = 'https://workouts.internal/api/workouts/v1';
+const EDGE_CACHE_KEY = 'https://workouts.internal/api/workouts/v2';
 const LIVE_CACHE_CONTROL = 'public, max-age=300, s-maxage=900, stale-while-revalidate=3600';
 const LIVE_EDGE_TTL_SECONDS = 900;
 const FALLBACK_CACHE_CONTROL = 'public, max-age=60, s-maxage=60';
@@ -52,15 +49,10 @@ function serializePublicTrainingStats(stats: PublicTrainingStats): PublicTrainin
 
     return {
         source: stats.source,
-        sources: {
-            hevy: Boolean(stats.sources.hevy),
-            strava: Boolean(stats.sources.strava)
-        },
         updatedAt: stats.updatedAt,
         weeklyVolumeLbs: stats.weeklyVolumeLbs,
         weeklySets: stats.weeklySets,
         weeklySessions: stats.weeklySessions,
-        milesThisYear: stats.milesThisYear,
         workoutStreakDays: stats.workoutStreakDays,
         workoutStreakWeeks: stats.workoutStreakWeeks,
         days
@@ -94,16 +86,9 @@ export async function handleWorkoutsRequest(context: WorkoutsFunctionContext): P
     }
 
     try {
-        const env: Record<string, string | undefined> = {
-            HEVY_API_KEY: context.env?.HEVY_API_KEY,
-            STRAVA_CLIENT_ID: context.env?.STRAVA_CLIENT_ID,
-            STRAVA_CLIENT_SECRET: context.env?.STRAVA_CLIENT_SECRET,
-            STRAVA_REFRESH_TOKEN: context.env?.STRAVA_REFRESH_TOKEN
-        };
-
         const raw = await loadPublicTrainingStats({
             now: context.now ?? new Date(),
-            env,
+            env: { HEVY_API_KEY: context.env?.HEVY_API_KEY },
             fetchImpl: context.fetchImpl ?? fetch
         });
         const sanitized = serializePublicTrainingStats(raw);

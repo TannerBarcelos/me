@@ -674,7 +674,6 @@ function compactTrainingStats(s: SiteData['life']['health']['stats']) {
         weekly_volume_lbs: s.weeklyVolumeLbs,
         weekly_sets: s.weeklySets,
         weekly_sessions: s.weeklySessions,
-        miles_this_year: s.milesThisYear,
         workout_streak_days: s.workoutStreakDays,
         workout_streak_weeks: s.workoutStreakWeeks
     };

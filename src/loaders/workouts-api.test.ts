@@ -23,7 +23,7 @@ function createMockCache() {
 }
 
 describe('functions/api/workouts Cloudflare Pages Function', () => {
-    it('returns sanitized fallback stats with short cache TTL when no secrets are set', async () => {
+    it('returns sanitized fallback stats with short cache TTL when HEVY_API_KEY is unset', async () => {
         const cache = createMockCache();
         const fetchImpl = vi.fn();
 
@@ -46,7 +46,7 @@ describe('functions/api/workouts Cloudflare Pages Function', () => {
         expect(body.days).toHaveLength(84);
     });
 
-    it('fetches Hevy-only live stats, strips every private field, and writes to the edge cache', async () => {
+    it('fetches Hevy live stats, strips every private field, and writes to the edge cache', async () => {
         const cache = createMockCache();
         const waitUntil = vi.fn((promise: Promise<unknown>) => {
             void promise;
@@ -97,7 +97,6 @@ describe('functions/api/workouts Cloudflare Pages Function', () => {
         const body = JSON.parse(rawJson) as PublicTrainingStats;
         expect(isPublicTrainingStats(body)).toBe(true);
         expect(body.source).toBe('live');
-        expect(body.sources).toEqual({ hevy: true, strava: false });
         expect(body.weeklySessions).toBe(1);
         expect(body.weeklySets).toBe(1);
         expect(body.weeklyVolumeLbs).toBe(Math.round(100 * 5 * 2.20462262));
@@ -105,7 +104,7 @@ describe('functions/api/workouts Cloudflare Pages Function', () => {
         expect(cache.put).toHaveBeenCalledTimes(1);
     });
 
-    it('serves subsequent requests straight from the edge cache without hitting upstream APIs', async () => {
+    it('serves subsequent requests straight from the edge cache without hitting Hevy', async () => {
         const cache = createMockCache();
         const fetchImpl = vi.fn(async () =>
             new Response(
@@ -142,7 +141,7 @@ describe('functions/api/workouts Cloudflare Pages Function', () => {
         expect(cachedPayload.weeklySets).toBe(1);
     });
 
-    it('returns a sanitized 502 with no-store when upstream fails and never leaks credentials', async () => {
+    it('returns a sanitized 502 with no-store when Hevy fails and never leaks credentials', async () => {
         const cache = createMockCache();
         const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
         const fetchImpl = vi.fn(async () => new Response('Unauthorized', { status: 401 }));
@@ -168,15 +167,13 @@ describe('functions/api/workouts Cloudflare Pages Function', () => {
 });
 
 describe('life-health-live view model', () => {
-    it('shows Sessions (7d) instead of 0.0 mi when only Hevy is connected', () => {
+    it('formats live Hevy lifting metrics cleanly', () => {
         const stats: PublicTrainingStats = {
             source: 'live',
-            sources: { hevy: true, strava: false },
             updatedAt: '2026-06-15',
             weeklyVolumeLbs: 41_200,
             weeklySets: 58,
             weeklySessions: 4,
-            milesThisYear: 0,
             workoutStreakDays: 3,
             workoutStreakWeeks: 8,
             days: [
@@ -187,27 +184,9 @@ describe('life-health-live view model', () => {
 
         const vm = formatTrainingViewModel(stats);
         expect(vm.sourceStatus).toBe('Hevy');
-        expect(vm.secondaryLabel).toBe('Sessions (7d)');
-        expect(vm.secondaryValue).toBe('4 sessions');
-    });
-
-    it('shows Miles this year when Strava is connected alongside Hevy', () => {
-        const stats: PublicTrainingStats = {
-            source: 'live',
-            sources: { hevy: true, strava: true },
-            updatedAt: '2026-06-15',
-            weeklyVolumeLbs: 41_200,
-            weeklySets: 58,
-            weeklySessions: 4,
-            milesThisYear: 142.5,
-            workoutStreakDays: 5,
-            workoutStreakWeeks: 8,
-            days: [{ date: '2026-06-15', kind: 'both' }]
-        };
-
-        const vm = formatTrainingViewModel(stats);
-        expect(vm.sourceStatus).toBe('Hevy + Strava');
-        expect(vm.secondaryLabel).toBe('Miles this year');
-        expect(vm.secondaryValue).toBe('142.5 mi');
+        expect(vm.volumeValue).toBe('41,200 lb · 58 sets');
+        expect(vm.sessionsValue).toBe('4 sessions');
+        expect(vm.streakValue).toBe('3 days · 8 wks');
+        expect(vm.activeValue).toBe('1 / 2');
     });
 });

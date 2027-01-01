@@ -243,6 +243,7 @@ const fixture: SiteData = {
         },
         health: {
             intro: 'Long-term strength, sustainable cardio, and consistent sleep.',
+            stravaUrl: null,
             facts: [
                 { label: 'Cadence', value: '4 lifts + daily steps' },
                 { label: 'Focus', value: 'Consistency over hero workouts' }
@@ -253,7 +254,6 @@ const fixture: SiteData = {
                 weeklyVolumeLbs: 42800,
                 weeklySets: 58,
                 weeklySessions: 5,
-                milesThisYear: 164.5,
                 workoutStreakDays: 12,
                 workoutStreakWeeks: 9
             },
@@ -694,7 +694,6 @@ describe('get_life', () => {
                 weekly_volume_lbs: 42800,
                 weekly_sets: 58,
                 weekly_sessions: 5,
-                miles_this_year: 164.5,
                 workout_streak_days: 12,
                 workout_streak_weeks: 9
             },
@@ -705,7 +704,6 @@ describe('get_life', () => {
             has_more: true
         });
         expect(Object.keys(p1.stats).sort()).toEqual([
-            'miles_this_year',
             'source',
             'updated_at',
             'weekly_sessions',
@@ -829,6 +827,7 @@ describe('get_life', () => {
                 },
                 health: {
                     intro: longText,
+                    stravaUrl: null,
                     facts: Array.from({ length: 6 }, (_, i) => ({ label: `Health fact ${i} extra`, value: longText })),
                     stats: {
                         source: 'fallback',
@@ -836,7 +835,6 @@ describe('get_life', () => {
                         weeklyVolumeLbs: 123456,
                         weeklySets: 100,
                         weeklySessions: 10,
-                        milesThisYear: 1234.5,
                         workoutStreakDays: 365,
                         workoutStreakWeeks: 52
                     },
@@ -1038,7 +1036,6 @@ describe.skipIf(!existsSync(BUILT_DATA))('output budget on the real built site d
         const { call } = await setup(async () => jsonResponse(data));
         if (data.life.health.stats) {
             expect(Object.keys(data.life.health.stats).sort()).toEqual([
-                'milesThisYear',
                 'source',
                 'updatedAt',
                 'weeklySessions',
