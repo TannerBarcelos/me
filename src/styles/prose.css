@@ -34,14 +34,25 @@
     max-width: 300px;
     margin-inline: 0;
 }
-.page-prose :is(p, div):has(> img + img) {
+/* The build wraps images in <picture>. It has no box and passes its margins on, so the image lays out as if it stood alone. */
+.page-prose picture {
+    display: contents;
+}
+.page-prose picture > source {
+    /* Otherwise it counts as an item in a row of images and adds a gap. */
+    display: none;
+}
+.page-prose picture > img {
+    margin-block: inherit;
+}
+.page-prose :is(p, div):has(> :is(img, picture) + :is(img, picture)) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
 }
 @media (max-width: 767px) {
-    .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) {
+    .page-prose [data-portrait-gallery] {
         display: flex !important;
         flex-wrap: nowrap !important;
         justify-content: flex-start !important;
@@ -55,7 +66,7 @@
         max-width: 100%;
         padding-bottom: 0.5rem;
     }
-    .page-prose :is([data-portrait-gallery], :is(p, div):has(> img[data-portrait] ~ img[data-portrait])) > img[data-portrait] {
+    .page-prose [data-portrait-gallery] img[data-portrait] {
         flex: 0 0 70vw !important;
         width: 70vw !important;
         min-width: 0 !important;

@@ -44,7 +44,23 @@ it('keeps original images, metadata and external sources and reserves space for 
         expect(await sharp(join(dir, file)).metadata()).toMatchObject({ width: Number(width), format: 'webp' });
     }
     expect(out).toContain('1600w');
+    // AVIF comes first, at the same sizes, with the original image as the fallback.
+    const [source] = out.match(/<picture><source type="image\/avif"[^>]*>(?=<img alt="A &amp; B" src="\/test\.png\?v=1")/);
+    expect(source.match(/sizes="[^"]+"/)[0]).toBe(first.match(/sizes="[^"]+"/)[0]);
+    for (const [, file, width] of source.matchAll(/(\/_astro\/\w+.avif) (\d+)w/g)) {
+        expect(await sharp(join(dir, file)).metadata()).toMatchObject({ width: Number(width), format: 'heif', compression: 'av1' });
+    }
     expect(await sharp(join(dir, 'test.png')).metadata()).toMatchObject({ format: 'png' });
+});
+
+it('keeps animated images as they are, because AVIF would show only the first frame', async () => {
+    const frames = Buffer.alloc(40 * 20 * 3, 255).fill(0, 0, 40 * 10 * 3);
+    await sharp(frames, { raw: { width: 40, height: 20, channels: 3, pageHeight: 10 } })
+        .gif()
+        .toFile(join(dir, 'test.gif'));
+    await writeFile(page, '<img src="/test.gif">');
+    await optimizeImages(pathToFileURL(dir), site, logger);
+    expect(await readFile(page, 'utf8')).toMatch(/^<img src="\/test\.gif" width="40" height="10"/);
 });
 
 describe.each([
@@ -80,7 +96,8 @@ it('writes lazy 1x/2x WebP project thumbnails, omits missing ones and links wide
         .toFile(join(dir, 'screen.webp'));
     await optimizeImages(pathToFileURL(dir), site, logger);
     const out = await readFile(project, 'utf8');
-    expect(out).toContain('<a href="/"><img');
+    expect(out).toContain('<a href="/"><picture>');
+    expect(out).not.toContain('class="screenshot"');
     expect(out.match(/fetchpriority="high"/g)).toHaveLength(1);
     const listHtml = await readFile(page, 'utf8');
     expect(listHtml).not.toContain('data:image/webp;base64');
@@ -101,7 +118,7 @@ it('writes lazy 1x/2x WebP project thumbnails, omits missing ones and links wide
         .webp()
         .toFile(join(dir, 'wide.webp'));
     await optimizeImages(pathToFileURL(dir), site, logger);
-    expect(await readFile(wideProject, 'utf8')).toContain('href="/wide.webp"><img');
+    expect(await readFile(wideProject, 'utf8')).toContain('href="/wide.webp"><picture>');
 });
 
 it('marks groups of two or more portrait images as keyboard-scrollable regions', async () => {

@@ -20,10 +20,23 @@ function localPath(src, page, site, root) {
     }
 }
 
-async function writeWebp(root, buffer) {
-    const name = createHash('sha256').update(buffer).digest('hex').slice(0, 16) + '.webp';
+async function writeImage(root, buffer, format) {
+    const name = `${createHash('sha256').update(buffer).digest('hex').slice(0, 16)}.${format}`;
     await writeFile(join(root, '_astro', name), buffer);
     return '/_astro/' + name;
+}
+
+/** Writes one file per width and returns the srcset. */
+async function writeSrcset(root, widths, format, encode) {
+    const candidates = [];
+    for (const width of widths) {
+        const buffer = await encode(width);
+        const src = await writeImage(root, buffer, format);
+        // A previously compressed original can be smaller than a new intermediate size.
+        while (candidates.at(-1)?.bytes >= buffer.length) candidates.pop();
+        candidates.push({ bytes: buffer.length, src: `${src} ${width}w` });
+    }
+    return candidates.map((c) => c.src).join(', ');
 }
 
 function openTag(node) {
@@ -38,7 +51,7 @@ async function projectThumb(sharp, path, root) {
         sharp(path).rotate().resize(168, 105, { fit: 'cover', position: 'top' }).webp({ quality: 82, smartSubsample: true }).toBuffer(),
         sharp(path).rotate().resize(336, 210, { fit: 'cover', position: 'top' }).webp({ quality: 82, smartSubsample: true }).toBuffer()
     ]);
-    const [src, src2x] = await Promise.all([writeWebp(root, w1), writeWebp(root, w2)]);
+    const [src, src2x] = await Promise.all([writeImage(root, w1, 'webp'), writeImage(root, w2, 'webp')]);
     return { src, srcset: `${src} 1x, ${src2x} 2x` };
 }
 
@@ -50,26 +63,23 @@ async function variants(sharp, path, root) {
     const [w, h] = orientation >= 5 ? [height, width] : [width, height / (pages || 1)];
     const portrait = h > w * 1.25;
     const cap = Math.min(w, portrait ? 900 : 2200);
-    const widths = (portrait ? [320, 600] : [400, 720, 1080, 1440, 1920]).filter((n) => n < cap * 0.9);
-    const candidates = [];
-    for (const size of [...widths, cap]) {
+    const widths = [...(portrait ? [320, 600] : [400, 720, 1080, 1440, 1920]).filter((n) => n < cap * 0.9), cap];
+    const resized = (width) => image.clone().rotate().resize(width);
+    const webp = await writeSrcset(root, widths, 'webp', (width) =>
         // Never degrade an already optimized WebP at its native resolution.
-        const buffer =
-            format === 'webp' && size === w && !orientation
-                ? input
-                : await image.clone().rotate().resize(size).webp({ quality: 90, smartSubsample: true }).toBuffer();
-        const src = await writeWebp(root, buffer);
-        // A previously compressed original can be smaller than a new intermediate size.
-        while (candidates.at(-1)?.bytes >= buffer.length) candidates.pop();
-        candidates.push({ bytes: buffer.length, src: src + ' ' + size + 'w' });
-    }
+        format === 'webp' && width === w && !orientation ? input : resized(width).webp({ quality: 90, smartSubsample: true }).toBuffer()
+    );
+    // Matches the WebP files in quality at about two thirds of the size. Full chroma keeps colored text sharp.
+    const avif =
+        (pages || 1) === 1 && (await writeSrcset(root, widths, 'avif', (width) => resized(width).avif({ quality: 65, chromaSubsampling: '4:4:4' }).toBuffer()));
     return {
         width: w,
         height: h,
         sizes: portrait
             ? '(max-width: 348px) calc(100vw - 48px), 300px'
             : '(min-width: 1100px) 992px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 48px)',
-        srcset: candidates.map((c) => c.src).join(', ')
+        webp,
+        avif
     };
 }
 
@@ -140,11 +150,12 @@ export async function optimizeImages(
                 : inPortraitGroup
                   ? '(max-width: 767px) 70vw, 300px'
                   : data.sizes;
-            const attrs = { ...data, sizes, loading: edits.length ? 'lazy' : 'eager', decoding: 'async', fetchpriority: edits.length ? 'auto' : 'high' };
+            const attrs = { width: data.width, height: data.height, sizes, srcset: data.webp, loading: edits.length ? 'lazy' : 'eager', decoding: 'async', fetchpriority: edits.length ? 'auto' : 'high' };
             img.attrs = img.attrs.filter((a) => !(a.name in attrs));
             for (const [name, value] of Object.entries(attrs)) img.attrs.push({ name, value: String(value) });
             if (portrait && !img.attrs.some((a) => a.name === 'data-portrait')) img.attrs.push({ name: 'data-portrait', value: '' });
             let tag = serializeOuter(img);
+            if (data.avif) tag = `<picture><source type="image/avif" srcset="${data.avif}" sizes="${sizes}">${tag}</picture>`;
             // A full-size view keeps dense dashboard text accessible on small screens.
             if (
                 file.startsWith('projects/') &&
