@@ -25,6 +25,9 @@ const PROJECTS_PAGE_SIZE = 5;
 const READS_PAGE_SIZE = 3;
 const RANKINGS_PAGE_SIZE = 2;
 const EXPERIENCE_PAGE_SIZE = 3;
+const LIFE_PAGE_SIZE = 3;
+const LIFE_TOPICS = ['now', 'coffee', 'camping', 'health', 'listening'] as const;
+type LifeTopic = (typeof LIFE_TOPICS)[number];
 
 // ── helpers ──────────────────────────────────────────────────────────────
 
@@ -381,7 +384,7 @@ async function listReads(args: Args, signal: AbortSignal) {
         // Currently-reading first (in the site's own order), then most recently added.
         .sort((a, b) => Number(b.readingNow) - Number(a.readingNow) || (a.readingNowOrder ?? 999) - (b.readingNowOrder ?? 999));
     const { items: matches, partial } = query
-        ? searchByWords(filtered, query, (r) => [r.title, ...r.authors, ...r.topics, r.description, r.notes, r.source ?? ''].join(' '))
+        ? searchByWords(filtered, query, (r) => [r.title, ...r.authors, ...r.topics, r.description, r.notes, r.source ?? '', r.medium ?? ''].join(' '))
         : { items: filtered, partial: false };
 
     if (matches.length === 0) {
@@ -402,6 +405,7 @@ async function listReads(args: Args, signal: AbortSignal) {
             authors: r.authors.join(', '),
             kind: r.kind,
             shelf: r.shelf,
+            ...(r.medium ? { medium: r.medium } : {}),
             progress: progressOf(r) ?? 'unspecified',
             ...(r.year ? { year: r.year } : {}),
             topics: r.topics.slice(0, 3),
@@ -482,9 +486,318 @@ async function getTechStack(args: Args, signal: AbortSignal) {
     });
 }
 
+type LifeEntry = {
+    topic: LifeTopic;
+    item: Record<string, unknown>;
+    searchText: string;
+};
+
+function buildLifeEntries(data: SiteData): LifeEntry[] {
+    const { life, reads } = data;
+    const audiobooks = reads.filter((r) => r.shelf === 'leisure' && r.medium === 'audiobook');
+    return [
+        ...life.now.snapshot.map((s) => ({
+            topic: 'now' as const,
+            item: { type: 'snapshot', label: clip(s.label, 35), value: clip(s.value, 140) },
+            searchText: `now current ${s.label} ${s.value}`
+        })),
+        ...life.coffee.gear.map((g) => ({
+            topic: 'coffee' as const,
+            item: {
+                type: 'gear',
+                name: clip(g.name, 45),
+                category: g.category,
+                role: clip(g.role, 35),
+                summary: clip(g.summary, 100)
+            },
+            searchText: `coffee gear ${g.name} ${g.category} ${g.role} ${g.summary}`
+        })),
+        ...life.coffee.recipes.map((r) => ({
+            topic: 'coffee' as const,
+            item: {
+                type: 'recipe',
+                name: clip(r.name, 45),
+                method: r.method,
+                specs: clip(r.specs, 45),
+                summary: clip(r.summary, 95)
+            },
+            searchText: `coffee recipe ${r.name} ${r.method} ${r.specs} ${r.summary}`
+        })),
+        ...life.coffee.beans.map((b) => ({
+            topic: 'coffee' as const,
+            item: {
+                type: 'bean',
+                roaster: clip(b.roaster, 28),
+                coffee: clip(b.coffee, 32),
+                origin: clip(b.origin, 24),
+                process: b.process,
+                status: b.status,
+                notes: clip(b.tastingNotes.slice(0, 3).join(', '), 36),
+                summary: clip(b.summary, 48)
+            },
+            searchText: `coffee bean roaster ${b.roaster} ${b.coffee} ${b.origin} ${b.process} ${b.status} ${b.tastingNotes.join(' ')} ${b.summary}`
+        })),
+        ...life.coffee.cafes.map((c) => ({
+            topic: 'coffee' as const,
+            item: {
+                type: 'cafe',
+                name: clip(c.name, 45),
+                location: clip(c.location, 35),
+                order: clip(c.order, 90)
+            },
+            searchText: `coffee cafe shop ${c.name} ${c.location} ${c.order}`
+        })),
+        ...life.camping.trips.map((t) => ({
+            topic: 'camping' as const,
+            item: {
+                type: 'trip',
+                campground: clip(t.campground, 40),
+                region: clip(t.region, 30),
+                dates: clip(t.dates, 22),
+                status: t.status,
+                ...(t.site ? { site: clip(t.site, 20) } : {}),
+                summary: clip(t.summary, 72)
+            },
+            searchText: `camping trip ${t.campground} ${t.region} ${t.dates} ${t.status} ${t.site ?? ''} ${t.summary}`
+        })),
+        ...life.camping.rituals.map((r) => ({
+            topic: 'camping' as const,
+            item: { type: 'ritual', title: clip(r.title, 45), body: clip(r.body, 145) },
+            searchText: `camping ritual ${r.title} ${r.body}`
+        })),
+        ...life.camping.kit.map((k) => ({
+            topic: 'camping' as const,
+            item: { type: 'kit', title: clip(k.title, 45), body: clip(k.body, 145) },
+            searchText: `camping kit gear ${k.title} ${k.body}`
+        })),
+        ...(life.health.gym ?? []).map((g) => ({
+            topic: 'health' as const,
+            item: {
+                type: 'gym',
+                name: clip(g.name, 42),
+                category: g.category,
+                role: clip(g.role, 32),
+                summary: clip(g.summary, 90)
+            },
+            searchText: `health fitness workout home gym gear ${g.name} ${g.category} ${g.role} ${g.summary}`
+        })),
+        ...life.health.journey.map((j) => ({
+            topic: 'health' as const,
+            item: {
+                type: 'journey',
+                phase: clip(j.phase, 34),
+                period: clip(j.period, 18),
+                focus: clip(j.focus, 50),
+                highlights: j.highlights.slice(0, 2).map((h) => clip(h, 36))
+            },
+            searchText: `health fitness workout journey ${j.phase} ${j.period} ${j.focus} ${j.highlights.join(' ')}`
+        })),
+        ...life.health.routine.map((r) => ({
+            topic: 'health' as const,
+            item: { type: 'routine', title: clip(r.title, 42), body: clip(r.body, 130) },
+            searchText: `health fitness workout routine ${r.title} ${r.body}`
+        })),
+        ...life.health.principles.map((p) => ({
+            topic: 'health' as const,
+            item: { type: 'principle', title: clip(p.title, 42), body: clip(p.body, 130) },
+            searchText: `health fitness principle ${p.title} ${p.body}`
+        })),
+        ...life.listening.podcasts.map((p) => ({
+            topic: 'listening' as const,
+            item: {
+                type: 'podcast',
+                title: clip(p.title, 45),
+                host: clip(p.host, 30),
+                queue: p.queue,
+                cadence: clip(p.cadence, 24),
+                summary: clip(p.summary, 90)
+            },
+            searchText: `listening podcast ${p.title} ${p.host} ${p.queue} ${p.cadence} ${p.summary}`
+        })),
+        ...(life.listening.youtube ?? []).map((y) => ({
+            topic: 'listening' as const,
+            item: {
+                type: 'youtube',
+                title: clip(y.title, 45),
+                category: y.topic,
+                summary: clip(y.summary, 110)
+            },
+            searchText: `listening youtube channel ${y.title} ${y.topic} ${y.summary}`
+        })),
+        ...audiobooks.map((r) => ({
+            topic: 'listening' as const,
+            item: {
+                type: 'audiobook',
+                title: clip(r.title, 45),
+                authors: clip(r.authors.join(', '), 35),
+                progress: (r.readingNow ? 'reading' : r.progress) ?? 'unspecified',
+                summary: clip(r.description || r.notes, 90)
+            },
+            searchText: `listening audiobook ${r.title} ${r.authors.join(' ')} ${r.topics.join(' ')} ${r.description} ${r.notes}`
+        })),
+        ...(life.listening.workPodcasts ?? []).map((p) => ({
+            topic: 'listening' as const,
+            item: {
+                type: 'work_podcast',
+                title: clip(p.title, 45),
+                host: clip(p.host, 30),
+                queue: p.queue,
+                cadence: clip(p.cadence, 24),
+                summary: clip(p.summary, 90)
+            },
+            searchText: `listening work podcast ${p.title} ${p.host} ${p.queue} ${p.cadence} ${p.summary}`
+        }))
+    ];
+}
+
+function compactFacts(facts: { label: string; value: string }[], tight = false) {
+    const picked = facts.slice(0, 5);
+    const maxLabel = tight ? 16 : 18;
+    const maxVal = tight
+        ? picked.length <= 3
+            ? 40
+            : picked.length === 4
+              ? 32
+              : 24
+        : picked.length <= 3
+          ? 55
+          : picked.length === 4
+            ? 44
+            : 34;
+    return Object.fromEntries(picked.map((f) => [clip(f.label, maxLabel), clip(f.value, maxVal)]));
+}
+
+function compactTrainingStats(s: SiteData['life']['health']['stats']) {
+    return {
+        source: s.source,
+        updated_at: clip(s.updatedAt, 24),
+        weekly_volume_lbs: s.weeklyVolumeLbs,
+        weekly_sets: s.weeklySets,
+        weekly_sessions: s.weeklySessions,
+        workout_streak_days: s.workoutStreakDays,
+        workout_streak_weeks: s.workoutStreakWeeks
+    };
+}
+
+async function getLife(args: Args, signal: AbortSignal) {
+    const rawTopic = str(args.topic);
+    const topic = rawTopic?.toLowerCase() as LifeTopic | undefined;
+    if (topic && !(LIFE_TOPICS as readonly string[]).includes(topic)) {
+        return fail('INVALID_TOPIC', `Unknown life topic "${rawTopic}".`, {
+            topics: [...LIFE_TOPICS],
+            suggestion: 'Use one of: now, coffee, camping, health, listening, or omit topic for an overview.'
+        });
+    }
+
+    const data = await loadData(signal);
+    const { life, reads } = data;
+    const query = str(args.query);
+    const page = int(args.page, 1) ?? 1;
+
+    if (query) {
+        const allEntries = buildLifeEntries(data);
+        const pool = topic ? allEntries.filter((e) => e.topic === topic) : allEntries;
+        const { items: matches, partial } = searchByWords(pool, query, (e) => e.searchText);
+        if (matches.length === 0) {
+            return fail('NO_RESULTS', `No life entries match "${query}".`, {
+                topics: [...LIFE_TOPICS],
+                suggestion: 'Try a different keyword or call get_life with one of the listed topics. Personal books are also in list_reads with shelf "leisure".'
+            });
+        }
+        const { slice, meta } = paginate(matches, page, LIFE_PAGE_SIZE);
+        if (slice.length === 0) {
+            return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
+        }
+        return {
+            query,
+            ...(topic ? { topic } : {}),
+            matches: slice.map((e) => ({ topic: e.topic, ...e.item })),
+            ...(partial ? { match: 'partial', note: 'Nothing matched every keyword; these match some.' } : {}),
+            ...meta
+        };
+    }
+
+    if (!topic) {
+        const audiobooks = reads.filter((r) => r.shelf === 'leisure' && r.medium === 'audiobook').length;
+        const personalBooks = reads.filter((r) => r.shelf === 'leisure').length;
+        const gymCount = (life.health.gym ?? []).length;
+        const youtubeCount = (life.listening.youtube ?? []).length;
+        const workPodcastCount = (life.listening.workPodcasts ?? []).length;
+        const snap = life.now.snapshot.slice(0, 6);
+        const snapValMax = snap.length <= 4 ? 95 : snap.length === 5 ? 76 : 62;
+        return {
+            url: '/life/',
+            updated: life.now.updated,
+            headline: clip(life.now.headline, 140),
+            intro: clip(life.now.intro, 180),
+            snapshot: Object.fromEntries(snap.map((s) => [clip(s.label, 24), clip(s.value, snapValMax)])),
+            sections: {
+                coffee: `${life.coffee.gear.length} gear, ${life.coffee.recipes.length} recipes, ${life.coffee.beans.length} beans, ${life.coffee.cafes.length} cafes`,
+                camping: `${life.camping.trips.length} trips, ${life.camping.rituals.length} rituals, ${life.camping.kit.length} kit`,
+                health: `${gymCount} gym, ${life.health.journey.length} journey phases, ${life.health.routine.length} routine, ${life.health.principles.length} principles, training stats`,
+                listening: `${life.listening.podcasts.length} podcasts, ${youtubeCount} youtube, ${audiobooks} audiobooks, ${workPodcastCount} work podcasts`,
+                books: `${personalBooks} personal books (use list_reads with shelf "leisure")`
+            },
+            note: 'Call get_life with topic (now, coffee, camping, health, listening) or query.'
+        };
+    }
+
+    if (topic === 'now') {
+        const { slice, meta } = paginate(life.now.snapshot, page, 6);
+        if (page > meta.total_pages) {
+            return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
+        }
+        return {
+            topic: 'now',
+            url: '/life/',
+            updated: life.now.updated,
+            headline: clip(life.now.headline, 160),
+            intro: clip(life.now.intro, 260),
+            snapshot: Object.fromEntries(slice.map((s) => [clip(s.label, 28), clip(s.value, 110)])),
+            ...(meta.total_pages > 1 ? meta : {})
+        };
+    }
+
+    const sectionMeta: Record<Exclude<LifeTopic, 'now'>, { url: string; intro: string; facts?: { label: string; value: string }[] }> = {
+        coffee: { url: '/life/coffee/', intro: life.coffee.intro, facts: life.coffee.facts },
+        camping: { url: '/life/camping/', intro: life.camping.intro, facts: life.camping.facts },
+        health: { url: '/life/health/', intro: life.health.intro, facts: life.health.facts },
+        listening: { url: '/life/listening/', intro: life.listening.intro }
+    };
+    const entries = buildLifeEntries(data).filter((e) => e.topic === topic);
+    const { slice, meta } = paginate(entries, page, LIFE_PAGE_SIZE);
+    if (page > meta.total_pages) {
+        return fail('PAGE_OUT_OF_RANGE', `Page ${page} is past the last page (${meta.total_pages}).`, { ...meta });
+    }
+    const info = sectionMeta[topic];
+    const hasStats = topic === 'health' && Boolean(life.health.stats);
+    return {
+        topic,
+        url: info.url,
+        ...(page === 1
+            ? {
+                  intro: clip(info.intro, hasStats ? 95 : 120),
+                  ...(info.facts?.length ? { facts: compactFacts(info.facts, hasStats) } : {}),
+                  ...(topic === 'health' && life.health.stravaUrl ? { strava_url: life.health.stravaUrl } : {}),
+                  ...(hasStats ? { stats: compactTrainingStats(life.health.stats) } : {})
+              }
+            : {}),
+        items: slice.map((e) => e.item),
+        ...meta,
+        ...(meta.has_more ? { note: `Call again with page ${page + 1} for more.` } : {})
+    };
+}
+
 const STATIC_PAGES: Record<string, string> = {
     home: '/',
+    work: '/work/',
+    life: '/life/',
     projects: '/projects/',
+    books: '/life/books/',
+    coffee: '/life/coffee/',
+    camping: '/life/camping/',
+    health: '/life/health/',
+    listening: '/life/listening/',
     about: '/about/',
     stack: '/stack/',
     contact: '/contact/'
@@ -497,8 +810,9 @@ async function openPage(args: Args, signal: AbortSignal) {
     let externalUrl: string | undefined;
 
     if (page === 'bookshelf') {
-        const shelf = item && norm(item).startsWith('leis') ? 'leisure' : 'technical';
-        url = `/reads/shelf/${shelf}/`;
+        const q = item ? norm(item) : '';
+        const isLeisure = q.startsWith('leis') || q.startsWith('pers') || q === 'life' || q.startsWith('life ') || q.startsWith('book');
+        url = isLeisure ? '/life/books/' : '/reads/shelf/technical/';
     } else if (page === 'project' || page === 'read') {
         // A read opens the bookshelf it sits on; its own URL is an external link the agent can share.
         if (!item) {
@@ -518,7 +832,8 @@ async function openPage(args: Args, signal: AbortSignal) {
 
     if (!url) {
         return fail('INVALID_PAGE', `Unknown page "${page ?? ''}".`, {
-            suggestion: 'Use one of: home, projects, project, bookshelf, read, about, stack, contact.'
+            suggestion:
+                'Use one of: home, work, life, projects, project, bookshelf, books, read, coffee, camping, health, listening, about, stack, contact.'
         });
     }
 
@@ -547,6 +862,7 @@ const handlers: Record<string, Handler> = {
     get_project: getProject,
     list_reads: listReads,
     get_tech_stack: getTechStack,
+    get_life: getLife,
     open_page: openPage
 };
 

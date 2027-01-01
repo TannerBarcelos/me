@@ -10,42 +10,69 @@ export function getStaticPaths() {
 }
 
 const shelf = Astro.params.shelf as ReadShelf;
-const { topics } = await loadReadsBrowseData({ shelf });
+const isLeisure = shelf === 'leisure';
+const leisureDest = readsShelfPath('leisure');
+const { topics } = isLeisure ? { topics: [] } : await loadReadsBrowseData({ shelf: 'technical' });
 const shelfLabel = readShelfTabLabel[shelf];
 const pageTitle = `${shelfLabel} topics`;
 ---
 
-<BaseLayout
-    title={pageTitle}
-    description={`Topic tags used on your ${shelfLabel.toLowerCase()} shelf.`}
->
-    <div class="page">
-        <Header title={pageTitle}>
-            <a slot="nav" class="text-link" href={readsShelfPath(shelf)}>← Bookshelf</a>
-        </Header>
+{
+    isLeisure ? (
+        <Fragment>
+            <Fragment set:html={'<!doctype html>'} />
+            <html lang="en">
+                <head>
+                    <meta charset="utf-8" />
+                    <meta name="robots" content="noindex" />
+                    <meta http-equiv="refresh" content={`0;url=${leisureDest}`} />
+                    <link rel="canonical" href={Astro.site ? new URL(leisureDest, Astro.site).href : leisureDest} />
+                    <title>Books</title>
+                    <script is:inline define:vars={{ dest: leisureDest }}>
+                        try {
+                            window.location.replace(dest);
+                        } catch (e) {}
+                    </script>
+                </head>
+                <body>
+                    <p><a href={leisureDest}>Continue to personal books</a></p>
+                </body>
+            </html>
+        </Fragment>
+    ) : (
+        <BaseLayout
+            title={pageTitle}
+            description="Topic tags used on the technical bookshelf."
+        >
+            <div class="page">
+                <Header title={pageTitle}>
+                    <a slot="nav" class="text-link" href={readsShelfPath('technical')}>← Bookshelf</a>
+                </Header>
 
-        <ul class="page-section border-t border-main">
-            {
-                topics.map((t) => (
-                    <li>
-                        <a
-                            href={withReadsBrowseQuery(readsShelfPath(shelf), { topic: t.slug })}
-                            class="link-row"
-                        >
-                            {t.label}
-                            <span class="font-mono text-xs text-muted tabular-nums">{t.count}</span>
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
+                <ul class="page-section border-t border-main">
+                    {
+                        topics.map((t) => (
+                            <li>
+                                <a
+                                    href={withReadsBrowseQuery(readsShelfPath('technical'), { topic: t.slug })}
+                                    class="link-row"
+                                >
+                                    {t.label}
+                                    <span class="font-mono text-xs text-muted tabular-nums">{t.count}</span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
 
-        {
-            topics.length === 0 && (
-                <p class="page-section text-muted">No topics on this shelf yet.</p>
-            )
-        }
+                {
+                    topics.length === 0 && (
+                        <p class="page-section text-muted">No topics on this shelf yet.</p>
+                    )
+                }
 
-        <a class="text-link mt-6" href="/reads/topics/">All topics</a>
-    </div>
-</BaseLayout>
+                <a class="text-link mt-6" href="/reads/topics/">All topics</a>
+            </div>
+        </BaseLayout>
+    )
+}

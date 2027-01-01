@@ -181,7 +181,7 @@
     .project-row.compact .entry-description {
         @apply mt-1 text-sm/6;
     }
-    .project-row:is(:hover, :focus-visible) .entry-title,
+    .project-row .entry-title a:is(:hover, :focus-visible),
     a.read-preview:is(:hover, :focus-visible) .entry-title {
         @apply text-accent underline underline-offset-4 decoration-1;
     }
@@ -293,29 +293,22 @@
     }
     /* Footer WebMCP note: dim accent wash, quieter grey rule, accent corner ticks. */
     .webmcp-callout {
-        --webmcp-corner: 0.5rem;
-        --webmcp-tick: 1px;
+        --c: 0.5rem;
+        --t: 1px;
+        --g: linear-gradient(rgb(var(--color-accent)) 0 0);
         padding: 0.625rem 0.875rem;
         border: 1px solid rgb(var(--color-border-main) / 0.45);
         background-color: rgb(var(--color-accent) / 0.06);
-        background-image:
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent))),
-            linear-gradient(rgb(var(--color-accent)), rgb(var(--color-accent)));
+        background-image: var(--g), var(--g), var(--g), var(--g), var(--g), var(--g), var(--g), var(--g);
         background-size:
-            var(--webmcp-corner) var(--webmcp-tick),
-            var(--webmcp-tick) var(--webmcp-corner),
-            var(--webmcp-corner) var(--webmcp-tick),
-            var(--webmcp-tick) var(--webmcp-corner),
-            var(--webmcp-corner) var(--webmcp-tick),
-            var(--webmcp-tick) var(--webmcp-corner),
-            var(--webmcp-corner) var(--webmcp-tick),
-            var(--webmcp-tick) var(--webmcp-corner);
+            var(--c) var(--t),
+            var(--t) var(--c),
+            var(--c) var(--t),
+            var(--t) var(--c),
+            var(--c) var(--t),
+            var(--t) var(--c),
+            var(--c) var(--t),
+            var(--t) var(--c);
         background-position:
             0 0,
             0 0,

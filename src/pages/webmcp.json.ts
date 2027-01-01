@@ -14,6 +14,12 @@ import {
     harnessHonorableMentions,
     personalAgentRankings
 } from '../data/stack';
+import { lifeNow } from '../data/life/now';
+import { coffeeData } from '../data/life/coffee';
+import { campingData } from '../data/life/camping';
+import { healthData } from '../data/life/health';
+import { listeningData } from '../data/life/listening';
+import { loadPublicTrainingStats } from '../loaders/workouts';
 import type { ContentSection, ProjectRecord, ReadRecord, SiteData } from '../webmcp/site-data';
 import { activeProjects, archivedProjects, sortFeaturedProjects, sortReadsByAddedDesc } from '../utils/data-utils';
 import { readsShelfPath } from '../utils/reads-links';
@@ -56,6 +62,8 @@ export const GET: APIRoute = async () => {
     const about = (await getEntry('pages', 'about'))?.data.about;
     if (!about) throw new Error('pages/about.md must define an `about` block');
 
+    const trainingStats = await loadPublicTrainingStats();
+
     const contact = await getEntry('pages', 'contact');
     const email = contact?.body.match(/mailto:([^)\s]+)/)?.[1];
 
@@ -94,6 +102,7 @@ export const GET: APIRoute = async () => {
         authors: r.data.authors,
         kind: r.data.kind,
         shelf: r.data.shelf,
+        medium: r.data.medium ?? null,
         progress: r.data.readProgress ?? null,
         readingNow: r.data.readingNow,
         readingNowOrder: r.data.readingNowOrder ?? null,
@@ -151,6 +160,109 @@ export const GET: APIRoute = async () => {
             harnesses: ranking(harnessRankings),
             harnessMentions: harnessHonorableMentions.map((m) => ({ name: m.name, use: m.use })),
             personalAgents: ranking(personalAgentRankings)
+        },
+        life: {
+            now: {
+                updated: lifeNow.updated,
+                headline: lifeNow.headline,
+                intro: cleanMarkdown(lifeNow.intro),
+                snapshot: lifeNow.snapshot.map((s) => ({ label: s.label, value: s.value }))
+            },
+            coffee: {
+                intro: cleanMarkdown(coffeeData.intro),
+                facts: coffeeData.facts.map((f) => ({ label: f.label, value: f.value })),
+                gear: coffeeData.gear.map((g) => ({
+                    name: g.name,
+                    category: g.category,
+                    role: g.role,
+                    summary: cleanMarkdown(g.summary)
+                })),
+                recipes: coffeeData.recipes.map((r) => ({
+                    name: r.name,
+                    method: r.method,
+                    specs: r.specs,
+                    summary: cleanMarkdown(r.summary)
+                })),
+                beans: coffeeData.beans.map((b) => ({
+                    roaster: b.roaster,
+                    coffee: b.coffee,
+                    origin: b.origin,
+                    process: b.process,
+                    status: b.status,
+                    tastingNotes: b.tastingNotes,
+                    summary: cleanMarkdown(b.summary)
+                })),
+                cafes: coffeeData.cafes.map((c) => ({
+                    name: c.name,
+                    location: c.location,
+                    order: c.order
+                }))
+            },
+            camping: {
+                intro: cleanMarkdown(campingData.intro),
+                facts: campingData.facts.map((f) => ({ label: f.label, value: f.value })),
+                trips: campingData.trips.map((t) => ({
+                    campground: t.campground,
+                    region: t.region,
+                    dates: t.dates,
+                    status: t.status,
+                    site: t.site ?? null,
+                    summary: cleanMarkdown(t.summary)
+                })),
+                rituals: campingData.rituals.map((r) => ({ title: r.title, body: cleanMarkdown(r.body) })),
+                kit: campingData.kit.map((k) => ({ title: k.title, body: cleanMarkdown(k.body) }))
+            },
+            health: {
+                intro: cleanMarkdown(healthData.intro),
+                stravaUrl: healthData.stravaUrl ?? null,
+                facts: healthData.facts.map((f) => ({ label: f.label, value: f.value })),
+                // Strictly sanitized aggregate stats only (omit raw 84-day grid and never expose PRs/exercises/notes).
+                stats: {
+                    source: trainingStats.source,
+                    updatedAt: trainingStats.updatedAt,
+                    weeklyVolumeLbs: trainingStats.weeklyVolumeLbs,
+                    weeklySets: trainingStats.weeklySets,
+                    weeklySessions: trainingStats.weeklySessions,
+                    workoutStreakDays: trainingStats.workoutStreakDays,
+                    workoutStreakWeeks: trainingStats.workoutStreakWeeks
+                },
+                gym: healthData.gym.map((g) => ({
+                    name: g.name,
+                    category: g.category,
+                    role: g.role,
+                    summary: cleanMarkdown(g.summary)
+                })),
+                journey: healthData.journey.map((j) => ({
+                    phase: j.phase,
+                    period: j.period,
+                    focus: cleanMarkdown(j.focus),
+                    highlights: j.highlights.map(cleanMarkdown)
+                })),
+                routine: healthData.routine.map((r) => ({ title: r.title, body: cleanMarkdown(r.body) })),
+                principles: healthData.principles.map((p) => ({ title: p.title, body: cleanMarkdown(p.body) }))
+            },
+            listening: {
+                intro: cleanMarkdown(listeningData.intro),
+                podcasts: listeningData.podcasts.map((p) => ({
+                    title: p.title,
+                    host: p.host,
+                    queue: p.queue,
+                    cadence: p.cadence,
+                    summary: cleanMarkdown(p.summary)
+                })),
+                youtube: listeningData.youtube.map((y) => ({
+                    title: y.title,
+                    topic: y.topic,
+                    summary: cleanMarkdown(y.summary)
+                })),
+                workPodcasts: listeningData.workPodcasts.map((p) => ({
+                    title: p.title,
+                    host: p.host,
+                    queue: p.queue,
+                    cadence: p.cadence,
+                    summary: cleanMarkdown(p.summary)
+                }))
+            }
         }
     };
 

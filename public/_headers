@@ -18,6 +18,9 @@
 /*.webp
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/books/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /resume.pdf
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

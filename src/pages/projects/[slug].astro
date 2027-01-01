@@ -41,10 +41,10 @@ const hasCode = project.rendered?.html.includes('<pre');
             <a slot="nav" class="text-link" href="/projects/">← Projects</a>
             <div slot="meta" class="mt-3 flex flex-wrap items-center gap-2">
                 {projectBadges(project.data).map((tag) => <Badge {...tag} />)}
-                <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getFullYear()}</span>
+                <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getUTCFullYear()}</span>
             </div>
             {description && <p slot="intro">{description}</p>}
-            <ProjectMeta liveUrl={liveUrl} github={isWorkProject ? undefined : github} technologies={technologies} class="mt-3" />
+            <ProjectMeta title={title} liveUrl={liveUrl} github={isWorkProject ? undefined : github} technologies={technologies} class="mt-3" />
         </Header>
 
         <Prose class="page-section">

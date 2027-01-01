@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Header from '../../components/Header.astro';
+import { campingData } from '../../data/life/camping';
+import { campTripStatusBadge } from '../../data/life-tags';
+---
+
+<BaseLayout
+    title="Camping"
+    description="2021 Forest River No Boundaries NB19.8 trip log, Bay Area and coastal campgrounds, camp rituals, and trailer kit."
+    section="life"
+>
+    <article class="page">
+        <Header title="Camping">
+            <Fragment slot="intro">
+                <p>{campingData.intro}</p>
+                <p>
+                    I built <a href="/projects/roamready/">RoamReady</a> after pulling into a dark campground with no service. It keeps my
+                    bookings, setup checklists, and trailer manuals available offline. It’s free to download on the App Store.
+                    The camp pour-over kit lives on the <a href="/life/coffee/">coffee</a> page.
+                </p>
+            </Fragment>
+            <dl class="facts mt-8 border-t border-main">
+                {
+                    campingData.facts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main">{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Trip log</h2>
+            </div>
+            {
+                campingData.trips.map((trip) => (
+                    <article class="entry">
+                        <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">{trip.campground}</h3>
+                                <Badge {...campTripStatusBadge[trip.status]} />
+                            </div>
+                            <p class="entry-meta shrink-0 font-mono text-xs tabular-nums sm:mt-0 sm:text-right">{trip.dates}</p>
+                        </div>
+                        <p class="entry-meta">
+                            {trip.region}
+                            {trip.site && <span> · {trip.site}</span>}
+                        </p>
+                        <p class="entry-description">{trip.summary}</p>
+                        {trip.notes.length > 0 && (
+                            <details class="disclosure mt-2">
+                                <summary>Site notes</summary>
+                                <ul class="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm/6 text-muted">
+                                    {trip.notes.map((note) => (
+                                        <li>{note}</li>
+                                    ))}
+                                </ul>
+                            </details>
+                        )}
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Camp rituals</h2>
+            </div>
+            <div class="columns">
+                {
+                    campingData.rituals.map((item) => (
+                        <div>
+                            <h3 class="entry-title">{item.title}</h3>
+                            <p class="entry-description">{item.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>What stays in the trailer</h2>
+            </div>
+            <div class="columns">
+                {
+                    campingData.kit.map((item) => (
+                        <div>
+                            <h3 class="entry-title">{item.title}</h3>
+                            <p class="entry-description">{item.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+    </article>
+</BaseLayout>

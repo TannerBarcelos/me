@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Header from '../../components/Header.astro';
+import NavLink from '../../components/NavLink.astro';
+import { healthData } from '../../data/life/health';
+import { homeGymBadge } from '../../data/life-tags';
+import type { ActivityDayKind } from '../../data/life/types';
+import { loadPublicTrainingStats } from '../../loaders/workouts';
+import { formatDayTitle, formatTrainingViewModel } from '../../utils/life-health-live';
+
+const stats = await loadPublicTrainingStats();
+const vm = formatTrainingViewModel(stats);
+
+const trainingFacts = [
+    { key: 'volume', label: 'Weekly volume', value: vm.volumeValue },
+    { key: 'sessions', label: 'Sessions (7d)', value: vm.sessionsValue },
+    { key: 'streak', label: 'Workout streak', value: vm.streakValue },
+    { key: 'active', label: 'Lifting days (12w)', value: vm.activeValue }
+];
+
+const legendItems: { kind: ActivityDayKind; label: string }[] = [
+    { kind: 'rest', label: 'Rest' },
+    { kind: 'strength', label: 'Lifting' }
+];
+
+const gymItems = healthData.gym ?? [];
+---
+
+<BaseLayout
+    title="Health & training"
+    description="Garage gym setup, 12-week public lifting log from Hevy, progression timeline, and weekly rhythm."
+    section="life"
+>
+    <article class="page">
+        <Header title="Health & training">
+            <p slot="intro">{healthData.intro}</p>
+            <dl class="facts mt-8 border-t border-main">
+                {
+                    healthData.facts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main">{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Training log</h2>
+                <div class="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
+                    <span data-health-source>{vm.sourceStatus}</span>
+                    {
+                        healthData.stravaUrl && (
+                            <NavLink href={healthData.stravaUrl} newTab class="text-link">
+                                Strava
+                            </NavLink>
+                        )
+                    }
+                </div>
+            </div>
+
+            <dl class="facts">
+                {
+                    trainingFacts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main tabular-nums" data-health-metric={fact.key}>{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            <div class="health-grid-wrap mt-6">
+                <div class="health-grid" role="img" aria-label={vm.gridAriaLabel} data-health-grid>
+                    {
+                        stats.days.map((day) => (
+                            <span
+                                class="health-cell"
+                                data-day-kind={day.kind}
+                                title={formatDayTitle(day)}
+                            />
+                        ))
+                    }
+                </div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-xs text-muted">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {
+                            legendItems.map((item) => (
+                                <span class="health-legend-item">
+                                    <span class="health-swatch shrink-0" data-legend-kind={item.kind} aria-hidden="true" />
+                                    <span>{item.label}</span>
+                                </span>
+                            ))
+                        }
+                    </div>
+                    <span class="tabular-nums" data-health-range>{vm.dateRangeLabel}</span>
+                </div>
+            </div>
+        </section>
+
+        {
+            gymItems.length > 0 && (
+                <section class="page-section">
+                    <div class="section-title">
+                        <h2>Home gym</h2>
+                    </div>
+                    {gymItems.map((item) => (
+                        <article class="entry">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">{item.name}</h3>
+                                <Badge {...homeGymBadge[item.category]} />
+                            </div>
+                            <p class="entry-meta">{item.role}</p>
+                            <p class="entry-description">{item.summary}</p>
+                            {item.notes.length > 0 && (
+                                <details class="disclosure mt-2">
+                                    <summary>Details</summary>
+                                    <ul class="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm/6 text-muted">
+                                        {item.notes.map((note) => (
+                                            <li>{note}</li>
+                                        ))}
+                                    </ul>
+                                </details>
+                            )}
+                        </article>
+                    ))}
+                </section>
+            )
+        }
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>The journey</h2>
+            </div>
+            <ol class="experience">
+                {
+                    healthData.journey.map((item) => (
+                        <li>
+                            <div class="sm:flex sm:justify-between sm:gap-6">
+                                <div>
+                                    <h3 class="entry-title">{item.phase}</h3>
+                                    <p class="entry-meta">{item.focus}</p>
+                                </div>
+                                <p class="entry-meta shrink-0 sm:text-right">{item.period}</p>
+                            </div>
+                            {item.highlights.length > 0 && (
+                                <ul class="entry-description list-disc space-y-2 pl-5">
+                                    {item.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </li>
+                    ))
+                }
+            </ol>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Weekly rhythm</h2>
+            </div>
+            <div class="columns">
+                {
+                    healthData.routine.map((block) => (
+                        <div>
+                            <h3 class="entry-title">{block.title}</h3>
+                            <p class="entry-description">{block.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>What stuck</h2>
+            </div>
+            <div class="columns">
+                {
+                    healthData.principles.map((principle) => (
+                        <div>
+                            <h3 class="entry-title">{principle.title}</h3>
+                            <p class="entry-description">{principle.body}</p>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+    </article>
+
+    <script>
+        import type { PublicTrainingStats } from '../../data/life/types';
+        import { applyTrainingStats, isPublicTrainingStats } from '../../utils/life-health-live';
+
+        const LIVE_CACHE_TTL_MS = 60_000;
+        let cachedStats: PublicTrainingStats | null = null;
+        let cachedAt = 0;
+        let inflight: Promise<PublicTrainingStats | null> | null = null;
+
+        async function fetchLiveWorkouts(): Promise<PublicTrainingStats | null> {
+            if (cachedStats && Date.now() - cachedAt < LIVE_CACHE_TTL_MS) {
+                return cachedStats;
+            }
+            if (inflight) return inflight;
+
+            inflight = fetch('/api/workouts', { headers: { Accept: 'application/json' } })
+                .then(async (response) => {
+                    if (!response.ok) return null;
+                    const payload: unknown = await response.json();
+                    if (!isPublicTrainingStats(payload)) return null;
+                    if (payload.source !== 'live') return null;
+                    cachedStats = payload;
+                    cachedAt = Date.now();
+                    return payload;
+                })
+                .catch(() => null)
+                .finally(() => {
+                    inflight = null;
+                });
+
+            return inflight;
+        }
+
+        async function hydrateHealthPage() {
+            if (!document.querySelector('[data-health-grid]')) return;
+            if (cachedStats) applyTrainingStats(document, cachedStats);
+            const fresh = await fetchLiveWorkouts();
+            if (!fresh) return;
+            if (!document.querySelector('[data-health-grid]')) return;
+            applyTrainingStats(document, fresh);
+        }
+
+        document.addEventListener('astro:before-swap', (event) => {
+            if (cachedStats) applyTrainingStats(event.newDocument, cachedStats);
+        });
+
+        document.addEventListener('astro:page-load', () => {
+            void hydrateHealthPage();
+        });
+    </script>
+</BaseLayout>
+
+<style>
+    .health-grid-wrap {
+        max-width: 24rem;
+    }
+
+    .health-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: repeat(7, 1fr);
+        gap: 4px;
+    }
+
+    .health-cell {
+        display: block;
+        aspect-ratio: 1 / 1;
+        border: 1px solid rgb(var(--color-border-main) / 0.8);
+        background: rgb(var(--color-bg-muted) / 0.55);
+    }
+
+    .health-swatch {
+        display: block;
+        width: 0.625rem;
+        height: 0.625rem;
+        border: 1px solid rgb(var(--color-border-main) / 0.8);
+        background: rgb(var(--color-bg-muted) / 0.55);
+    }
+
+    .health-cell[data-day-kind='strength'],
+    .health-swatch[data-legend-kind='strength'] {
+        border-color: rgb(var(--color-accent));
+        background: rgb(var(--color-accent) / 0.85);
+    }
+
+    .health-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+    }
+</style>

@@ -1,11 +1,12 @@
 ---
 import NavLink from './NavLink.astro';
-type Props = { liveUrl?: string; github?: string; technologies: string[]; class?: string };
-const { liveUrl, github, technologies, class: className } = Astro.props;
+import ProjectLiveLink from './ProjectLiveLink.astro';
+type Props = { title: string; liveUrl?: string; github?: string; technologies: string[]; class?: string };
+const { title, liveUrl, github, technologies, class: className } = Astro.props;
 ---
 {(liveUrl || github) && (
     <div class:list={['flex flex-wrap gap-x-5', className]}>
-        {liveUrl && <NavLink class="text-link" href={liveUrl} newTab>Live site</NavLink>}
+        {liveUrl && <ProjectLiveLink href={liveUrl} title={title} />}
         {github && <NavLink class="text-link" href={github} newTab>GitHub</NavLink>}
     </div>
 )}

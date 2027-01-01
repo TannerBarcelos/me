@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Header from '../../components/Header.astro';
+import { coffeeData } from '../../data/life/coffee';
+import {
+    COFFEE_BEAN_STATUS_IDS,
+    COFFEE_PROCESS_IDS,
+    coffeeBeanStatusBadge,
+    coffeeGearBadge,
+    coffeeProcessBadge,
+    type CoffeeProcess
+} from '../../data/life-tags';
+import { syncLifeCoffee } from '../../utils/life-coffee-sync';
+
+const processCounts = new Map<CoffeeProcess, number>();
+for (const bean of coffeeData.beans) {
+    processCounts.set(bean.process, (processCounts.get(bean.process) ?? 0) + 1);
+}
+const presentProcesses = COFFEE_PROCESS_IDS.filter((p) => (processCounts.get(p) ?? 0) > 0);
+
+const statusTabs = [
+    { id: '', label: 'All', href: '/life/coffee/' },
+    ...COFFEE_BEAN_STATUS_IDS.map((id) => ({
+        id,
+        label: id === 'in-rotation' ? 'In rotation' : id === 'favorite' ? 'Favorite' : 'Archive',
+        href: `/life/coffee/?status=${id}`
+    }))
+];
+---
+
+<BaseLayout
+    title="Coffee"
+    description="Home espresso bar, dial-in recipes, bean and roaster log, and favorite Bay Area cafes."
+    section="life"
+>
+    <article class="page">
+        <Header title="Coffee">
+            <p slot="intro">{coffeeData.intro}</p>
+            <dl class="facts mt-8 border-t border-main">
+                {
+                    coffeeData.facts.map((fact) => (
+                        <div>
+                            <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                            <dd class="text-main">{fact.value}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>The bar</h2>
+            </div>
+            {
+                coffeeData.gear.map((item) => (
+                    <article class="entry">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <h3 class="entry-title">{item.name}</h3>
+                            <Badge {...coffeeGearBadge[item.category]} />
+                        </div>
+                        <p class="entry-meta">{item.role}</p>
+                        <p class="entry-description">{item.summary}</p>
+                        {item.notes.length > 0 && (
+                            <details class="disclosure mt-2">
+                                <summary>Notes</summary>
+                                <ul class="mt-2 max-w-prose list-disc space-y-1 pl-5 text-sm/6 text-muted">
+                                    {item.notes.map((note) => (
+                                        <li>{note}</li>
+                                    ))}
+                                </ul>
+                            </details>
+                        )}
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Dial-in recipes</h2>
+            </div>
+            {
+                coffeeData.recipes.map((recipe) => (
+                    <article class="entry">
+                        <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">{recipe.name}</h3>
+                                <Badge {...coffeeGearBadge[recipe.method]} />
+                            </div>
+                            <p class="entry-meta shrink-0 font-mono text-xs text-accent tabular-nums sm:mt-0 sm:text-right">{recipe.specs}</p>
+                        </div>
+                        <p class="entry-description">{recipe.summary}</p>
+                        {recipe.steps.length > 0 && (
+                            <details class="disclosure mt-2">
+                                <summary>Steps</summary>
+                                <ol class="mt-2 max-w-prose list-decimal space-y-1 pl-5 text-sm/6 text-muted">
+                                    {recipe.steps.map((step) => (
+                                        <li>{step}</li>
+                                    ))}
+                                </ol>
+                            </details>
+                        )}
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Bean &amp; roaster log</h2>
+            </div>
+
+            <div data-coffee-log-root>
+                <nav class="mt-6 mb-2" aria-label="Bean status">
+                    <div class="flex flex-wrap gap-2">
+                        {
+                            statusTabs.map((tab) => (
+                                <a
+                                    href={tab.href}
+                                    data-bean-status-tab={tab.id}
+                                    data-bean-status-label={tab.label}
+                                    aria-current={tab.id === '' ? 'page' : undefined}
+                                    class="filter px-4 text-sm"
+                                >
+                                    {tab.label}
+                                </a>
+                            ))
+                        }
+                    </div>
+                </nav>
+
+                <div class="mb-2 border-b border-main pb-2">
+                    <details class="disclosure" data-coffee-filters>
+                        <summary>Filter by process</summary>
+                        <div class="flex flex-wrap gap-2 pt-2 pb-4">
+                            {
+                                presentProcesses.map((process) => {
+                                    const spec = coffeeProcessBadge[process];
+                                    const count = processCounts.get(process) ?? 0;
+                                    return (
+                                        <a
+                                            href={`/life/coffee/?process=${process}`}
+                                            data-bean-process={process}
+                                            data-bean-process-label={spec.label}
+                                            class="filter"
+                                        >
+                                            {spec.label} <span class="tabular-nums">({count})</span>
+                                        </a>
+                                    );
+                                })
+                            }
+                        </div>
+                    </details>
+                    <p class="flex flex-wrap items-center gap-x-4 text-sm text-muted" hidden data-active-filters>
+                        <span>Showing: <span class="text-main" data-active-filter-labels></span></span>
+                        <a class="text-link" href="/life/coffee/">Clear filters</a>
+                    </p>
+                </div>
+
+                <div>
+                    {
+                        coffeeData.beans.map((bean) => (
+                            <article
+                                class="reading-row"
+                                data-bean-row
+                                data-bean-status={bean.status}
+                                data-bean-process={bean.process}
+                            >
+                                <div class="min-w-0">
+                                    <h3 class="entry-title">
+                                        {bean.url ? (
+                                            <a
+                                                href={bean.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                            >
+                                                {bean.coffee}{' '}
+                                                <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                                <span class="sr-only">(opens in new tab)</span>
+                                            </a>
+                                        ) : (
+                                            bean.coffee
+                                        )}
+                                    </h3>
+                                    <p class="entry-meta flex flex-wrap items-baseline gap-x-3">
+                                        <span>{bean.roaster}</span>
+                                        <span class="font-mono text-xs">{bean.origin}</span>
+                                    </p>
+                                    <p class="mt-2 font-mono text-xs text-muted">{bean.tastingNotes.join(' · ')}</p>
+                                    <p class="entry-description">{bean.summary}</p>
+                                </div>
+                                <div class="reading-foot">
+                                    <Badge {...coffeeProcessBadge[bean.process]} />
+                                    <Badge {...coffeeBeanStatusBadge[bean.status]} />
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+                <p class="entry-description" hidden data-no-results>No beans match these filters.</p>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Favorite cafes</h2>
+            </div>
+            {
+                coffeeData.cafes.map((cafe) =>
+                    cafe.url ? (
+                        <a class="link-row" href={cafe.url} target="_blank" rel="noopener noreferrer">
+                            <div class="min-w-0">
+                                <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">{cafe.name}</span>
+                                <span class="entry-meta block">{cafe.order}</span>
+                            </div>
+                            <span class="shrink-0 text-right font-mono text-xs text-muted">
+                                {cafe.location} <span aria-hidden="true">↗</span>
+                                <span class="sr-only">(opens in new tab)</span>
+                            </span>
+                        </a>
+                    ) : (
+                        <div class="link-row">
+                            <div class="min-w-0">
+                                <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">{cafe.name}</span>
+                                <span class="entry-meta block">{cafe.order}</span>
+                            </div>
+                            <span class="shrink-0 text-right font-mono text-xs text-muted">{cafe.location}</span>
+                        </div>
+                    )
+                )
+            }
+        </section>
+    </article>
+
+    {/* Runs while the page is parsed so filtered URLs never flash the unfiltered bean list first. */}
+    <script is:inline set:html={`(${syncLifeCoffee})(document, new URL(location.href));`} />
+    <script>
+        import { syncLifeCoffee } from '../../utils/life-coffee-sync';
+        document.addEventListener('astro:before-swap', (event) => syncLifeCoffee(event.newDocument, event.to));
+    </script>
+</BaseLayout>

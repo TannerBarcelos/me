@@ -1,0 +1,40 @@
+---
+/**
+ * Shared light/dark theme initializer and toggle handler.
+ * Included in both `BaseLayout.astro` and the standalone `/` landing page so dark-mode
+ * preference and `.theme-toggle-trigger` persist seamlessly across `ClientRouter` swaps.
+ */
+---
+
+<meta name="theme-color" content="#f6f5f0" />
+<script is:inline>
+    (() => {
+        if (document.documentElement.dataset.theme) return;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        function apply(doc, theme) {
+            const dark = theme ? theme === 'dark' : system.matches;
+            doc.documentElement.classList.toggle('dark', dark);
+            doc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            const meta = doc.querySelector('meta[name="theme-color"]');
+            if (meta) {
+                const isLanding = Boolean(doc.querySelector('[data-two-themes-landing]'));
+                meta.content = isLanding ? '#22211d' : dark ? '#0d0d0b' : '#f6f5f0';
+            }
+        }
+        let choice;
+        try {
+            choice = localStorage.theme;
+        } catch {}
+        apply(document, choice);
+        document.addEventListener('astro:before-swap', (e) => apply(e.newDocument, choice));
+        system.addEventListener('change', () => apply(document, choice));
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.theme-toggle-trigger')) return;
+            choice = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            apply(document, choice);
+            try {
+                localStorage.theme = choice;
+            } catch {}
+        });
+    })();
+</script>

@@ -7,55 +7,49 @@ import BookshelfShelfToggle from '../../../components/BookshelfShelfToggle.astro
 import ReadPreview from '../../../components/ReadPreview.astro';
 import ReadsBrowseStrip from '../../../components/ReadsBrowseStrip.astro';
 import { READ_KINDS, type ReadKind } from '../../../data/read-kinds';
-import { parseShelfFromQuery, type ReadShelf } from '../../../data/read-shelves';
-import { sortLeisureReads, sortReadsByAddedDesc } from '../../../utils/data-utils';
+import { sortReadsByAddedDesc } from '../../../utils/data-utils';
 import { kindsFromReads, loadReadsBrowseData, topicsFromReads } from '../../../utils/reads-browse';
+import { readsShelfPath } from '../../../utils/reads-links';
 import { slugifyTopic } from '../../../utils/slugify';
 
 export async function getStaticPaths() {
-    const reads = (await getCollection('reads')).sort(sortReadsByAddedDesc);
-    const { topics } = await loadReadsBrowseData();
+    const reads = (await getCollection('reads'))
+        .filter((r) => r.data.shelf === 'technical')
+        .sort(sortReadsByAddedDesc);
+    const { topics } = await loadReadsBrowseData({ shelf: 'technical' });
 
-    return topics.map(({ slug }) => ({
+    return topics.map(({ slug, label }) => ({
         params: { topic: slug },
         props: {
-            allForTopic: reads.filter((r) => r.data.topics.some((t) => slugifyTopic(t) === slug))
+            topicLabel: label,
+            technicalList: reads.filter((r) => r.data.topics.some((t) => slugifyTopic(t) === slug))
         }
     }));
 }
 
-type Props = { allForTopic: CollectionEntry<'reads'>[] };
-
-const { allForTopic } = Astro.props;
+const { topicLabel, technicalList } = Astro.props as {
+    topicLabel: string;
+    technicalList: CollectionEntry<'reads'>[];
+};
 const topic = Astro.params.topic!;
-const technicalList = allForTopic.filter((r) => r.data.shelf === 'technical');
-const leisureList = allForTopic.filter((r) => r.data.shelf === 'leisure').sort(sortLeisureReads);
-
-/** Technical unless only Leisure has matches. `?shelf=` still wins. */
-const defaultShelf: ReadShelf = !technicalList.length && leisureList.length ? 'leisure' : 'technical';
-
-const { topics } = await loadReadsBrowseData();
 const technicalTopics = topicsFromReads(technicalList);
-const leisureTopics = topicsFromReads(leisureList);
 const technicalKinds = kindsFromReads(technicalList);
-const leisureKinds = kindsFromReads(leisureList);
-const topicMeta = topics.find((t) => t.slug === topic);
-const topicLabel = topicMeta?.label ?? topic;
 const rawKind = Astro.url.searchParams.get('kind');
 const urlKind =
     rawKind && (READ_KINDS as readonly string[]).includes(rawKind) ? (rawKind as ReadKind) : undefined;
-const urlShelf = parseShelfFromQuery(Astro.url.searchParams.get('shelf'));
 ---
 
 <BaseLayout
     title={`Bookshelf · ${topicLabel}`}
-    description={`Shelf picks tagged “${topicLabel}”.`}
+    description={`Technical bookshelf picks tagged “${topicLabel}”.`}
 >
     <div class="page">
-        <Header title={topicLabel} />
+        <Header title={topicLabel}>
+            <a slot="nav" class="text-link" href={readsShelfPath('technical')}>← Bookshelf</a>
+        </Header>
 
-        <BookshelfShelfToggle pathname={Astro.url.pathname} defaultShelf={defaultShelf}>
-            <BookshelfShelfPanel shelf="technical" hidden={defaultShelf !== 'technical' && !technicalList.length}>
+        <BookshelfShelfToggle pathname={Astro.url.pathname} defaultShelf="technical">
+            <BookshelfShelfPanel shelf="technical">
                 <ReadsBrowseStrip
                     pathname={Astro.url.pathname}
                     presentKinds={technicalKinds}
@@ -63,7 +57,6 @@ const urlShelf = parseShelfFromQuery(Astro.url.searchParams.get('shelf'));
                     active={{ type: 'topic', slug: topic }}
                     shelf="technical"
                     urlKind={urlKind}
-                    urlShelf={urlShelf}
                 />
                 <div data-bookshelf-read-list>
                     {
@@ -71,26 +64,6 @@ const urlShelf = parseShelfFromQuery(Astro.url.searchParams.get('shelf'));
                             technicalList.map((read) => <ReadPreview read={read} />)
                         ) : (
                             <p class="entry-description">No technical reads for this topic.</p>
-                        )
-                    }
-                </div>
-            </BookshelfShelfPanel>
-            <BookshelfShelfPanel shelf="leisure" hidden={defaultShelf !== 'leisure' && !leisureList.length}>
-                <ReadsBrowseStrip
-                    pathname={Astro.url.pathname}
-                    presentKinds={leisureKinds}
-                    topics={leisureTopics}
-                    active={{ type: 'topic', slug: topic }}
-                    shelf="leisure"
-                    urlKind={urlKind}
-                    urlShelf={urlShelf}
-                />
-                <div data-bookshelf-read-list>
-                    {
-                        leisureList.length > 0 ? (
-                            leisureList.map((read) => <ReadPreview read={read} />)
-                        ) : (
-                            <p class="entry-description">No leisure reads for this topic.</p>
                         )
                     }
                 </div>

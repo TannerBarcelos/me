@@ -3,22 +3,21 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import { loadReadsBrowseData } from '../../../utils/reads-browse';
 import { readsShelfPath, withReadsBrowseQuery } from '../../../utils/reads-links';
-import { DEFAULT_READ_SHELF, READ_SHELVES, readShelfTabLabel } from '../../../data/read-shelves';
 
-const { topics } = await loadReadsBrowseData();
+const { topics } = await loadReadsBrowseData({ shelf: 'technical' });
 ---
 
 <BaseLayout
     title="Bookshelf topics"
-    description="Browse the bookshelf by topic — scales as the library grows."
+    description="Browse technical books, papers, and essays by topic."
 >
     <div class="page">
         <Header title="Topics">
-            <a slot="nav" class="text-link" href={readsShelfPath(DEFAULT_READ_SHELF)}>← Bookshelf</a>
-            <p slot="intro">Browse both shelves, or choose a shelf to narrow the list.</p>
-            <div class="flex gap-x-6">
-                {READ_SHELVES.map((shelf) => <a class="text-link" href={`/reads/topics/${shelf}/`}>{readShelfTabLabel[shelf]}</a>)}
-            </div>
+            <a slot="nav" class="text-link" href={readsShelfPath('technical')}>← Bookshelf</a>
+            <p slot="intro">
+                Browse technical reads by topic. Looking for fiction and personal reading? See{' '}
+                <a href="/life/books/">personal books</a>.
+            </p>
         </Header>
 
         <ul class="page-section border-t border-main">

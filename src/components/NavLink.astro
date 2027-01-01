@@ -24,8 +24,9 @@ const hrefNorm = hrefPathOnly.replace(/\/$/, '') || '/';
 let isActive = false;
 if (isExternal) {
     isActive = false;
-} else if (hrefNorm === '/') {
-    isActive = pathNorm === '/';
+} else if (hrefNorm === '/' || hrefNorm === '/work' || hrefNorm === '/life') {
+    /* Section landing pages match only themselves so `/life/` does not light up on `/life/coffee/`, etc. */
+    isActive = pathNorm === hrefNorm;
 } else if (hrefNorm === '/reads' || hrefNorm.startsWith('/reads/shelf')) {
     /* One nav item for the bookshelf; stay highlighted on any /reads/* route (shelves, topics, entries). */
     isActive = pathNorm === '/reads' || pathNorm.startsWith('/reads/');

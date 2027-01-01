@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Badge from './Badge.astro';
+import ProjectLiveLink from './ProjectLiveLink.astro';
 import { projectBadges } from '../data/project-tags';
 
 type Props = {
@@ -13,17 +14,21 @@ type Props = {
     thumbnail?: boolean;
 };
 const { project, headingLevel: Title = 'h2', featured, compact, thumbnail = !compact } = Astro.props;
-const { title, description, publishDate } = project.data;
+const { title, description, publishDate, liveUrl } = project.data;
 const status = compact ? undefined : projectBadges(project.data)[0];
 ---
-<a class:list={['project-row', { featured, compact }]} href={`/projects/${project.id}/`}>
-    <article class="min-w-0">
+<article class:list={['project-row', { featured, compact }]}>
+    <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
-            <Title class="entry-title">{title}</Title>
+            <Title class="entry-title">
+                {/* Stretch the project link across the row while keeping the store link independent. */}
+                <a href={`/projects/${project.id}/`}>{title}<span class="absolute inset-0"></span></a>
+            </Title>
             {status && <Badge {...status} />}
         </div>
         {description && <p class="entry-description">{description}</p>}
-    </article>
+        {!compact && liveUrl && <ProjectLiveLink href={liveUrl} title={title} preview />}
+    </div>
     {thumbnail && <span hidden data-project-preview={`/projects/${project.id}/`}></span>}
-    <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getFullYear()}</span>
-</a>
+    <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getUTCFullYear()}</span>
+</article>

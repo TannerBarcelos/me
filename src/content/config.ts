@@ -112,13 +112,36 @@ const projects = defineCollection({
     })
 });
 
+const readMediumSchema = z.enum(['print', 'kindle', 'audiobook']);
+
+const bookCoverSchema = z.object({
+    /** Path under public/ (e.g. '/books/lonesome-dove.webp'). */
+    src: z.string(),
+    /** Width / height aspect ratio of the cover artwork. */
+    aspect: z.number().positive().default(0.66),
+    /** Spine readability tone for wrapping cover art on the 3D landing page. */
+    tone: z.enum(['light', 'dark']).default('dark'),
+    /** Base board hex color for paperback edges and back cover. */
+    board: z.string().default('#1c1b18'),
+    /** Accent hex color for the spine rule and diamond separator. */
+    accent: z.string().default('#8e4914'),
+    /** Half-thickness in 3D scene units (approx. 0.12 thin paperback to 0.19 doorstopper). */
+    thickness: z.number().positive().default(0.135),
+    /** One or two short uppercase lines for the publisher colophon on the spine. */
+    publisherLines: z.array(z.string()).min(1).max(2).optional()
+});
+
 const reads = defineCollection({
     schema: z.object({
         title: z.string(),
         authors: z.array(z.string()).min(1),
         kind: readKindSchema,
-        /** Technical vs leisure — drives the two shelf tabs on the bookshelf. */
+        /** Technical (Work bookshelf) vs leisure (Life books). */
         shelf: readShelfSchema.default('technical'),
+        /** Reading medium for personal books (optional). */
+        medium: readMediumSchema.optional(),
+        /** Optional cover art & physical book metadata used by the 3D landing page and personal books. */
+        cover: bookCoverSchema.optional(),
         /** Canonical / purchase / original link */
         url: z.string().url().optional(),
         /** Venue or publisher, e.g. O'Reilly, ACM Queue */

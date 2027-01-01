@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+import ReadPreview from '../../components/ReadPreview.astro';
+import siteConfig from '../../data/site-config';
+import { lifeNow } from '../../data/life/now';
+import { coffeeData } from '../../data/life/coffee';
+import { campingData } from '../../data/life/camping';
+import { listeningData } from '../../data/life/listening';
+import { coffeeBeanStatusBadge, coffeeProcessBadge } from '../../data/life-tags';
+import { sortLeisureReads } from '../../utils/data-utils';
+
+const reads = await getCollection('reads');
+const readingNow = reads
+    .filter(({ data }) => data.shelf === 'leisure' && (data.readingNow || data.readProgress === 'reading'))
+    .sort(sortLeisureReads);
+
+const beansInRotation = coffeeData.beans.filter((b) => b.status === 'in-rotation');
+const baselineRecipe = coffeeData.recipes[0];
+const lastTrip = campingData.trips.find((t) => t.status !== 'planned') ?? campingData.trips[0];
+const listeningPreview = [listeningData.podcasts[0]?.title, listeningData.podcasts.find((p) => p.queue === 'tech')?.title]
+    .filter(Boolean)
+    .join(', ');
+---
+
+<BaseLayout title="Life" description={lifeNow.intro} section="life">
+    <section class="page lg:grid lg:grid-cols-3 lg:gap-x-8">
+        <div class="lg:col-span-2">
+            <h1 class="page-title text-4xl/tight sm:text-6xl/tight">{siteConfig.title}</h1>
+            <p class="page-intro text-balance text-xl sm:text-2xl">{lifeNow.headline}</p>
+        </div>
+        <dl class="mt-4 text-sm/6 text-muted lg:col-start-3 lg:row-span-2 lg:mt-4 lg:self-start">
+            {
+                lifeNow.details.map(({ label, value }) => (
+                    <div>
+                        <dt class="sr-only">{label}</dt>
+                        <dd>{value}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+        <div class="mt-4 flex flex-wrap gap-3 sm:mt-6 lg:col-span-2">
+            {
+                siteConfig.lifeHeroActions.map((action, i) => (
+                    <Button href={action.href} newTab={action.newTab} variant={i === 0 ? 'primary' : 'ghost'}>
+                        {action.text}
+                    </Button>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="section-title">
+            <h2>Right now</h2>
+            <span class="font-mono text-xs text-muted">Updated {lifeNow.updated}</span>
+        </div>
+        <dl class="columns">
+            {
+                lifeNow.snapshot.map((fact) => (
+                    <div>
+                        <dt class="text-sm/6 text-muted">{fact.label}</dt>
+                        <dd class="text-main">{fact.value}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+    </section>
+
+    <section class="page-section">
+        <div class="section-title">
+            <h2>Coffee</h2>
+            <a class="text-link" href="/life/coffee/">Full bar &amp; log</a>
+        </div>
+        <div class="entry">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="entry-title">Daily bar &amp; baseline</h3>
+                {baselineRecipe && <p class="font-mono text-xs text-accent tabular-nums">{baselineRecipe.specs}</p>}
+            </div>
+            <p class="entry-description">{coffeeData.intro}</p>
+        </div>
+        {
+            beansInRotation.map((bean) => (
+                <article class="reading-row compact">
+                    <div class="min-w-0">
+                        <h3 class="entry-title">{bean.coffee}</h3>
+                        <p class="entry-meta flex flex-wrap items-baseline gap-x-3">
+                            <span>{bean.roaster}</span>
+                            <span class="font-mono text-xs">{bean.tastingNotes.join(' · ')}</span>
+                        </p>
+                    </div>
+                    <div class="reading-foot">
+                        <Badge {...coffeeProcessBadge[bean.process]} />
+                        <Badge {...coffeeBeanStatusBadge[bean.status]} />
+                    </div>
+                </article>
+            ))
+        }
+    </section>
+
+    {
+        readingNow.length > 0 && (
+            <section class="page-section">
+                <div class="section-title">
+                    <h2>Reading now</h2>
+                    <a class="text-link" href="/life/books/">All books</a>
+                </div>
+                {readingNow.map((read) => <ReadPreview read={read} headingLevel="h3" compact />)}
+            </section>
+        )
+    }
+
+    <section class="page-section">
+        <div class="section-title">
+            <h2>Also on this side</h2>
+        </div>
+        <a class="link-row" href="/life/camping/">
+            <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Camping</span>
+            <span class="shrink-0 text-right font-mono text-xs text-muted">
+                2021 NB19.8{lastTrip ? ` · Last out: ${lastTrip.campground}` : ''}
+            </span>
+        </a>
+        <a class="link-row" href="/life/health/">
+            <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Health &amp; training</span>
+            <span class="shrink-0 text-right font-mono text-xs text-muted">
+                PPL 4x/week · Garage gym
+            </span>
+        </a>
+        <a class="link-row" href="/life/listening/">
+            <span class="font-serif text-lg/snug font-medium sm:text-xl/snug">Listening &amp; watching</span>
+            <span class="shrink-0 text-right font-mono text-xs text-muted">
+                {listeningPreview} &amp; YouTube
+            </span>
+        </a>
+    </section>
+</BaseLayout>

@@ -1,13 +1,19 @@
 ---
 import NavLink from './NavLink.astro';
-import siteConfig from '../data/site-config';
+import siteConfig, { type SiteSection } from '../data/site-config';
 
 export type Props = {
     contentMaxWidthClass: string;
+    section?: SiteSection;
 };
 
-const { contentMaxWidthClass } = Astro.props;
-const links = [...siteConfig.footerNavLinks, ...siteConfig.socialLinks.map((link) => ({ ...link, newTab: true }))];
+const { contentMaxWidthClass, section = 'work' } = Astro.props;
+const footerLinks = section === 'life' ? siteConfig.lifeFooterNavLinks : siteConfig.footerNavLinks;
+const links = [...footerLinks, ...siteConfig.socialLinks.map((link) => ({ ...link, newTab: true }))];
+const webmcpPrompt =
+    section === 'life'
+        ? '“What’s Tanner’s coffee setup or reading list?”'
+        : '“What did Tanner build at Visa?”';
 ---
 
 <footer class:list={['page-section w-full mx-auto border-t border-main py-6 sm:py-8', contentMaxWidthClass]}>
@@ -28,6 +34,6 @@ const links = [...siteConfig.footerNavLinks, ...siteConfig.socialLinks.map((link
             class="whitespace-nowrap py-1 text-accent underline decoration-solid underline-offset-4"
             href="https://webmachinelearning.github.io/webmcp/"
             newTab
-            translate="no">WebMCP</NavLink>. With a compatible browser and AI assistant, try asking “What did Tanner build at Visa?”
+            translate="no">WebMCP</NavLink>. With a compatible browser and AI assistant, try asking {webmcpPrompt}
     </p>
 </footer>

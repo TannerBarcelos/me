@@ -4,6 +4,17 @@ authors:
   - Pierce Brown
 kind: book
 shelf: leisure
+medium: print
+cover:
+  src: '/books/red-rising.webp'
+  aspect: 0.664
+  tone: dark
+  board: '#111010'
+  accent: '#d12b26'
+  thickness: 0.125
+  publisherLines:
+    - 'DEL'
+    - 'REY'
 url: 'https://www.goodreads.com/book/show/23360729-red-rising'
 source: 'Del Rey'
 publicationYear: 2014

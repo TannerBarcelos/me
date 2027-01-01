@@ -35,6 +35,12 @@ Editing Notion does not deploy anything by itself. Trigger a new build (for exam
 
 The markdown files are the fallback only. They do not sync from Notion, so they drift as you edit there.
 
+## Workouts API (`/api/workouts`)
+
+`/life/health/` fetches live sanitized lifting summaries from [`functions/api/workouts.ts`](functions/api/workouts.ts) (a Cloudflare Pages Function auto-deployed with the site, edge-cached for 15 minutes). Only weekly volume/sets/sessions, workout streak, and an 84-day `rest | strength` grid are returned — never PRs, workout names, exercise details, or notes.
+
+Set `HEVY_API_KEY` (encrypted) in **Cloudflare Pages → Settings → Variables and Secrets** (Production and Preview). Without it, the page and `/api/workouts` fall back to a deterministic sample snapshot so local dev and CI need no credentials.
+
 ## Cloudflare Pages
 
 Cloudflare Pages builds and serves the live site. Every push to `main` deploys.

@@ -1,0 +1,159 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Header from '../../components/Header.astro';
+import { bookMediumBadge } from '../../data/life-tags';
+import { readKindToBadge } from '../../data/read-kinds';
+import { READ_PROGRESS_IDS, readProgressLabel } from '../../data/read-progress';
+import { sortLeisureReads } from '../../utils/data-utils';
+import { topicsFromReads } from '../../utils/reads-browse';
+import { slugifyTopic } from '../../utils/slugify';
+import { syncLifeBooks } from '../../utils/life-books-sync';
+
+const books = (await getCollection('reads'))
+    .filter((read) => read.data.shelf === 'leisure')
+    .sort(sortLeisureReads);
+
+const topics = topicsFromReads(books);
+
+const statusTabs = [
+    { id: '', label: 'All', href: '/life/books/' },
+    ...READ_PROGRESS_IDS.map((id) => ({
+        id,
+        label: readProgressLabel[id],
+        href: `/life/books/?status=${id}`
+    }))
+];
+---
+
+<BaseLayout
+    title="Books"
+    description="Fiction, history, and non-fiction I read off the clock, with short notes on what stuck."
+    section="life"
+>
+    <div class="page">
+        <Header title="Books">
+            <p slot="intro">
+                Fiction, history, and non-fiction I read off the clock. Technical books and engineering papers live on the{' '}
+                <a href="/reads/shelf/technical/">work bookshelf</a>.
+            </p>
+        </Header>
+
+        <div data-life-books-root>
+            <nav class="mt-6 mb-2" aria-label="Reading status">
+                <div class="flex flex-wrap gap-2">
+                    {
+                        statusTabs.map((tab) => (
+                            <a
+                                href={tab.href}
+                                data-book-status-tab={tab.id}
+                                data-book-status-label={tab.label}
+                                aria-current={tab.id === '' ? 'page' : undefined}
+                                class="filter px-4 text-sm"
+                            >
+                                {tab.label}
+                            </a>
+                        ))
+                    }
+                </div>
+            </nav>
+
+            <div class="mb-2 border-b border-main pb-2">
+                {
+                    topics.length > 0 && (
+                        <details class="disclosure" data-life-books-filters>
+                            <summary>Filter by genre</summary>
+                            <div class="flex flex-wrap gap-2 pt-2 pb-4">
+                                {topics.map((topic) => (
+                                    <a
+                                        href={`/life/books/?topic=${topic.slug}`}
+                                        data-book-topic-slug={topic.slug}
+                                        data-book-topic-label={topic.label}
+                                        class="filter"
+                                    >
+                                        {topic.label} <span class="tabular-nums">({topic.count})</span>
+                                    </a>
+                                ))}
+                            </div>
+                        </details>
+                    )
+                }
+                <p class="flex flex-wrap items-center gap-x-4 text-sm text-muted" hidden data-active-filters>
+                    <span>Showing: <span class="text-main" data-active-filter-labels></span></span>
+                    <a class="text-link" href="/life/books/">Clear filters</a>
+                </p>
+            </div>
+
+            <div>
+                {
+                    books.map((read) => {
+                        const { title, authors, kind, medium, description, publicationYear, url, readProgress, readingNow, topics: readTopics } =
+                            read.data;
+                        const status = readProgress ?? (readingNow ? 'reading' : undefined);
+                        const topicSlugList = readTopics.map(slugifyTopic).filter(Boolean).join(' ');
+                        const noteParagraphs = read.body
+                            .trim()
+                            .split(/\n{2,}/)
+                            .map((p) => p.trim())
+                            .filter(Boolean);
+                        const badge = medium ? bookMediumBadge[medium] : readKindToBadge(kind);
+
+                        return (
+                            <article
+                                class="reading-row"
+                                data-book-row
+                                data-book-status={status ?? ''}
+                                data-book-topic-slugs={topicSlugList}
+                            >
+                                <div class="min-w-0">
+                                    <h2 class="entry-title">
+                                        {url ? (
+                                            <a
+                                                href={url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                            >
+                                                {title}{' '}
+                                                <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                                <span class="sr-only">(opens in new tab)</span>
+                                            </a>
+                                        ) : (
+                                            title
+                                        )}
+                                    </h2>
+                                    <p class="entry-meta flex flex-wrap items-baseline gap-x-3">
+                                        <span>{authors.join(', ')}</span>
+                                        {publicationYear && <span class="font-mono text-xs tabular-nums">{publicationYear}</span>}
+                                    </p>
+                                    {description && <p class="entry-description">{description}</p>}
+                                    {noteParagraphs.length > 0 && (
+                                        <details class="disclosure mt-2">
+                                            <summary>My take</summary>
+                                            {noteParagraphs.map((paragraph) => (
+                                                <p class="entry-description mt-2">{paragraph}</p>
+                                            ))}
+                                        </details>
+                                    )}
+                                </div>
+                                <div class="reading-foot">
+                                    <Badge {...badge} />
+                                    {status && <span class="text-muted">{readProgressLabel[status]}</span>}
+                                </div>
+                            </article>
+                        );
+                    })
+                }
+            </div>
+            <p class="entry-description" hidden data-no-results>No books match these filters.</p>
+        </div>
+    </div>
+
+    {/* Runs while the page is parsed so filtered URLs never flash the unfiltered book list first. */}
+    <script is:inline set:html={`(${syncLifeBooks})(document, new URL(location.href));`} />
+    <script>
+        import { syncLifeBooks } from '../../utils/life-books-sync';
+        document.addEventListener('astro:before-swap', (event) => syncLifeBooks(event.newDocument, event.to));
+    </script>
+</BaseLayout>

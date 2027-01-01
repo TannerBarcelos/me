@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+import NavLink from './NavLink.astro';
+
+type Props = { href: string; title: string; preview?: boolean };
+const { href, title, preview } = Astro.props;
+---
+{href.startsWith('https://apps.apple.com/') ? (
+    <Button
+        href={href}
+        newTab
+        class={preview ? 'relative mt-3' : undefined}
+        aria-label={`View in App Store — ${title} (opens in a new tab)`}
+    >
+        View in App Store
+    </Button>
+) : !preview && <NavLink class="text-link" href={href} newTab>Live site</NavLink>}

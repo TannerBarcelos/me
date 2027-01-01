@@ -218,12 +218,12 @@
                     "projects": [
                         {
                             "slug": "roamready",
-                            "title": "RoamReady",
-                            "status": "beta",
+                            "title": "RoamReady: Camping Planner",
+                            "status": "live",
                             "lane": "apps",
                             "ownership": "personal",
                             "technologies": ["Swift", "SwiftUI"],
-                            "summary": "A native camping trip planner for iPhone, iPad, and Mac."
+                            "summary": "An offline camping planner for iPhone, iPad, and Mac. Free on the App Store."
                         },
                         {
                             "slug": "seeker",
@@ -374,7 +374,7 @@
                         "code": "NOT_FOUND",
                         "retryable": false,
                         "available": [
-                            "RoamReady",
+                            "RoamReady: Camping Planner",
                             "RoleMark",
                             "AIOS Console",
                             "Relay",
@@ -510,6 +510,60 @@
                 "functionName": "open_page",
                 "arguments": {
                     "page": "stack"
+                }
+            }
+        ]
+    },
+    {
+        "name": "Life: coffee setup",
+        "messages": [
+            {
+                "role": "user",
+                "type": "message",
+                "content": "What coffee gear and beans does Tanner use?"
+            }
+        ],
+        "expectedCall": [
+            {
+                "functionName": "get_life",
+                "arguments": {
+                    "topic": "coffee"
+                }
+            }
+        ]
+    },
+    {
+        "name": "Life: camping trips",
+        "messages": [
+            {
+                "role": "user",
+                "type": "message",
+                "content": "Where has Tanner gone camping?"
+            }
+        ],
+        "expectedCall": [
+            {
+                "functionName": "get_life",
+                "arguments": {
+                    "topic": "camping"
+                }
+            }
+        ]
+    },
+    {
+        "name": "Navigation to a Life page",
+        "messages": [
+            {
+                "role": "user",
+                "type": "message",
+                "content": "Open Tanner's coffee page."
+            }
+        ],
+        "expectedCall": [
+            {
+                "functionName": "open_page",
+                "arguments": {
+                    "page": "coffee"
                 }
             }
         ]

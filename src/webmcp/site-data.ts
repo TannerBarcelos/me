@@ -7,6 +7,7 @@ import type { ProjectTagId } from '../data/project-tags';
 import type { ReadKind } from '../data/read-kinds';
 import type { ReadShelf } from '../data/read-shelves';
 import type { ReadProgress } from '../data/read-progress';
+import type { BookMedium } from '../data/life-tags';
 
 export type ContentSection = { heading: string; text: string };
 
@@ -36,6 +37,7 @@ export type ReadRecord = {
     authors: string[];
     kind: ReadKind;
     shelf: ReadShelf;
+    medium?: BookMedium | null;
     progress: ReadProgress | null;
     readingNow: boolean;
     readingNowOrder: number | null;
@@ -61,6 +63,62 @@ export type ExperienceRecord = {
 export type StackRanking = { rank: string; name: string; tags: string[]; summary: string; pros: string[]; cons: string[] };
 export type StackMention = { name: string; use: string };
 
+export type LifeData = {
+    now: {
+        updated: string;
+        headline: string;
+        intro: string;
+        snapshot: { label: string; value: string }[];
+    };
+    coffee: {
+        intro: string;
+        facts: { label: string; value: string }[];
+        gear: { name: string; category: string; role: string; summary: string }[];
+        recipes: { name: string; method: string; specs: string; summary: string }[];
+        beans: {
+            roaster: string;
+            coffee: string;
+            origin: string;
+            process: string;
+            status: string;
+            tastingNotes: string[];
+            summary: string;
+        }[];
+        cafes: { name: string; location: string; order: string }[];
+    };
+    camping: {
+        intro: string;
+        facts: { label: string; value: string }[];
+        trips: { campground: string; region: string; dates: string; status: string; site: string | null; summary: string }[];
+        rituals: { title: string; body: string }[];
+        kit: { title: string; body: string }[];
+    };
+    health: {
+        intro: string;
+        stravaUrl: string | null;
+        facts: { label: string; value: string }[];
+        stats: {
+            source: 'live' | 'fallback';
+            updatedAt: string;
+            weeklyVolumeLbs: number;
+            weeklySets: number;
+            weeklySessions: number;
+            workoutStreakDays: number;
+            workoutStreakWeeks: number;
+        };
+        gym: { name: string; category: string; role: string; summary: string }[];
+        journey: { phase: string; period: string; focus: string; highlights: string[] }[];
+        routine: { title: string; body: string }[];
+        principles: { title: string; body: string }[];
+    };
+    listening: {
+        intro: string;
+        podcasts: { title: string; host: string; queue: string; cadence: string; summary: string }[];
+        youtube: { title: string; topic: string; summary: string }[];
+        workPodcasts: { title: string; host: string; queue: string; cadence: string; summary: string }[];
+    };
+};
+
 export type SiteData = {
     profile: {
         name: string;
@@ -85,4 +143,5 @@ export type SiteData = {
         harnessMentions: StackMention[];
         personalAgents?: StackRanking[];
     };
+    life: LifeData;
 };

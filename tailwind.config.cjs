@@ -3,8 +3,8 @@ const defaultTheme = require('tailwindcss/defaultTheme');
 module.exports = {
     // Only files that name classes. Scanning other code and the tests turns plain words into stray utilities.
     content: ['./src/**/*.{astro,md}', './src/data/*.ts', './src/utils/code-copy.ts'],
-    // JavaScript conditions in components, not important variants of the site's own classes.
-    blocklist: ['!page', '!featured', '!compact'],
+    // JavaScript conditions and prose/CSS words that are never used as Tailwind utilities.
+    blocklist: ['!page', '!featured', '!compact', 'table', 'outline', 'transition', 'transform', 'static', 'isolate'],
     // Tailwind's `filter` utility would also apply to the site's own .filter class.
     corePlugins: { filter: false },
     darkMode: ['variant', ['&:is(.dark *)', '@media (prefers-color-scheme: dark) { &:is(html:not([data-theme]) *) }']],

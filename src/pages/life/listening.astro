@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/Badge.astro';
+import Header from '../../components/Header.astro';
+import ReadPreview from '../../components/ReadPreview.astro';
+import { listeningData } from '../../data/life/listening';
+import { listeningQueueBadge } from '../../data/life-tags';
+import { sortLeisureReads } from '../../utils/data-utils';
+
+const audiobooks = (await getCollection('reads'))
+    .filter((read) => read.data.shelf === 'leisure' && read.data.medium === 'audiobook')
+    .sort(sortLeisureReads);
+---
+
+<BaseLayout
+    title="Listening & watching"
+    description="Podcasts in rotation, favorite YouTube channels, audiobooks, and engineering shows."
+    section="life"
+>
+    <article class="page">
+        <Header title="Listening & watching">
+            <Fragment slot="intro">
+                <p>{listeningData.intro}</p>
+                <p>
+                    Wanting clean separate queues instead of one crowded playlist is what sparked <a href="/projects/seeker/">Seeker</a>, a
+                    podcast app idea I keep sketching in SwiftUI.
+                </p>
+            </Fragment>
+        </Header>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Podcasts</h2>
+            </div>
+            {
+                listeningData.podcasts.map((podcast) => (
+                    <article class="entry">
+                        <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">
+                                    {podcast.url ? (
+                                        <a
+                                            href={podcast.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                        >
+                                            {podcast.title}{' '}
+                                            <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                            <span class="sr-only">(opens in new tab)</span>
+                                        </a>
+                                    ) : (
+                                        podcast.title
+                                    )}
+                                </h3>
+                                <Badge {...listeningQueueBadge[podcast.queue]} />
+                            </div>
+                            <p class="entry-meta shrink-0 font-mono text-xs sm:mt-0 sm:text-right">{podcast.cadence}</p>
+                        </div>
+                        <p class="entry-meta">{podcast.host}</p>
+                        <p class="entry-description">{podcast.summary}</p>
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>YouTube favorites</h2>
+            </div>
+            {
+                listeningData.youtube.map((channel) => (
+                    <article class="reading-row compact">
+                        <div class="min-w-0">
+                            <h3 class="entry-title">
+                                {channel.url ? (
+                                    <a
+                                        href={channel.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                    >
+                                        {channel.title}{' '}
+                                        <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                        <span class="sr-only">(opens in new tab)</span>
+                                    </a>
+                                ) : (
+                                    channel.title
+                                )}
+                            </h3>
+                            <p class="entry-meta">{channel.summary}</p>
+                        </div>
+                        <div class="reading-foot">
+                            <Badge {...listeningQueueBadge[channel.topic]} />
+                        </div>
+                    </article>
+                ))
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Audiobooks</h2>
+                <a class="text-link" href="/life/books/">All books</a>
+            </div>
+            {
+                audiobooks.length > 0 ? (
+                    audiobooks.map((read) => <ReadPreview read={read} headingLevel="h3" compact />)
+                ) : (
+                    <p class="entry-description">No audiobooks on the shelf right now.</p>
+                )
+            }
+        </section>
+
+        <section class="page-section">
+            <div class="section-title">
+                <h2>Work &amp; engineering podcasts</h2>
+            </div>
+            {
+                listeningData.workPodcasts.map((podcast) => (
+                    <article class="entry">
+                        <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <h3 class="entry-title">
+                                    {podcast.url ? (
+                                        <a
+                                            href={podcast.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="hover:text-accent hover:underline underline-offset-4 decoration-1"
+                                        >
+                                            {podcast.title}{' '}
+                                            <span aria-hidden="true" class="text-sm text-accent">↗</span>
+                                            <span class="sr-only">(opens in new tab)</span>
+                                        </a>
+                                    ) : (
+                                        podcast.title
+                                    )}
+                                </h3>
+                                <Badge {...listeningQueueBadge[podcast.queue]} />
+                            </div>
+                            <p class="entry-meta shrink-0 font-mono text-xs sm:mt-0 sm:text-right">{podcast.cadence}</p>
+                        </div>
+                        <p class="entry-meta">{podcast.host}</p>
+                        <p class="entry-description">{podcast.summary}</p>
+                    </article>
+                ))
+            }
+        </section>
+    </article>
+</BaseLayout>
