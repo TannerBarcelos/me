@@ -8,8 +8,10 @@ type Props = {
     featured?: boolean;
     /** Name, description and year only, for archived and related projects. */
     compact?: boolean;
+    /** Screenshot beside the text, when the project has one. */
+    thumbnail?: boolean;
 };
-const { project, headingLevel: Title = 'h2', featured, compact } = Astro.props;
+const { project, headingLevel: Title = 'h2', featured, compact, thumbnail = !compact } = Astro.props;
 const { title, description, publishDate } = project.data;
 const status = compact ? undefined : projectBadges(project.data)[0];
 ---
@@ -21,6 +23,6 @@ const status = compact ? undefined : projectBadges(project.data)[0];
         </div>
         {description && <p class="entry-description">{description}</p>}
     </article>
-    {!compact && <span hidden data-project-preview={`/projects/${project.id}/`}></span>}
+    {thumbnail && <span hidden data-project-preview={`/projects/${project.id}/`}></span>}
     <span class="font-mono text-xs text-muted tabular-nums">{publishDate.getFullYear()}</span>
 </a>
