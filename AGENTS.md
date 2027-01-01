@@ -11,7 +11,7 @@ This site uses a **sharp-corner** design language for small labels—not rounded
    - format/topic filter controls in the reads browse strip (unless an unrelated control explicitly needs radius).
 
 2. **Do** align with existing chips:
-   - Wrapper class: `.badge` (and `.filter` for filter and tab links), in [`src/styles/global.css`](src/styles/global.css)
+   - Component: [`src/components/Badge.astro`](src/components/Badge.astro), which renders `.badge`. Filter and tab links use `.filter`. Both classes are in [`src/styles/global.css`](src/styles/global.css)
    - Full border + tinted background + dark-mode pairs, as in [`src/data/project-tags.ts`](src/data/project-tags.ts) and [`src/data/read-kinds.ts`](src/data/read-kinds.ts).
 
 3. **Adding** a new category badge: extend the relevant config object with the same Tailwind structure as an existing entry (e.g. `live` or `book`), including `dark:` rules.

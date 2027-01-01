@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Badge from './Badge.astro';
 import { projectBadges } from '../data/project-tags';
 
 type Props = {
@@ -19,7 +20,7 @@ const status = compact ? undefined : projectBadges(project.data)[0];
     <article class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
             <Title class="entry-title">{title}</Title>
-            {status && <span class:list={['badge', status.classes]}>{status.label}</span>}
+            {status && <Badge {...status} />}
         </div>
         {description && <p class="entry-description">{description}</p>}
     </article>

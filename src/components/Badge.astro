@@ -1,0 +1,11 @@
+---
+type Props = {
+    label: string;
+    /** Color utilities from `project-tags.ts` or `read-kinds.ts`. */
+    classes: string;
+};
+
+const { label, classes } = Astro.props;
+---
+
+<span class:list={['badge', classes]}>{label}</span>

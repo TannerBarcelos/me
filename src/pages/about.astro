@@ -2,6 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/Badge.astro';
 import Header from '../components/Header.astro';
 import Button from '../components/Button.astro';
 import NavLink from '../components/NavLink.astro';
@@ -196,7 +197,7 @@ const profileLinks = [resume, github, linkedin].filter((l) => l !== undefined);
                                             {projectBadges(p.data)
                                                 .slice(0, 1)
                                                 .map((b) => (
-                                                    <span class:list={['badge', b.classes]}>{b.label}</span>
+                                                    <Badge {...b} />
                                                 ))}
                                         </li>
                                     ))}

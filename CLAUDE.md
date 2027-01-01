@@ -8,7 +8,7 @@ Categorical tags (project **status**, read **kind**, Stack tags) use a **sharp-e
 
 **Pattern** (match existing implementations before inventing new styles):
 
-- **Structure:** the shared `.badge` class in [`src/styles/global.css`](src/styles/global.css) (mono, `text-xs`, tight padding, **no `rounded` / `rounded-*`**).
+- **Structure:** [`src/components/Badge.astro`](src/components/Badge.astro), which renders the shared `.badge` class in [`src/styles/global.css`](src/styles/global.css) (mono, `text-xs`, tight padding, **no `rounded` / `rounded-*`**).
 - **Look:** `border` + low-opacity background + semantic `text-*` / `border-*`, with **dark:** variants mirroring project tags (see [`src/data/project-tags.ts`](src/data/project-tags.ts)).
 - **Read formats** (book, article, …): use [`src/data/read-kinds.ts`](src/data/read-kinds.ts), one hue per kind.
 - **Filter and tab links** ([`src/components/ReadsBrowseStrip.astro`](src/components/ReadsBrowseStrip.astro), shelf and project lane tabs): the shared `.filter` class, same sharp treatment with a 44px target.

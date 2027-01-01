@@ -143,7 +143,7 @@ function image(source: FileSource, caption: string, ctx: MarkdownContext): strin
     return `![${alt.replace(/[\\[\]]/g, '\\$&')}](${linkTarget(asset.src)})`;
 }
 
-function link(url: string, caption: RichTextItemResponse[], ctx: MarkdownContext): string {
+function link(url: string, caption: RichTextItemResponse[]): string {
     const label = escapeText(plainText(caption) || url);
     return isAllowedHref(url) ? `[${label}](${linkTarget(url)})` : escapeLineStarts(label);
 }
@@ -211,11 +211,11 @@ function renderBlock(block: NotionBlock, ctx: MarkdownContext, number: number): 
             return `[${escapeText(label)}](${linkTarget(url)})`;
         }
         case 'bookmark':
-            return link(block.bookmark.url, block.bookmark.caption, ctx);
+            return link(block.bookmark.url, block.bookmark.caption);
         case 'embed':
-            return link(block.embed.url, block.embed.caption, ctx);
+            return link(block.embed.url, block.embed.caption);
         case 'link_preview':
-            return link(block.link_preview.url, [], ctx);
+            return link(block.link_preview.url, []);
         case 'column_list':
         case 'column':
         case 'synced_block':
