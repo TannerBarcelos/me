@@ -5,7 +5,7 @@ import type { CoffeeData } from './types';
  * Add or rotate bags in `beans` by switching `status` between 'in-rotation', 'favorite', and 'archive'.
  */
 export const coffeeData: CoffeeData = {
-    intro: 'Mornings start at the coffee bar before I open a laptop — usually a latte or cortado pulled on the Breville Barista Express and Niche Zero, or a Hario V60 pour-over when I want a full mug. I lean toward medium, chocolatey roasts at home and keep a manual pour-over kit packed for trailer trips.',
+    intro: 'Mornings start at the coffee bar before I open a laptop — usually a latte or cortado pulled on the Breville Barista Express and Niche Zero, or a Hario V60 pour-over when I want a full mug. At home I reach most often for Chromatic’s Opus Blend and Big Mug’s House Blend, leaning toward medium-to-rich chocolatey roasts, and keep a manual pour-over kit packed for trailer trips.',
     facts: [
         { label: 'Daily driver', value: 'Latte, cortado & V60' },
         { label: 'Machine & grinder', value: 'Breville Barista Express + Niche Zero' },
@@ -126,35 +126,25 @@ export const coffeeData: CoffeeData = {
     ],
     beans: [
         {
-            roaster: 'Sightglass Coffee',
-            coffee: "Owl's Howl",
-            origin: 'Seasonal espresso blend',
+            roaster: 'Chromatic Coffee',
+            coffee: 'Opus Blend',
+            origin: 'San Jose, CA',
             process: 'blend',
             status: 'in-rotation',
-            tastingNotes: ['milk chocolate', 'caramel', 'balanced citrus'],
+            tastingNotes: ['dark chocolate', 'burnt sugar', 'toasted caramel'],
             summary:
-                'Medium, chocolatey espresso blend on regular subscription — steady daily base for lattes and cortados on the Barista Express and Niche Zero.',
-            url: 'https://sightglasscoffee.com/'
-        },
-        {
-            roaster: 'Sightglass Coffee',
-            coffee: 'Crown Point',
-            origin: 'Seasonal blend',
-            process: 'blend',
-            status: 'in-rotation',
-            tastingNotes: ['chocolate', 'caramel', 'smooth body'],
-            summary:
-                'Second Sightglass subscription blend kept in regular rotation — approachable medium profile that pulls cleanly in milk drinks and brews well as a V60.',
-            url: 'https://sightglasscoffee.com/'
+                'My go-to home espresso blend from San Jose — velvety, chocolate-forward body that cuts cleanly through steamed milk in lattes and cortados on the Barista Express and Niche Zero.',
+            url: 'https://www.chromaticcoffee.com/'
         },
         {
             roaster: 'Big Mug Coffee Roasters',
-            coffee: 'The Classic',
+            coffee: 'House Blend',
             origin: 'Santa Clara, CA',
             process: 'blend',
-            status: 'favorite',
+            status: 'in-rotation',
             tastingNotes: ['chocolate', 'caramel', 'rich body'],
-            summary: 'Local Santa Clara favorite with a medium, chocolatey roast profile that pairs naturally with steamed milk.',
+            summary:
+                'Everyday local favorite from Santa Clara when grinding and pulling drinks at home — balanced, chocolatey roast profile that shines in both milk drinks and pour-over.',
             url: 'https://bigmugsc.com/'
         },
         {
@@ -163,8 +153,8 @@ export const coffeeData: CoffeeData = {
             origin: 'Lempira, Honduras',
             process: 'washed',
             status: 'favorite',
-            tastingNotes: ['chocolate', 'brown sugar', 'clean finish'],
-            summary: 'Washed single origin from Lempira, Honduras with sweet chocolate notes and a clean finish across both espresso and pour-over.',
+            tastingNotes: ['honey', 'brown sugar', 'clean citrus'],
+            summary: 'Washed single origin from Lempira, Honduras with sweet brown-sugar warmth and a clean finish across both espresso and pour-over.',
             url: 'https://myalmacoffee.com/'
         }
     ],

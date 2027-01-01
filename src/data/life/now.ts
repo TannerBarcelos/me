@@ -14,7 +14,7 @@ export const lifeNow: LifeNowData = {
         { label: 'Weekends', value: 'NB19.8 trailer trips & BBQ' }
     ],
     snapshot: [
-        { label: 'Dialing in', value: 'Sightglass Owl’s Howl & Crown Point on the Breville Barista Express + Niche Zero' },
+        { label: 'Dialing in', value: 'Chromatic Opus Blend & Big Mug House Blend on the Breville Barista Express + Niche Zero' },
         { label: 'On the nightstand', value: 'Lonesome Dove, Red Rising, and The Three-Body Problem' },
         { label: 'Training', value: 'Push / pull / legs 4x/week in the garage gym, daily walks, and Echo Bike intervals (5:30 AM wake)' },
         { label: 'Next camp trip', value: 'Planning the next run with the No Boundaries NB19.8 & Tahoe' },

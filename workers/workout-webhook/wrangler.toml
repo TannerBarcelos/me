@@ -1,17 +1,23 @@
-name = "tannerbarcelos-workout-webhook"
+name = "workout-webhook"
 main = "src/index.ts"
 compatibility_date = "2026-12-05"
 
 [vars]
 DEBOUNCE_SECONDS = "120"
+# GITHUB_REPO = "TannerBarcelos/me"
 
-# Configure secrets via `wrangler secret put <NAME>` (never commit real values):
-# - CLOUDFLARE_PAGES_DEPLOY_HOOK  (Pages → Settings → Builds & deployments → Deploy hooks)
-# - STRAVA_VERIFY_TOKEN           (random shared string passed to Strava subscription create)
-# - STRAVA_SUBSCRIPTION_ID        (optional; numeric ID returned after creating the Strava subscription)
-# - HEVY_WEBHOOK_SECRET           (Bearer token or raw secret configured in Hevy webhook settings)
+# Secrets (set via `npx wrangler secret put <NAME>`):
+#   Target A (GitHub Actions repository_dispatch -> .github/workflows/workout-rebuild.yaml):
+#     - GITHUB_TOKEN (fine-grained PAT with Contents: Read & Write on TannerBarcelos/me)
+#     - GITHUB_REPO  (set in [vars] above or as a secret, e.g. "TannerBarcelos/me")
+#   Target B (direct Cloudflare Pages Deploy Hook):
+#     - CLOUDFLARE_PAGES_DEPLOY_HOOK
+#   Webhook auth (always required):
+#     - STRAVA_VERIFY_TOKEN
+#     - STRAVA_SUBSCRIPTION_ID (optional, set after creating the Strava subscription)
+#     - HEVY_WEBHOOK_SECRET
 
-# Optional: bind a KV namespace for cross-POP debouncing instead of per-edge Cache API.
+# Optional KV namespace for cross-POP debounce (falls back to caches.default when omitted):
 # [[kv_namespaces]]
 # binding = "WEBHOOK_KV"
-# id = "<your-kv-namespace-id>"
+# id = "<kv-namespace-id>"

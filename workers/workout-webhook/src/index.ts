@@ -1,7 +1,12 @@
 /**
  * Zero-dependency Cloudflare Worker webhook receiver for Strava & Hevy.
- * Triggers a debounced Cloudflare Pages deploy hook so `/life/health/` rebuilds automatically
- * when new workouts are logged, without storing or logging any workout details.
+ * Triggers a debounced site rebuild whenever new workouts are logged, without storing
+ * or logging any workout details.
+ *
+ * Supports two rebuild targets (configure either one):
+ * 1. GitHub Actions `repository_dispatch` (`GITHUB_TOKEN` + `GITHUB_REPO`, e.g. `tannerbarcelos/me`)
+ *    → triggers `.github/workflows/workout-rebuild.yaml` (runs check, build, test, and deploys to Pages).
+ * 2. Direct Cloudflare Pages Deploy Hook (`CLOUDFLARE_PAGES_DEPLOY_HOOK`).
  */
 
 interface KvStore {
@@ -19,7 +24,12 @@ interface WorkerExecutionContext {
 }
 
 export interface Env {
-    CLOUDFLARE_PAGES_DEPLOY_HOOK: string;
+    /** Option 1 (recommended if using GitHub Actions): fine-grained PAT with Contents: Read & Write. */
+    GITHUB_TOKEN?: string;
+    /** Repo slug in `owner/repo` form, e.g. `tannerbarcelos/me`. */
+    GITHUB_REPO?: string;
+    /** Option 2: direct Cloudflare Pages deploy hook URL. */
+    CLOUDFLARE_PAGES_DEPLOY_HOOK?: string;
     STRAVA_VERIFY_TOKEN: string;
     STRAVA_SUBSCRIPTION_ID?: string;
     HEVY_WEBHOOK_SECRET: string;
@@ -78,7 +88,6 @@ async function isDebounced(env: Env, debounceSeconds: number): Promise<boolean> 
 async function markDebounced(env: Env, ctx: WorkerExecutionContext, debounceSeconds: number): Promise<void> {
     if (debounceSeconds <= 0) return;
     if (env.WEBHOOK_KV) {
-        // Cloudflare KV requires an expirationTtl of at least 60 seconds.
         const ttl = Math.max(60, debounceSeconds);
         ctx.waitUntil(env.WEBHOOK_KV.put(KV_DEBOUNCE_KEY, String(Date.now()), { expirationTtl: ttl }));
         return;
@@ -91,10 +100,13 @@ async function markDebounced(env: Env, ctx: WorkerExecutionContext, debounceSeco
     ctx.waitUntil(cache.put(CACHE_DEBOUNCE_URL, marker));
 }
 
-async function triggerDebouncedRebuild(env: Env, ctx: WorkerExecutionContext): Promise<Response> {
+async function triggerDebouncedRebuild(env: Env, ctx: WorkerExecutionContext, source: 'strava' | 'hevy'): Promise<Response> {
+    const githubToken = env.GITHUB_TOKEN?.trim();
+    const githubRepo = env.GITHUB_REPO?.trim();
     const hookUrl = env.CLOUDFLARE_PAGES_DEPLOY_HOOK?.trim();
-    if (!hookUrl) {
-        return json({ error: 'Deploy hook not configured' }, 500);
+
+    if (!(githubToken && githubRepo) && !hookUrl) {
+        return json({ error: 'Rebuild target not configured (set GITHUB_TOKEN + GITHUB_REPO or CLOUDFLARE_PAGES_DEPLOY_HOOK)' }, 500);
     }
 
     const debounceSeconds = parseDebounceSeconds(env.DEBOUNCE_SECONDS);
@@ -102,13 +114,34 @@ async function triggerDebouncedRebuild(env: Env, ctx: WorkerExecutionContext): P
         return json({ ok: true, triggered: false, debounced: true }, 202);
     }
 
-    const hookResponse = await fetch(hookUrl, { method: 'POST' });
+    if (githubToken && githubRepo) {
+        const dispatchResponse = await fetch(`https://api.github.com/repos/${githubRepo}/dispatches`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${githubToken}`,
+                Accept: 'application/vnd.github+json',
+                'User-Agent': 'tannerbarcelos-workout-webhook',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                event_type: 'workout-logged',
+                client_payload: { source }
+            })
+        });
+        if (!dispatchResponse.ok) {
+            return json({ error: 'GitHub dispatch failed', status: dispatchResponse.status }, 502);
+        }
+        await markDebounced(env, ctx, debounceSeconds);
+        return json({ ok: true, triggered: true, target: 'github-actions', debounced: false }, 200);
+    }
+
+    const hookResponse = await fetch(hookUrl!, { method: 'POST' });
     if (!hookResponse.ok) {
         return json({ error: 'Deploy hook failed', status: hookResponse.status }, 502);
     }
 
     await markDebounced(env, ctx, debounceSeconds);
-    return json({ ok: true, triggered: true, debounced: false }, 200);
+    return json({ ok: true, triggered: true, target: 'cloudflare-pages', debounced: false }, 200);
 }
 
 async function handleStravaGet(url: URL, env: Env): Promise<Response> {
@@ -153,7 +186,7 @@ async function handleStravaPost(request: Request, env: Env, ctx: WorkerExecution
         return json({ ok: true, triggered: false, ignored: true }, 200);
     }
 
-    return triggerDebouncedRebuild(env, ctx);
+    return triggerDebouncedRebuild(env, ctx, 'strava');
 }
 
 async function handleHevyPost(request: Request, env: Env, ctx: WorkerExecutionContext): Promise<Response> {
@@ -169,7 +202,7 @@ async function handleHevyPost(request: Request, env: Env, ctx: WorkerExecutionCo
         return json({ error: 'Unauthorized' }, 401);
     }
 
-    return triggerDebouncedRebuild(env, ctx);
+    return triggerDebouncedRebuild(env, ctx, 'hevy');
 }
 
 export default {
