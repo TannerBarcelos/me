@@ -34,9 +34,6 @@ export default defineConfig({
             }
         }
     },
-    redirects: {
-        '/projects/control-plane': '/projects/aios-console/'
-    },
     integrations: [
         responsiveImages(),
         sitemap(),

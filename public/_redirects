@@ -13,7 +13,7 @@
 /projects/kiln              /projects/ 302
 /projects/kiln/             /projects/ 302
 
-# Legacy format pages -> format filter on the default shelf (mirrors src/pages/reads/kind/[kind].astro)
+# Legacy format pages -> format filter on the default shelf (DEFAULT_READ_SHELF in src/data/read-shelves.ts)
 /reads/kind/book            /reads/shelf/technical/?kind=book 301
 /reads/kind/book/           /reads/shelf/technical/?kind=book 301
 /reads/kind/article         /reads/shelf/technical/?kind=article 301
