@@ -56,11 +56,13 @@ const contentMaxWidthClass = 'max-w-[62rem]';
         </div>
         <script>
             // The module runs once per document, including across ClientRouter swaps.
-            if (document.modelContext?.registerTool) {
-                import('../webmcp/register-tools').then(({ registerSiteTools }) => {
-                    const controller = registerSiteTools();
-                    import.meta.hot?.dispose(() => controller?.abort());
-                });
+            const webmcp = window.toolManager ?? document.modelContext;
+            if (webmcp) {
+                const controller = new AbortController();
+                const registered = import('../webmcp/register-tools').then(({ registerSiteTools }) => registerSiteTools(controller.signal));
+                // Called before the import finishes, so an agent waits for the tools instead of finding none.
+                webmcp.waitForToolsUntil?.(registered);
+                import.meta.hot?.dispose(() => controller.abort());
             }
         </script>
     </body>

@@ -1,6 +1,6 @@
 /**
- * Deterministic WebMCP tool tests: mock `document.modelContext.registerTool`, capture each tool,
- * and call its `execute` directly. No browser or model involved.
+ * Deterministic WebMCP tool tests: mock `registerTool` on `window.toolManager` and
+ * `document.modelContext`, capture each tool, and call its `execute` directly. No browser or model involved.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -14,7 +14,7 @@ vi.mock('astro:transitions/client', () => ({
     })
 }));
 
-type Tool = WebMCP.ModelContextTool;
+type Api = 'toolManager' | 'modelContext';
 type Result = Record<string, any>;
 
 const project = (p: Partial<SiteData['projects'][number]> & { slug: string; title: string }): SiteData['projects'][number] => ({
@@ -138,30 +138,37 @@ const fixture: SiteData = {
 
 const jsonResponse = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
-/** Fresh module per test so the cached site data and registration start clean. */
-async function setup(fetchImpl: () => Promise<Response> = async () => jsonResponse(fixture)) {
-    const tools = new Map<string, Tool>();
-    const registerOptions: WebMCP.ModelContextRegisterToolOptions[] = [];
-    const registerTool = vi.fn(async (tool: Tool, options?: WebMCP.ModelContextRegisterToolOptions) => {
-        tools.set(tool.name, tool);
-        if (options) registerOptions.push(options);
-    });
+/** Fresh module per test so the cached site data and registration start clean. `apis` lists what the browser supports. */
+async function setup(fetchImpl: () => Promise<Response> = async () => jsonResponse(fixture), apis: Api[] = ['modelContext']) {
+    const executes = new Map<string, WebMCP.ToolExecuteCallback>();
+    const toolManager = {
+        registerTool: vi.fn(async (tool: ToolManagerTool) => {
+            executes.set(tool.name, tool.execute);
+        })
+    };
+    const modelContext = {
+        registerTool: vi.fn(async (tool: WebMCP.ModelContextTool, _options?: WebMCP.ModelContextRegisterToolOptions) => {
+            executes.set(tool.name, tool.execute);
+        })
+    };
     const fetchMock = vi.fn(fetchImpl);
-    vi.stubGlobal('document', { modelContext: { registerTool }, title: 'Page' });
+    vi.stubGlobal('window', apis.includes('toolManager') ? { toolManager } : {});
+    vi.stubGlobal('document', { ...(apis.includes('modelContext') ? { modelContext } : {}), title: 'Page' });
     vi.stubGlobal('location', { pathname: '/' });
     vi.stubGlobal('fetch', fetchMock);
 
     vi.resetModules();
     const { registerSiteTools } = await import('./register-tools');
-    const controller = registerSiteTools();
-    await Promise.resolve();
+    const { signal } = new AbortController();
+    const register = () => registerSiteTools(signal);
 
-    const call = async (name: string, args: Record<string, unknown> = {}, signal = new AbortController().signal) => {
-        const tool = tools.get(name);
-        if (!tool) throw new Error(`tool ${name} was not registered`);
-        return (await tool.execute(args, { signal })) as Result;
+    const call = async (name: string, args: Record<string, unknown> = {}, callSignal = new AbortController().signal) => {
+        if (executes.size === 0) await register();
+        const execute = executes.get(name);
+        if (!execute) throw new Error(`tool ${name} was not registered`);
+        return (await execute(args, { signal: callSignal })) as Result;
     };
-    return { tools, registerTool, registerOptions, controller, call, fetchMock };
+    return { toolManager, modelContext, signal, register, call, fetchMock };
 }
 
 beforeEach(() => {
@@ -170,23 +177,97 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('registration contract', () => {
-    it('registers every schema tool with its exact metadata and an unregister signal', async () => {
-        const { tools, registerOptions, controller } = await setup();
-        expect([...tools.keys()].sort()).toEqual(schema.tools.map((t) => t.name).sort());
-        for (const def of schema.tools) {
-            const tool = tools.get(def.name)!;
-            expect(tool.description).toBe(def.description);
-            expect(tool.inputSchema).toEqual(def.inputSchema);
-            expect(tool.annotations).toEqual('annotations' in def ? def.annotations : undefined);
+    const toolNames = schema.tools.map((t) => t.name);
+
+    it('registers every schema tool on window.toolManager, described so the browser agent can see it', async () => {
+        const { toolManager, signal, register } = await setup(undefined, ['toolManager']);
+        await register();
+        const tools = toolManager.registerTool.mock.calls.map(([tool]) => tool);
+        expect(tools.map((t) => t.name)).toEqual(toolNames);
+        for (const [i, def] of schema.tools.entries()) {
+            // The whole object: a description outside naturalLanguageProperties registers a tool agents never see.
+            expect(tools[i]).toEqual({
+                name: def.name,
+                naturalLanguageProperties: {
+                    description: def.description,
+                    inputSchema: def.inputSchema,
+                    outputSchema: expect.objectContaining({ type: 'object' }),
+                    annotations: { effectHint: def.name === 'open_page' ? 'modifies' : 'none' }
+                },
+                execute: expect.any(Function),
+                signal: expect.any(AbortSignal)
+            });
+            expect(tools[i].signal).toBe(signal);
         }
-        expect(registerOptions.every((o) => o.signal === controller!.signal)).toBe(true);
     });
 
-    it('skips registration when the browser has no WebMCP support', async () => {
-        vi.stubGlobal('document', {});
-        vi.resetModules();
-        const { registerSiteTools } = await import('./register-tools');
-        expect(registerSiteTools()).toBeUndefined();
+    it('registers every schema tool on document.modelContext with its exact metadata and an unregister signal', async () => {
+        const { modelContext, signal, register } = await setup(undefined, ['modelContext']);
+        await register();
+        const calls = modelContext.registerTool.mock.calls;
+        expect(calls.map(([tool]) => tool.name)).toEqual(toolNames);
+        for (const [i, def] of schema.tools.entries()) {
+            const [tool, options] = calls[i];
+            expect(tool).toEqual({ ...def, execute: expect.any(Function) });
+            expect(options!.signal).toBe(signal);
+        }
+    });
+
+    it('registers once, on window.toolManager, when the browser has both APIs', async () => {
+        const { toolManager, modelContext, register } = await setup(undefined, ['toolManager', 'modelContext']);
+        await register();
+        expect(toolManager.registerTool.mock.calls.map(([tool]) => tool.name)).toEqual(toolNames);
+        expect(modelContext.registerTool).not.toHaveBeenCalled();
+    });
+
+    it('does nothing when the browser has neither API', async () => {
+        const { toolManager, modelContext, register } = await setup(undefined, []);
+        await expect(register()).resolves.toBeUndefined();
+        expect(toolManager.registerTool).not.toHaveBeenCalled();
+        expect(modelContext.registerTool).not.toHaveBeenCalled();
+    });
+
+    it('returns the same output through either API', async () => {
+        const viaToolManager = await setup(undefined, ['toolManager']);
+        const fromToolManager = await viaToolManager.call('list_projects', { technology: 'swift' });
+        const viaModelContext = await setup(undefined, ['modelContext']);
+        expect(await viaModelContext.call('list_projects', { technology: 'swift' })).toEqual(fromToolManager);
+    });
+
+    it.each<Api>(['toolManager', 'modelContext'])('on %s, settles only once every tool has registered, and survives one failing', async (api) => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        const { [api]: target, register } = await setup(undefined, [api]);
+        let finishLast!: () => void;
+        target.registerTool.mockRejectedValueOnce(new Error('duplicate name'));
+        target.registerTool.mockImplementation((tool) =>
+            tool.name === 'open_page' ? new Promise<void>((resolve) => (finishLast = resolve)) : Promise.resolve()
+        );
+
+        const settled = vi.fn();
+        const registered = register().then(settled);
+        await new Promise((resolve) => setTimeout(resolve));
+        expect(target.registerTool).toHaveBeenCalledTimes(toolNames.length);
+        expect(settled).not.toHaveBeenCalled();
+        finishLast();
+        await registered;
+        expect(settled).toHaveBeenCalledOnce();
+        expect(warn).toHaveBeenCalledOnce();
+        warn.mockRestore();
+    });
+
+    it('carries safety hints over to window.toolManager', async () => {
+        const risky = { ...schema.tools[0], annotations: { consequentialHint: true, untrustedContentHint: true } };
+        vi.doMock('../../webmcp/schema.json', () => ({ default: { tools: [risky] } }));
+        try {
+            const { toolManager, register } = await setup(undefined, ['toolManager']);
+            await register();
+            expect(toolManager.registerTool.mock.calls[0][0].naturalLanguageProperties!.annotations).toEqual({
+                effectHint: 'consequential',
+                outputTrustHint: 'untrusted'
+            });
+        } finally {
+            vi.doUnmock('../../webmcp/schema.json');
+        }
     });
 
     it('keeps names and descriptions within budget, with opt-in annotations only', () => {

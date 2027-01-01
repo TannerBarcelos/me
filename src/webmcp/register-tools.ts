@@ -6,8 +6,8 @@
  * (the same file the evals run against); this module only attaches the handlers.
  * Data comes from `/webmcp.json`, a build-time snapshot of the content collections.
  *
- * Errors are *resolved* as `{ error, code, retryable, suggestion }` rather than thrown:
- * a rejected `execute()` reaches the agent only as a generic `DOMException: UnknownError`.
+ * Errors are *resolved* as `{ error, code, retryable, suggestion }` rather than thrown: on
+ * `document.modelContext` a rejected `execute()` reaches the agent only as a generic `DOMException: UnknownError`.
  */
 import { navigate } from 'astro:transitions/client';
 import schema from '../../webmcp/schema.json';
@@ -16,6 +16,7 @@ import type { ProjectRecord, ReadRecord, SiteData } from './site-data';
 type Args = Record<string, unknown>;
 type ToolError = { error: string; code: string; retryable: boolean; suggestion?: string; [k: string]: unknown };
 type Handler = (args: Args, signal: AbortSignal) => Promise<unknown>;
+type ToolDefinition = { name: string; description: string; inputSchema: object; annotations?: WebMCP.ToolAnnotations };
 
 const DATA_URL = '/webmcp.json';
 /** Keep each response under ~1,500 characters so it fits an agent's per-tool budget. */
@@ -540,7 +541,7 @@ const handlers: Record<string, Handler> = {
 // ── registration ─────────────────────────────────────────────────────────
 
 /** Wraps a handler so data-load failures and bugs come back as actionable payloads, not UnknownError. */
-function safe(name: string, handler: Handler): WebMCP.ToolExecuteCallback {
+function safe(name: string, handler: Handler): ToolExecuteCallback {
     return async (args, { signal }) => {
         try {
             return await handler(args ?? {}, signal);
@@ -555,27 +556,52 @@ function safe(name: string, handler: Handler): WebMCP.ToolExecuteCallback {
     };
 }
 
-export function registerSiteTools(): AbortController | undefined {
-    const ctx = document.modelContext;
-    if (!ctx || typeof ctx.registerTool !== 'function') return undefined;
-
-    const controller = new AbortController();
-    for (const def of schema.tools) {
-        const handler = handlers[def.name];
-        if (!handler) {
-            console.warn(`[webmcp] no handler for tool "${def.name}"`);
-            continue;
-        }
-        ctx.registerTool(
-            {
-                name: def.name,
-                description: def.description,
-                inputSchema: def.inputSchema,
-                ...('annotations' in def && def.annotations ? { annotations: def.annotations } : {}),
-                execute: safe(def.name, handler)
-            },
-            { signal: controller.signal }
-        ).catch((err) => console.warn(`[webmcp] failed to register "${def.name}"`, err));
+/** `window.toolManager` requires an output schema. Every tool returns an object, and failures share the `ToolError` fields. */
+const OUTPUT_SCHEMA = {
+    type: 'object',
+    properties: {
+        error: { type: 'string', description: 'What went wrong. Present only when the call failed.' },
+        code: { type: 'string', description: 'Machine-readable reason for the failure.' },
+        retryable: { type: 'boolean', description: 'Whether the same call may work if repeated.' },
+        suggestion: { type: 'string', description: 'What to do next after a failure.' }
     }
-    return controller;
+};
+
+/** `schema.json` sets a hint only when it is true. Here an unset hint would read as "unknown", so the effect is always stated. */
+function toolManagerAnnotations(hints: WebMCP.ToolAnnotations = {}): ToolAnnotations {
+    return {
+        effectHint: hints.consequentialHint ? 'consequential' : hints.readOnlyHint ? 'none' : 'modifies',
+        ...(hints.untrustedContentHint ? { outputTrustHint: 'untrusted' } : {})
+    };
+}
+
+/**
+ * Registers every tool once, on `window.toolManager` or, in browsers that predate it, `document.modelContext`.
+ * Resolves when all registrations have settled. Aborting `signal` unregisters the tools.
+ */
+export async function registerSiteTools(signal: AbortSignal): Promise<void> {
+    const { toolManager } = window;
+    const { modelContext } = document;
+
+    const register = async ({ name, description, inputSchema, annotations }: ToolDefinition, execute: ToolExecuteCallback) => {
+        if (toolManager) {
+            // Outside naturalLanguageProperties these would be ignored, and the browser's agent would never see the tool.
+            const naturalLanguageProperties = { description, inputSchema, outputSchema: OUTPUT_SCHEMA, annotations: toolManagerAnnotations(annotations) };
+            await toolManager.registerTool({ name, naturalLanguageProperties, execute, signal });
+        } else {
+            await modelContext?.registerTool({ name, description, inputSchema, ...(annotations ? { annotations } : {}), execute }, { signal });
+        }
+    };
+
+    await Promise.all(
+        schema.tools.map(async (def) => {
+            const handler = handlers[def.name];
+            if (!handler) return console.warn(`[webmcp] no handler for tool "${def.name}"`);
+            try {
+                await register(def, safe(def.name, handler));
+            } catch (err) {
+                console.warn(`[webmcp] failed to register "${def.name}"`, err);
+            }
+        })
+    );
 }
