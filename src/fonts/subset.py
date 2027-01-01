@@ -6,8 +6,8 @@
 Run it again after updating a @fontsource package or changing CORE, then copy the printed ranges to
 the matching @font-face rules in src/styles/global.css.
 
-IBM Plex is under the SIL Open Font License (OFL.txt). "Plex" is a reserved name, so changed files
-must not use it: the script renames them.
+All three fonts are under the SIL Open Font License (OFL.txt). "Plex" is a reserved name, so a changed
+file must not use it. Newsreader and Karla reserve nothing, but the script renames every file the same way.
 """
 
 from pathlib import Path
@@ -28,12 +28,20 @@ FEATURES = ["ccmp", "kern", "liga", "mark", "mkmk"]
 
 FONTS = [
     {
-        "source": "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
+        "source": "@fontsource/newsreader/files/newsreader-latin-500-normal.woff2",
+        "original": "Newsreader",
+        "name": "Site Serif",
+        "weights": None,
+    },
+    {
+        "source": "@fontsource-variable/karla/files/karla-latin-wght-normal.woff2",
+        "original": "Karla",
         "name": "Site Sans",
-        "weights": (400, 700),
+        "weights": (400, 600),
     },
     {
         "source": "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+        "original": "Plex",
         "name": "Site Mono",
         "weights": None,
     },
@@ -43,13 +51,13 @@ COPYRIGHT, FAMILY, UNIQUE_ID, FULL_NAME, POSTSCRIPT_NAME = 0, 1, 3, 4, 6
 LICENCE, LICENCE_URL = 13, 14
 
 
-def rename(font, name):
+def rename(font, original, name):
     table = font["name"]
     renamed = {FAMILY: name, UNIQUE_ID: name, FULL_NAME: name, POSTSCRIPT_NAME: name.replace(" ", "")}
     for record in list(table.names):
         if record.nameID in renamed:
             record.string = renamed[record.nameID]
-        elif "Plex" in record.toUnicode() and record.nameID not in (COPYRIGHT, LICENCE, LICENCE_URL):
+        elif original in record.toUnicode() and record.nameID not in (COPYRIGHT, LICENCE, LICENCE_URL):
             table.removeNames(nameID=record.nameID)
 
 
@@ -65,7 +73,7 @@ def css_range(codepoints):
 
 for spec in FONTS:
     font = TTFont(PACKAGES / spec["source"], recalcTimestamp=False)
-    everything = set(font.getBestCmap())
+    everything = {point for point in font.getBestCmap() if point >= 0x20}
     core = set(parse_unicodes(CORE)) & everything
 
     options = Options()
@@ -80,7 +88,7 @@ for spec in FONTS:
     if spec["weights"]:
         font = instancer.instantiateVariableFont(font, {"wght": spec["weights"]})
 
-    rename(font, spec["name"])
+    rename(font, spec["original"], spec["name"])
     out = HERE / f"{spec['name'].lower().replace(' ', '-')}.woff2"
     font.flavor = "woff2"
     font.save(out)

@@ -1,7 +1,9 @@
-Copyright 2017, 2019 IBM Corp. with Reserved Font Name "Plex".
+site-serif.woff2: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
+site-sans.woff2: Copyright 2019 The Karla Project Authors (https://github.com/googlefonts/karla)
+site-mono.woff2: Copyright 2017 IBM Corp. with Reserved Font Name "Plex".
 
-site-sans.woff2 and site-mono.woff2 are modified versions of IBM Plex Sans and IBM Plex Mono:
-fewer characters, and weights 400 to 700 only. subset.py builds them.
+These are modified versions of Newsreader, Karla and IBM Plex Mono: fewer characters, and only the weights
+the site uses. subset.py builds them.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -41,9 +41,8 @@ module.exports = {
                             }
                         },
                         'h1,h2,h3,h4,h5,h6': {
-                            fontFamily: theme('fontFamily.sans').join(', '),
-                            fontWeight: '500',
-                            letterSpacing: '-0.01em'
+                            fontFamily: theme('fontFamily.serif').join(', '),
+                            fontWeight: '500'
                         },
                         blockquote: {
                             border: 0,

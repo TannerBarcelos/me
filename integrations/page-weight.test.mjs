@@ -15,7 +15,9 @@ describe.skipIf(!existsSync(DIST))('page weight of the real built site (run `npm
 
     it('preloads only the small font files', () => {
         const fonts = all(html(''), /<link rel="preload" as="font" href="([^"]+)"/g);
-        expect(fonts).toHaveLength(2);
+        expect(fonts.map((font) => font.match(/site-\w+/)?.[0])).toEqual(['site-serif', 'site-sans', 'site-mono']);
+        // A preload that no @font-face uses would be a wasted download.
+        for (const font of fonts) expect(inlineCss('')).toContain(font);
         expect(fonts.reduce((total, font) => total + statSync(file(font)).size, 0)).toBeLessThan(36_000);
     });
 

@@ -4,6 +4,7 @@ import BaseHead, { type Props } from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import WebMcp from '../webmcp/WebMcp.astro';
+import serif from '../fonts/site-serif.woff2?url';
 import sans from '../fonts/site-sans.woff2?url';
 import mono from '../fonts/site-mono.woff2?url';
 
@@ -15,6 +16,7 @@ const contentMaxWidthClass = 'max-w-[62rem]';
 <html lang="en" class="antialiased break-words">
     <head>
         <BaseHead {...Astro.props} />
+        <link rel="preload" as="font" href={serif} type="font/woff2" crossorigin />
         <link rel="preload" as="font" href={sans} type="font/woff2" crossorigin />
         <link rel="preload" as="font" href={mono} type="font/woff2" crossorigin />
         <meta name="theme-color" content="#f6f5f0" />
