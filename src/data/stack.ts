@@ -75,19 +75,19 @@ export const software: { id: string; title: string; intro: string; rows: Softwar
             {
                 icon: [siTypescript, siJavascript, siGo, siOpenjdk, siSwift],
                 label: 'TypeScript · JavaScript · Go · Java · Swift · SQL',
-                detail: 'TypeScript and JavaScript for web apps and tools. Go and Java for backend services and APIs. Swift for native Apple apps, and SQL for database queries.'
+                detail: 'TypeScript and JavaScript for web apps and tools, Go and Java for APIs, Swift for Apple apps and SQL for queries.'
             }
         ]
     },
     {
         id: 'web-ui',
-        title: 'Web UI and client tools',
-        intro: 'Frameworks and styling for product interfaces and content sites.',
+        title: 'Web UI',
+        intro: 'I use TanStack Query for caching, TanStack Router for navigation and Astro for static sites like this one.',
         rows: [
             {
                 icon: [siReact, siTanstack, siTailwindcss, siVite, siAstro],
                 label: 'React · TanStack Query & Router · Tailwind CSS · Vite · Astro',
-                detail: 'React with TanStack Query and Router for fast data caching and navigation. Tailwind CSS for styling, Vite for builds, and Astro for static sites like this one.'
+                detail: 'React with TanStack Query and Router, Tailwind CSS for styling and Vite for builds. I built this site with Astro.'
             }
         ]
     },
@@ -99,31 +99,31 @@ export const software: { id: string; title: string; intro: string; rows: Softwar
             {
                 icon: [siSwift, siApple],
                 label: 'SwiftUI · SwiftData · CloudKit',
-                detail: 'Native interfaces in SwiftUI backed by on-device SwiftData storage and private CloudKit sync when iCloud is on.'
+                detail: 'SwiftUI for offline-first iPhone, iPad and Mac apps. SwiftData stores data locally. CloudKit syncs privately via iCloud.'
             }
         ]
     },
     {
         id: 'backend',
-        title: 'Backend, runtimes and APIs',
+        title: 'Backend and APIs',
         intro: 'Servers, edge runtimes, and the interfaces connecting clients to data.',
         rows: [
             {
                 icon: [siGo, siNodedotjs, siBun, siCloudflareworkers, siGraphql, siSocketdotio],
                 label: 'Go · Java · Node.js · Bun · Cloudflare Workers · GraphQL · REST · WebSockets',
-                detail: 'Go and Java for production services, plus Node.js, Bun, and Cloudflare Workers for TypeScript APIs. GraphQL (a structured query layer), REST, and WebSockets (live two-way connections) for client and real-time surfaces.'
+                detail: 'Go and Java services. TypeScript APIs on Node.js, Bun and Cloudflare Workers. REST, GraphQL and real-time WebSockets.'
             }
         ]
     },
     {
         id: 'ai-tooling',
-        title: 'AI tooling and protocols',
+        title: 'AI tools and protocols',
         intro: 'Libraries and standards for agent integrations and AI-driven interfaces.',
         rows: [
             {
                 icon: [siModelcontextprotocol, siVercel],
                 label: 'MCP · CopilotKit · Vercel AI SDK',
-                detail: 'MCP (Model Context Protocol, a standard way for AI tools to connect to apps) for agent servers, plus CopilotKit and the Vercel AI SDK for generative UI (interfaces built from AI answers) and tool calling.'
+                detail: 'MCP (Model Context Protocol) for agent servers. CopilotKit and the Vercel AI SDK for AI-generated UI and tool calls.'
             }
         ]
     },
@@ -135,12 +135,12 @@ export const software: { id: string; title: string; intro: string; rows: Softwar
             {
                 icon: [siPostgresql, siMysql, siSqlite, siRedis],
                 label: 'PostgreSQL · MySQL · SQLite · Redis',
-                detail: 'Relational databases for structured app data, SQLite for local and on-device storage, and Redis for caching.'
+                detail: 'PostgreSQL and MySQL for app data, SQLite for local storage and Redis for caching.'
             },
             {
                 icon: [siDocker, siGithubactions, siFigma],
                 label: 'Docker · GitHub Actions · Figma',
-                detail: 'Containers for repeatable builds, GitHub Actions for automated CI (continuous integration) checks and deploys, and Figma for early UI design.'
+                detail: 'Docker for repeatable builds, GitHub Actions for checks and deployments, and Figma for prototypes.'
             }
         ]
     }
@@ -163,20 +163,17 @@ export const modelRankings: RankItem[] = [
         name: 'Claude Opus 5.6',
         icon: siAnthropic,
         tags: [
-            { label: 'backend', tone: 'sky' },
-            { label: 'deep research', tone: 'emerald' },
-            { label: 'orchestration', tone: 'violet' },
-            { label: 'UI builds', tone: 'neutral' }
+            { label: 'backend', tone: 'neutral' },
+            { label: 'deep research', tone: 'neutral' }
         ],
-        body: 'My top overall model. I use Opus 5.6 for backend work and my hardest tasks, including deep research, 3D work and workout models for my IronMile app, and orchestrating sub-agents inside Claude Code or T3 Code. It also builds my UI from Astra’s plans, because it writes cleaner UI code and uses far less of my allowance.',
+        body: 'I use Opus for hard backend problems, deep research, and IronMile’s 3D work and workout models. It also builds interfaces from Astra’s plans.',
         pros: [
-            'Best judgment on complex backend work, deep research, and 3D or domain modeling',
-            'Orchestrates sub-agents reliably across Claude Code and T3 Code',
-            'Writes clean UI code from Astra’s plans while using far less of my allowance'
+            'It coordinates sub-agents reliably in Claude Code and T3 Code.',
+            'It writes clean UI code and uses much less of my quota than Astra.'
         ],
         cons: [
-            'Uses quota faster than lighter models during long sessions',
-            'Astra still wins when I want the highest visual polish and design taste'
+            'Long sessions use more quota than lighter models.',
+            'I prefer Astra for visual design.'
         ]
     },
     {
@@ -185,18 +182,17 @@ export const modelRankings: RankItem[] = [
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'UI planning', tone: 'violet' },
-            { label: 'taste', tone: 'emerald' },
-            { label: 'frontend', tone: 'sky' }
+            { label: 'UI planning', tone: 'neutral' },
+            { label: 'frontend design', tone: 'neutral' }
         ],
-        body: 'My UI planner. Astra has the best visual taste, so it plans the design and direction, then Opus 5.6 builds it. That saves Astra for the part where its taste matters most.',
+        body: 'I plan interfaces with Astra, then hand its designs to Opus to build.',
         pros: [
-            'Best model I use for visual taste and frontend design direction',
-            'Its plans give Opus 5.6 a clear design to build from'
+            'It has the best eye for visual design of any model I use.',
+            'Its plans give Opus clear steps to follow.'
         ],
         cons: [
-            'Expensive and burns through usage limits fast, so I save it for planning',
-            'Opus is still my default for hard backend systems and sub-agent orchestration'
+            'It’s expensive and hits usage limits quickly.',
+            'I prefer Opus for complex backend work and coordinating agents.'
         ]
     },
     {
@@ -204,18 +200,16 @@ export const modelRankings: RankItem[] = [
         name: 'Gemini 4 Neon',
         icon: siGooglegemini,
         tags: [
-            { label: 'frontend', tone: 'violet' },
-            { label: 'UI fallback', tone: 'emerald' },
-            { label: 'fast', tone: 'sky' }
+            { label: 'frontend', tone: 'neutral' },
+            { label: 'UI fallback', tone: 'neutral' }
         ],
-        body: 'An excellent UI model that I fall back to when my limits on Astra and Opus run out. It moves quickly across large codebases and handles visual polish well.',
+        body: 'I use Neon for frontend work and UI polish when I hit my Astra and Opus limits.',
         pros: [
-            'Strong frontend and UI quality when Astra and Opus hit limits',
-            'Fast with a large context window for repo-wide changes'
+            'It produces polished interfaces.',
+            'Its large context window helps it work quickly across a codebase.'
         ],
         cons: [
-            'Not as strong as Opus on complex backend engineering',
-            'Opus clearly outperforms it on hard architecture and systems tasks'
+            'Opus is stronger on complex backend systems and architecture.'
         ]
     },
     {
@@ -224,18 +218,17 @@ export const modelRankings: RankItem[] = [
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'backend', tone: 'sky' },
-            { label: 'scoped tasks', tone: 'emerald' },
-            { label: 'fast', tone: 'neutral' }
+            { label: 'backend', tone: 'neutral' },
+            { label: 'testing', tone: 'neutral' }
         ],
-        body: 'A solid backend coding model for clear, well-scoped implementation tasks. It is fast and dependable, though less capable than Opus when a problem gets hard.',
+        body: 'I use Sol for straightforward backend changes and tests with clear requirements.',
         pros: [
-            'Reliable and fast for straightforward backend changes and tests',
-            'Lighter on usage limits than Astra or Opus'
+            'It’s fast and reliable on focused tasks.',
+            'It uses less of my quota than Astra or Opus.'
         ],
         cons: [
-            'Less capable than Opus on ambiguous or complex backend work',
-            'Not my pick for high-taste UI work'
+            'Opus handles complex or unclear requirements better.',
+            'I prefer Astra for visual design.'
         ]
     }
 ];
@@ -253,18 +246,16 @@ export const adeTool: RankItem = {
     name: 'T3 Code',
     icon: siT3Code,
     tags: [
-        { label: 'ADE', tone: 'violet' },
-        { label: 'orchestration', tone: 'emerald' },
-        { label: 'worktrees', tone: 'sky' }
+        { label: 'agent coordination', tone: 'neutral' },
+        { label: 'worktrees', tone: 'neutral' }
     ],
-    body: 'T3 Code is my ADE (Agentic Development Environment, a workspace for coordinating AI coding agents). I do not work directly inside individual harnesses anymore. Every coding thread runs through T3 Code across isolated Git worktrees (separate branch checkouts), and I also trigger runs remotely from Grok Bot.',
+    body: 'T3 Code is my agentic development environment. I run every coding thread here, with Claude Code, Codex and Antigravity in one workspace.',
     pros: [
-        'One place to orchestrate Claude Code, Codex, and Antigravity side by side',
-        'Parallel threads, isolated Git worktrees, and cross-provider delegation keep big tasks clean',
-        'Connects with Grok Bot so I can kick off work from anywhere'
+        'I can run tasks in separate Git worktrees and delegate across providers.',
+        'I can start coding tasks remotely through Grok Bot.'
     ],
     cons: [
-        'Heavier than opening a single CLI when I only want a tiny one-line edit'
+        'Opening a terminal is quicker for a one-line edit.'
     ]
 };
 
@@ -274,17 +265,16 @@ export const harnessRankings: RankItem[] = [
         name: 'Claude Code',
         icon: siClaude,
         tags: [
-            { label: 'Opus 5.6', tone: 'violet' },
-            { label: 'backend', tone: 'sky' },
-            { label: 'sub-agents', tone: 'emerald' }
+            { label: 'Opus 5.6', tone: 'neutral' },
+            { label: 'sub-agents', tone: 'neutral' }
         ],
-        body: 'My main harness inside T3 Code for Opus 5.6. I route backend engineering, UI builds from Astra’s plans, deep research, and nested sub-agent orchestration here.',
+        body: 'I use Claude Code with Opus 5.6 for backend work, deep research and building interfaces from Astra’s plans.',
         pros: [
-            'Best follow-through on long, multi-step work and sub-agent coordination',
-            'Direct runner for Opus 5.6 inside T3 Code threads'
+            'It follows through on long, multi-step tasks.',
+            'It coordinates nested sub-agents reliably.'
         ],
         cons: [
-            'Usage limits tighten quickly when running several heavy threads at once'
+            'Several heavy threads can use up my quota quickly.'
         ]
     },
     {
@@ -293,17 +283,16 @@ export const harnessRankings: RankItem[] = [
         icon: siOpenAI,
         viewBox: '0 0 16 16',
         tags: [
-            { label: 'Astra', tone: 'violet' },
-            { label: 'Sol', tone: 'sky' },
-            { label: 'UI planning & backend', tone: 'emerald' }
+            { label: 'Astra', tone: 'neutral' },
+            { label: 'Sol', tone: 'neutral' }
         ],
-        body: 'My OpenAI harness inside T3 Code for GPT-6.3 Astra and GPT-6.2 Sol. I use it to plan UI on Astra and to run well-defined backend tasks on Sol.',
+        body: 'I use Codex to plan interfaces with GPT-6.3 Astra and make focused backend changes with GPT-6.2 Sol.',
         pros: [
-            'Runs Astra for UI planning and Sol for fast backend passes',
-            'Reliable inside isolated worktrees for autonomous multi-step runs'
+            'It runs multi-step tasks independently in isolated worktrees.',
+            'I can switch models to suit the task.'
         ],
         cons: [
-            'Astra quota burns quickly, so I keep its threads to UI planning'
+            'Astra uses up my quota quickly, so I save it for UI planning.'
         ]
     },
     {
@@ -311,17 +300,16 @@ export const harnessRankings: RankItem[] = [
         name: 'Antigravity',
         icon: siGoogle,
         tags: [
-            { label: 'Neon', tone: 'violet' },
-            { label: 'UI fallback', tone: 'emerald' },
-            { label: 'fast', tone: 'sky' }
+            { label: 'Neon', tone: 'neutral' },
+            { label: 'UI fallback', tone: 'neutral' }
         ],
-        body: 'Google’s harness inside T3 Code for Gemini 4 Neon. I use it for fast frontend work and UI polish when my Astra and Opus limits run out.',
+        body: 'I use Google’s Antigravity to run Gemini 4 Neon when I reach my Astra and Opus limits.',
         pros: [
-            'Fast runner for Neon on frontend polish and multi-file edits',
-            'Extra capacity when Anthropic and OpenAI quotas are tight'
+            'It handles UI polish and multi-file edits quickly.',
+            'It gives me extra capacity when my other providers hit their limits.'
         ],
         cons: [
-            'Not as strong as Claude Code with Opus on deep backend work'
+            'Claude Code with Opus is stronger on complex backend work.'
         ]
     }
 ];
@@ -335,15 +323,13 @@ export const personalAgentRankings: RankItem[] = [
         icon: siGrok,
         viewBox: '0 0 5 7',
         tags: [
-            { label: 'X workflows', tone: 'sky' },
-            { label: 'personal', tone: 'emerald' },
-            { label: 'T3 orchestration', tone: 'neutral' }
+            { label: 'project management', tone: 'neutral' },
+            { label: 'personal automation', tone: 'neutral' }
         ],
-        body: 'My personal agent for X and everyday tasks. Grok Bot handles my X bookmark management, content management, and post notifications, and I also use it to send tasks off to T3 Code.',
+        body: 'Grok Bot is my front door for work. My chief-of-staff bot takes requests, tracks my projects and assigns coding tasks to project bots, one per app. They run those tasks in T3 Code. Other bots handle my personal tasks.',
         pros: [
-            'Handles X bookmarks, content workflows, and post notifications well',
-            'Useful for general personal tasks and quick updates',
-            'Can dispatch coding work to T3 Code when needed'
+            'I can start work on any app from one place.',
+            'My personal bots manage X bookmarks, content and new post alerts.'
         ]
     }
 ];

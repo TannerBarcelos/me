@@ -181,6 +181,24 @@
     a.read-preview:is(:hover, :focus-visible) .entry-title {
         @apply text-accent underline underline-offset-4 decoration-1;
     }
+    .stack-entry {
+        @apply border-b border-main;
+        padding-block: var(--space-row-spacious);
+    }
+    .disclosure > summary {
+        @apply flex min-h-11 w-fit cursor-pointer select-none list-none items-center gap-2 text-sm text-main hover:text-accent;
+    }
+    .disclosure > summary::-webkit-details-marker {
+        display: none;
+    }
+    .disclosure > summary::after {
+        content: '';
+        @apply h-2 w-2 shrink-0 border-b border-r border-current;
+        transform: translateY(-25%) rotate(45deg);
+    }
+    .disclosure[open] > summary::after {
+        transform: translateY(25%) rotate(225deg);
+    }
     .destination {
         @apply mt-3 text-sm/6 text-accent;
     }
@@ -470,6 +488,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .text-link,
+    .disclosure > summary,
     .nav-link,
     .theme-toggle-trigger,
     .code-copy {
@@ -490,6 +509,7 @@
     .menu-toggle span::before,
     .menu-toggle span::after,
     .theme-toggle-trigger svg,
+    .disclosure > summary::after,
     .destination span {
         transition: transform var(--motion-transform);
     }
