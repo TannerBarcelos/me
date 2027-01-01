@@ -1,11 +1,11 @@
 ---
 import type { ReadShelf } from '../data/read-shelves';
 
-type Props = { shelf: ReadShelf };
+type Props = { shelf: ReadShelf; hidden?: boolean };
 
-const { shelf } = Astro.props;
+const { shelf, hidden } = Astro.props;
 ---
 
-<div class="bookshelf-shelf-panel" data-bookshelf-panel={shelf}>
+<div data-bookshelf-panel={shelf} hidden={hidden}>
     <slot />
 </div>

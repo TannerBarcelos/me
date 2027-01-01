@@ -11,7 +11,7 @@ type Props = {
     presentKinds: ReadKind[];
     topics: TopicBrowseItem[];
     active: BrowseActive;
-    /** Max topic chips before linking to the full topic index */
+    /** Topics shown before linking to the full topic index. An active topic outside this limit is shown too. */
     topicLimit?: number;
     /** Scope links so the correct shelf tab stays selected after navigation. */
     shelf?: ReadShelf;
@@ -21,19 +21,16 @@ type Props = {
     urlShelf?: ReadShelf;
 };
 
-const { pathname, presentKinds, topics, active, topicLimit = 18, shelf, urlKind, urlShelf } = Astro.props;
+const { pathname, presentKinds, topics, active, topicLimit = 6, shelf, urlKind, urlShelf } = Astro.props;
 const path = normalizeReadsPathname(pathname);
 const onShelfPath = readsPathShelf(path) !== undefined;
-const shownTopics = topics.slice(0, topicLimit);
+const activeTopic = active.type === 'topic' ? topics.find((t) => t.slug === active.slug) : undefined;
 
 function topicActive(slug: string): boolean {
     return active.type === 'topic' && active.slug === slug;
 }
 
 const kindInQuery = urlKind !== undefined ? { kind: urlKind } : {};
-
-/** Keeps `<details>` open on first paint when this strip reflects an active filter (topic pages, SSR shelf with `?kind=`). */
-const filtersInitiallyOpen = active.type === 'topic' || urlKind !== undefined;
 
 function topicChipHref(t: TopicBrowseItem): string {
     if (onShelfPath) {
@@ -58,88 +55,53 @@ function topicChipTitle(t: TopicBrowseItem): string {
 }
 ---
 
-<details
-    class="reads-browse-filters mb-3 border-b border-main pb-2"
-    open={filtersInitiallyOpen || undefined}
->
-    <summary
-        class="cursor-pointer select-none list-none flex items-center gap-2 font-mono text-xs min-h-11 text-main hover:text-accent [&::-webkit-details-marker]:hidden"
-    >
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            class="w-3.5 h-3.5 shrink-0 text-accent"
-            aria-hidden="true"
-        >
-            <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"
-            ></path>
-        </svg>
-        <span>Format &amp; topics</span>
-    </summary>
-    <div class="py-4 space-y-4">
-        <div>
-            <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">Format</p>
-            <div class="flex flex-wrap gap-2">
-                <a
-                    href={shelf !== undefined ? withReadsBrowseQuery(path, { shelf }) : withReadsBrowseQuery(path, {})}
-                    data-kind-tab=""
-                    class="filter"
-                >
-                    All
-                </a>
-                {
-                    presentKinds.map((k: ReadKind) => (
-                        <a
-                            href={
-                                shelf !== undefined
-                                    ? withReadsBrowseQuery(path, { shelf, kind: k })
-                                    : withReadsBrowseQuery(path, { kind: k })
-                            }
-                            data-kind-tab={k}
-                            class="filter"
-                        >
-                            {k}
-                        </a>
-                    ))
-                }
-            </div>
-        </div>
-
-        {
-            topics.length > 0 && (
-                <div>
-                    <div class="flex items-baseline justify-between gap-4 mb-3">
-                        <p class="font-mono text-xs uppercase tracking-wider text-muted">Topics</p>
-                        <a
-                            href={shelf !== undefined ? `/reads/topics/${shelf}/` : '/reads/topics/'}
-                            data-topics-index-link=""
-                            class="font-mono text-xs min-h-8 inline-flex items-center text-muted hover:text-main "
-                        >
-                            View all
-                        </a>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        {shownTopics.map((t) => (
-                            <a
-                                href={topicChipHref(t)}
-                                data-topic-slug={t.slug}
-                                class="filter"
-                                aria-current={topicActive(t.slug) ? 'page' : undefined}
-                                title={topicChipTitle(t)}
-                            >
-                                {t.label}
-                                <span class="text-muted tabular-nums">({t.count})</span>
+<div class="mb-2 border-b border-main pb-2">
+    <details class="disclosure">
+        <summary>Filter by format and topic</summary>
+        <div class="space-y-4 pt-2 pb-4">
+            <div>
+                <p class="mb-2 text-sm/6 text-muted">Format</p>
+                <div class="flex flex-wrap gap-2">
+                    <a href={withReadsBrowseQuery(path, { shelf })} data-kind-tab="" class="filter" aria-current={urlKind ? undefined : 'page'}>All</a>
+                    {
+                        presentKinds.map((k: ReadKind) => (
+                            <a href={withReadsBrowseQuery(path, { shelf, kind: k })} data-kind-tab={k} class="filter">
+                                {k}
                             </a>
-                        ))}
-                    </div>
+                        ))
+                    }
                 </div>
-            )
-        }
-    </div>
-</details>
+            </div>
+            {
+                topics.length > 0 && (
+                    <div>
+                        <p class="mb-2 text-sm/6 text-muted">Topics</p>
+                        <div class="flex flex-wrap gap-2">
+                            {topics.map((t, i) => (
+                                <a
+                                    href={topicChipHref(t)}
+                                    data-topic-slug={t.slug}
+                                    data-topic-label={t.label}
+                                    data-topic-extra={i >= topicLimit ? '' : undefined}
+                                    hidden={i >= topicLimit && !topicActive(t.slug)}
+                                    class="filter"
+                                    aria-current={topicActive(t.slug) ? 'page' : undefined}
+                                    title={topicChipTitle(t)}
+                                >
+                                    {t.label} <span class="tabular-nums">({t.count})</span>
+                                </a>
+                            ))}
+                        </div>
+                        <a href={shelf !== undefined ? `/reads/topics/${shelf}/` : '/reads/topics/'} data-topics-index-link="" class="text-link mt-2">
+                            View all topics
+                        </a>
+                    </div>
+                )
+            }
+        </div>
+    </details>
+    <p class="flex flex-wrap items-center gap-x-4 text-sm text-muted" hidden={!activeTopic} data-active-filters>
+        <span>Showing: <span class="text-main" data-active-filter-labels>{activeTopic?.label}</span></span>
+        <a class="text-link" href={readsShelfPath(shelf ?? DEFAULT_READ_SHELF)}>Clear filters</a>
+    </p>
+</div>

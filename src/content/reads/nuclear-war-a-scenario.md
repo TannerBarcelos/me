@@ -12,9 +12,7 @@ topics:
   - Non-fiction
   - History
   - Politics
-description: >-
-  Minute-by-minute investigative nonfiction about how a full exchange could unfold—reads like a thriller, sourced like
-  a briefing book. I’m on audio.
+description: I’m listening to Jacobsen’s minute-by-minute account of how a nuclear war could unfold. It reads like a thriller.
 readProgress: reading
 seo:
   title: 'Nuclear War: A Scenario — Reads'

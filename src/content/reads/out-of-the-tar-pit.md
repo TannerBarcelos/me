@@ -12,9 +12,7 @@ topics:
     - Software design
     - Complexity
     - Architecture
-description: >-
-    A classic argument for attacking complexity directly — separating essential state from accidental complexity — with
-    implications for how we structure large applications.
+description: How separating essential state from accidental complexity makes large applications easier to design.
 ---
 
 Still one of the most sobering reads on why systems rot and what “simple” ought to mean in software engineering.

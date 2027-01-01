@@ -199,17 +199,24 @@
     .disclosure[open] > summary::after {
         transform: translateY(25%) rotate(225deg);
     }
+    .reading-foot {
+        @apply mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm/6;
+    }
     .destination {
-        @apply mt-3 text-sm/6 text-accent;
+        @apply text-accent sm:ml-auto;
     }
     @media (min-width: 768px) {
-        .reading-row {
+        .reading-row.compact {
+            @apply gap-x-8;
             grid-template-columns: minmax(0, 1fr) auto;
-            column-gap: theme('spacing.8');
         }
-        .destination {
-            @apply mt-0;
+        .reading-row.compact .reading-foot {
+            @apply mt-0 self-start;
         }
+    }
+    .link-row {
+        @apply flex items-baseline justify-between gap-4 border-b border-main text-main hover:text-accent;
+        padding-block: var(--space-row);
     }
     .filter {
         @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border bg-muted/40 px-3 py-0.5 font-mono text-xs leading-tight text-muted dark:bg-muted/50;
@@ -224,9 +231,6 @@
     [data-shelf-tab],
     .projects-lane-toggle .filter {
         @apply px-4 text-sm;
-    }
-    [data-bookshelf-root] > nav {
-        @apply mb-2;
     }
     .page-prose > :not(img, pre, .code-block, table, hr):not(:has(img)) {
         @apply max-w-prose;
@@ -469,19 +473,6 @@
     display: none !important;
 }
 
-.reads-browse-filters summary::after {
-    content: '';
-    margin-left: auto;
-    width: 8px;
-    height: 8px;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    transform: rotate(45deg);
-}
-.reads-browse-filters[open] summary::after {
-    transform: rotate(225deg);
-}
-
 .dark .theme-toggle-trigger svg {
     transform: rotate(180deg);
 }
@@ -510,20 +501,19 @@
     .menu-toggle span::after,
     .theme-toggle-trigger svg,
     .disclosure > summary::after,
-    .destination span {
+    .destination > span {
         transition: transform var(--motion-transform);
     }
-    .destination span {
+    .destination > span {
         display: inline-block;
     }
-    .read-preview:is(:hover, :focus-visible) .destination span {
-        transform: translate(2px, -2px);
+    @media (hover: hover) and (pointer: fine) {
+        .read-preview:hover .destination > span {
+            transform: translate(2px, -2px);
+        }
     }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .reads-browse-filters summary::after {
-        transition: transform 150ms;
-    }
     @keyframes vt-in {
         from {
             opacity: 0;

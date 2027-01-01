@@ -10,9 +10,7 @@ publicationYear: 2021
 addedDate: 'Apr 12 2026'
 topics:
   - Fiction
-description: >-
-  A snarky Earthling drops into a brutal dungeon apocalypse reality show—equal parts comedy, cosmic horror, and
-  escalating power fantasy.
+description: A snarky Earthling lands in an apocalyptic dungeon game show full of dark comedy, cosmic horror and escalating powers.
 readProgress: reading
 seo:
   title: 'Dungeon Crawler Carl — Reads'

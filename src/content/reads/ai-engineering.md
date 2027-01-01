@@ -12,9 +12,7 @@ topics:
   - Foundation models
   - LLM applications
   - Evaluation
-description: >-
-  A practical guide to building applications with foundation models, from model selection and evaluation to
-  deployment and production tradeoffs. I’m actively reading it now.
+description: How to choose, evaluate and deploy foundation models, and weigh tradeoffs in production.
 readingNow: true
 readingNowOrder: 3
 seo:

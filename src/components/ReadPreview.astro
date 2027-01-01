@@ -13,22 +13,17 @@ type Props = {
 };
 
 const { read, class: className, headingLevel = 'h2', compact = false } = Astro.props;
-const { title, authors, kind, description, topics, publicationYear, url, readProgress } = read.data;
+const { title, authors, kind, description, topics, publicationYear, url, readProgress, readingNow } = read.data;
 const topicSlugList = topics.map(slugifyTopic).filter(Boolean).join(' ');
 const siteLabel = url ? externalLinkSiteLabel(url) : null;
-const destinationLabel = siteLabel ? `View on ${siteLabel}` : null;
-const ariaLabel = url ? `${title} — ${destinationLabel} (opens in new tab)` : undefined;
-
-const shellClass =
-    'read-preview group relative block focus-visible:outline-offset-4' + (className ? ` ${className}` : '');
+const destinationLabel = siteLabel && `View on ${siteLabel}`;
 
 const rowProps = {
     title,
     authors,
     kind,
-    readProgress,
+    readProgress: readProgress ?? (readingNow ? 'reading' : undefined),
     description,
-    topics,
     publicationYear,
     headingLevel,
     compact,
@@ -39,18 +34,17 @@ const rowProps = {
 {
     url ? (
         <a
-            class:list={[shellClass]}
+            class:list={['read-preview block', className]}
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={ariaLabel}
             data-read-kind={kind}
             data-read-topic-slugs={topicSlugList}
         >
             <ReadPreviewRow {...rowProps} />
         </a>
     ) : (
-        <div class:list={[shellClass]} data-read-kind={kind} data-read-topic-slugs={topicSlugList}>
+        <div class:list={['read-preview block', className]} data-read-kind={kind} data-read-topic-slugs={topicSlugList}>
             <ReadPreviewRow {...rowProps} destinationLabel={null} />
         </div>
     )

@@ -34,7 +34,7 @@ const reads = (await getCollection('reads'))
                     active={{ type: 'all' }} shelf={shelf} />
                 <div data-bookshelf-read-list>
                     {reads.length ? reads.map(read => <ReadPreview read={read} />) : (
-                        <p class="text-muted text-sm py-8">Nothing on the {shelf} shelf yet.</p>
+                        <p class="entry-description">Nothing on the {shelf} shelf yet.</p>
                     )}
                 </div>
             </BookshelfShelfPanel>

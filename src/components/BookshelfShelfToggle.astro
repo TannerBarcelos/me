@@ -1,27 +1,30 @@
 ---
 import { DEFAULT_READ_SHELF, READ_SHELVES, readShelfTabLabel, type ReadShelf } from '../data/read-shelves';
+import { syncBookshelf } from '../utils/bookshelf-sync';
 import { normalizeReadsPathname, readsPathShelf, readsShelfPath, withReadsShelfQuery } from '../utils/reads-links';
 
 type Props = {
     /** Current page path, e.g. `Astro.url.pathname` — used for `?shelf=` tab links. */
     pathname: string;
+    /** Shelf shown without a valid `?shelf=`. Ignored on `/reads/shelf/<shelf>/`, where the path decides. */
+    defaultShelf?: ReadShelf;
 };
 
-const { pathname } = Astro.props;
+const { pathname, defaultShelf = DEFAULT_READ_SHELF } = Astro.props;
 const path = normalizeReadsPathname(pathname);
 const pathShelf = readsPathShelf(path);
-
+const currentShelf = pathShelf ?? defaultShelf;
 ---
 
-<div class="bookshelf-shelf-toggle" data-bookshelf-root>
-    <nav class="mt-6 mb-8" aria-label="Shelf">
+<div data-bookshelf-root data-default-shelf={currentShelf} data-shelf-page={pathShelf ? '' : undefined}>
+    <nav class="mt-6 mb-2" aria-label="Shelf">
         <div class="flex flex-wrap gap-2">
             {
                 READ_SHELVES.map((shelfId: ReadShelf) => (
                     <a
                         href={pathShelf ? readsShelfPath(shelfId) : withReadsShelfQuery(path, shelfId)}
                         data-shelf-tab={shelfId}
-                        aria-current={pathShelf === shelfId ? 'page' : undefined}
+                        aria-current={currentShelf === shelfId ? 'page' : undefined}
                         class="filter"
                     >
                         {readShelfTabLabel[shelfId]}
@@ -31,75 +34,12 @@ const pathShelf = readsPathShelf(path);
         </div>
     </nav>
     <slot />
-    <p hidden data-no-results>
-        No reads match these filters.
-        <a class="inline-flex min-h-11 items-center underline" href={readsShelfPath(pathShelf ?? DEFAULT_READ_SHELF)}>Clear filters</a>
-    </p>
+    <p class="entry-description" hidden data-no-results>No reads match these filters.</p>
 </div>
 
+{/* Runs while the page is parsed, so a filtered URL never paints the unfiltered list first. */}
+<script is:inline set:html={`(${syncBookshelf})(document, new URL(location.href));`} />
 <script>
-    import { parseShelfFromQuery } from '../data/read-shelves';
-    import { readsPathShelf, readsShelfPath } from '../utils/reads-links';
-
-    // Static pages cannot know search params. Enhance the visible HTML at navigation time.
-    function sync(doc: Document, url: URL) {
-        const root = doc.querySelector<HTMLElement>('[data-bookshelf-root]');
-        if (!root) return;
-        const query = url.searchParams;
-        const fixedShelf = readsPathShelf(url.pathname);
-        const shelf = fixedShelf ?? parseShelfFromQuery(query.get('shelf'));
-        const panel = root.querySelector<HTMLElement>(`[data-bookshelf-panel="${shelf}"]`);
-        if (!panel) return;
-        for (const item of root.querySelectorAll<HTMLElement>('[data-bookshelf-panel]')) item.hidden = item !== panel;
-        const formats = [...panel.querySelectorAll<HTMLAnchorElement>('[data-kind-tab]')];
-        const requested = query.get('kind');
-        const kind = formats.some(a => a.dataset.kindTab === requested) ? requested : null;
-        const topic = query.get('topic')?.trim();
-        const current = (link: HTMLAnchorElement, active: boolean) => {
-            if (active) link.setAttribute('aria-current', 'page');
-            else link.removeAttribute('aria-current');
-        };
-        const href = (path: string, changes: Record<string, string | null | undefined>) => {
-            const next = new URL(url);
-            next.pathname = path;
-            for (const [key, value] of Object.entries(changes)) {
-                if (value) next.searchParams.set(key, value);
-                else next.searchParams.delete(key);
-            }
-            return next.pathname + next.search + next.hash;
-        };
-        for (const link of root.querySelectorAll<HTMLAnchorElement>('[data-shelf-tab]')) {
-            const id = parseShelfFromQuery(link.dataset.shelfTab);
-            current(link, id === shelf);
-            link.href = href(fixedShelf ? readsShelfPath(id) : url.pathname, { shelf: fixedShelf ? null : id, kind });
-        }
-        for (const link of formats) {
-            const value = link.dataset.kindTab;
-            current(link, value === (kind ?? ''));
-            link.href = href(url.pathname, { kind: value });
-        }
-        for (const link of panel.querySelectorAll<HTMLAnchorElement>('[data-topic-slug]')) {
-            const slug = link.dataset.topicSlug;
-            const active = fixedShelf ? topic === slug : url.pathname === `/reads/topic/${slug}/`;
-            current(link, active);
-            link.href = fixedShelf
-                ? href(url.pathname, { topic: active ? null : slug, kind })
-                : href(active ? readsShelfPath(shelf) : `/reads/topic/${slug}/`, { shelf: active ? null : shelf, kind, topic: null });
-        }
-        const index = panel.querySelector<HTMLAnchorElement>('[data-topics-index-link]');
-        if (index) index.href = href(`/reads/topics/${shelf}/`, { shelf: null, topic: null, kind });
-        const filters = panel.querySelector('details');
-        if (filters && (topic || kind || !fixedShelf)) filters.open = true;
-
-        const rows = [...panel.querySelectorAll<HTMLElement>('.read-preview')];
-        for (const row of rows) {
-            row.hidden = Boolean((kind && row.dataset.readKind !== kind) ||
-                (topic && !row.dataset.readTopicSlugs?.split(' ').includes(topic)));
-        }
-        const empty = root.querySelector<HTMLElement>('[data-no-results]')!;
-        empty.hidden = !rows.length || rows.some(row => !row.hidden);
-        empty.querySelector('a')!.href = href(readsShelfPath(shelf), { shelf: null, topic: null, kind: null });
-    }
-    document.addEventListener('astro:before-swap', event => sync(event.newDocument, event.to));
-    document.addEventListener('astro:page-load', () => sync(document, new URL(location.href)));
+    import { syncBookshelf } from '../utils/bookshelf-sync';
+    document.addEventListener('astro:before-swap', (event) => syncBookshelf(event.newDocument, event.to));
 </script>

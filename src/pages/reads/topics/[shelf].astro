@@ -25,18 +25,16 @@ const pageTitle = `${shelfLabel} topics`;
             <a slot="nav" class="text-link" href={readsShelfPath(shelf)}>← Bookshelf</a>
         </Header>
 
-        <ul class="page-section divide-y divide-main/10 border-t border-main/10">
+        <ul class="page-section border-t border-main">
             {
                 topics.map((t) => (
                     <li>
                         <a
                             href={withReadsBrowseQuery(readsShelfPath(shelf), { topic: t.slug })}
-                            class="flex items-baseline justify-between gap-4 py-4 group"
+                            class="link-row"
                         >
-                            <span class="font-sans text-base text-main group-hover:text-accent ">
-                                {t.label}
-                            </span>
-                            <span class="font-mono text-xs text-muted tabular-nums shrink-0">{t.count}</span>
+                            {t.label}
+                            <span class="font-mono text-xs text-muted tabular-nums">{t.count}</span>
                         </a>
                     </li>
                 ))
@@ -45,14 +43,10 @@ const pageTitle = `${shelfLabel} topics`;
 
         {
             topics.length === 0 && (
-                <p class="text-muted text-sm">No topics on this shelf yet.</p>
+                <p class="page-section text-muted">No topics on this shelf yet.</p>
             )
         }
 
-        <p class="mt-10 text-sm text-muted">
-            <a href="/reads/topics/" class="text-main hover:text-accent inline-flex items-center min-h-6">
-                Show topics across both shelves →
-            </a>
-        </p>
+        <a class="text-link mt-6" href="/reads/topics/">All topics</a>
     </div>
 </BaseLayout>

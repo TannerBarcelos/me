@@ -12,9 +12,7 @@ topics:
   - MLOps
   - Production systems
   - Data engineering
-description: >-
-  An end-to-end guide to designing production-ready machine-learning systems, covering data, training,
-  deployment, monitoring, and iteration.
+description: How to design, train, deploy, monitor and improve machine learning systems, starting with the data.
 readProgress: queued
 seo:
   title: 'Designing Machine Learning Systems — Reads'

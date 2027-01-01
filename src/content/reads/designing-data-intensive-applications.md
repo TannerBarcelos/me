@@ -12,9 +12,7 @@ topics:
   - Distributed systems
   - Data engineering
   - Architecture
-description: >-
-  The clearest tour of the ideas behind modern data systems — storage, replication, partitioning, stream processing,
-  and the tradeoffs that actually matter in production. I'm actively reading the second edition now.
+description: My go-to guide to storage, replication, partitioning, stream processing and their tradeoffs in production.
 readingNow: true
 readingNowOrder: 2
 seo:

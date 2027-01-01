@@ -22,18 +22,16 @@ const { topics } = await loadReadsBrowseData();
             </div>
         </Header>
 
-        <ul class="page-section divide-y divide-main/10 border-t border-main/10">
+        <ul class="page-section border-t border-main">
             {
                 topics.map((t) => (
                     <li>
                         <a
                             href={withReadsBrowseQuery(`/reads/topic/${t.slug}/`, {})}
-                            class="flex items-baseline justify-between gap-4 py-4 group"
+                            class="link-row"
                         >
-                            <span class="font-sans text-base text-main group-hover:text-accent ">
-                                {t.label}
-                            </span>
-                            <span class="font-mono text-xs text-muted tabular-nums shrink-0">{t.count}</span>
+                            {t.label}
+                            <span class="font-mono text-xs text-muted tabular-nums">{t.count}</span>
                         </a>
                     </li>
                 ))
@@ -42,9 +40,7 @@ const { topics } = await loadReadsBrowseData();
 
         {
             topics.length === 0 && (
-                <p class="text-muted text-sm">
-                    No topics yet. Add a topics array in the front matter of any file in src/content/reads/.
-                </p>
+                <p class="page-section text-muted">No topics yet.</p>
             )
         }
     </div>
